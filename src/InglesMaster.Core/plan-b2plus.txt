@@ -1,0 +1,227 @@
+## The night the checkout failed
+focus: Pasado perfecto para ordenar los hechos
+words: on-call engineer=ingeniero de guardia; stopped responding=dejó de responder; deployed=desplegado; rolled back=revertimos; in the meantime=mientras tanto; knock-on effect=efecto en cadena
+
+One Tuesday morning in early spring, our checkout service stopped responding for nearly forty minutes. By the time the alert got to the on-call engineer, hundreds of customers had already given up on their orders. What made it really confusing was that nothing seemed to have changed. The team hadn't released a new version that morning, the servers looked fine and the payment company said that everything was working normally on their side.
+
+At first we thought we were being attacked, because the number of requests had suddenly gone right up. It took us about fifteen minutes to work out that the extra traffic was coming from our own app. When a request failed, the page automatically tried again, and then again. Thousands of browsers were doing the same thing over and over, which had a knock-on effect on everything else in the system. The service that was trying to recover never got the chance.
+
+In the end someone noticed that a change to the settings had been deployed the evening before. It had cut the number of connections that could be open at the same time. Nobody had spotted the problem during the night because there were so few visitors. As soon as the morning rush started, we ran out of connections and requests started piling up. We rolled back the change, but all those repeated requests kept coming for several minutes. In the meantime, we had to block some of the traffic on purpose so the service could breathe.
+
+After that we had a meeting and made two decisions. Changes to the settings are now reviewed as carefully as code, and they're released bit by bit instead of all at once. We also changed the way the page tries again. It waits a bit longer after each failure and gives up after a few goes. It's a small change, but it means that a little problem is much less likely to turn into a big one.
+
+## Weighing up a library
+focus: Comparar ventajas e inconvenientes
+words: considerably=considerablemente; thorough=completa, minuciosa; uneasy=intranquilo; all things considered=teniendo todo en cuenta; keep an eye on=vigilar; commit to=comprometerse con
+
+I was asked to try out a new library for making reports, and I said I'd give my opinion by Friday. We've been using the old one for years, but it's slow with big documents and its error messages are almost impossible to understand. The new one looked great at first. Its website said it was several times faster, and some developers that I respect had said really good things about it.
+
+I spent two days building a small test version with real data from our biggest customer. The new library really was considerably faster, and its documentation was much more thorough than what we're used to. Things that we could only do with awkward tricks before were now just simple options. I also liked the fact that error messages told you exactly which line of the template had caused the problem, which would save our support team loads of time.
+
+On the other hand, pretty much only one developer has been looking after the project for the past year, which makes me a bit uneasy. If that person lost interest, we could end up stuck with a tool that doesn't get security updates any more. Switching would also mean rewriting every template we've got. There are more than a hundred of them, and some have small details that customers would definitely notice if they changed.
+
+All things considered, I'd rather not commit to it yet. What I suggest is that we use the new library for one new report that isn't very important, and leave the old ones as they are. That way we'd get some real experience without taking much of a risk. We can keep an eye on the project for six months and see if other people start helping out. If they do, I'll be the first one to say we should switch. If they don't, we won't have lost much.
+
+## What if it had failed
+focus: Condicionales segundo, tercero y mixto
+words: spotted=detectado; turned out=resultó; rigorous=riguroso; relying on=dependiendo de; rehearsed=ensayada; narrowly avoided=evitado por poco
+
+Last week we narrowly avoided losing several years of customer records, and I think we should be honest about how close it was. We were moving information from an old database to a new one. The script had been checked, the team was confident and we'd planned to do it on a quiet evening. Within an hour, though, someone noticed that thousands of accounts had no name, no address and no history.
+
+The script assumed that every customer had an email address, and it used that address to match the records. That turned out to be wrong. Lots of our oldest customers had signed up by phone, long before we started asking for an email. If we'd tested the move with real data, we would've spotted the problem straight away. We'd tested it with a small made-up sample, where every box was nicely filled in.
+
+We managed to get everything back from a backup that had been made that afternoon. If we hadn't had that backup, we'd have been in serious trouble. What worries me is that nobody had checked for months whether our backups actually worked. If the file had been damaged, we wouldn't have known until it was too late. If we were more rigorous about this, we wouldn't be relying on luck now.
+
+From now on, every time we move data, it'll be rehearsed first on a recent copy of the real database, with personal details replaced by fake ones. We'll count the records before and after, and we won't carry on if the numbers don't match and we don't know why. Someone who didn't write the script will do the practice run. Finally, we're going to test getting a backup back every month. It'll feel like a waste of an afternoon right up until the day we need it.
+
+## Pushing back politely
+focus: Discrepar con diplomacia
+words: where you're coming from=tu punto de vista; that said=dicho esto; cutting corners=hacer las cosas a medias; heavy load=mucha carga; meet them halfway=llegar a un punto intermedio; on board=de acuerdo, a bordo
+
+The client wants the whole system to be ready before the trade show, and our sales manager has already hinted that we can do it. I was asked to go to a meeting to confirm the date. I knew that just saying no wouldn't help, and that saying yes wouldn't be honest. This is more or less what I said, because I've found that the same approach works in a lot of conversations like this.
+
+I started by showing that I understood their point of view. "I can see where you're coming from," I said, "and launching before the show would definitely give us something exciting to show people. That said, I don't think we can get everything done by then without cutting corners. We haven't tested the payment part under heavy load. If it broke during the busiest week of the year, it'd hurt our reputation much more than a short delay would."
+
+The manager asked why we couldn't just work longer hours. I said we could for a few days, but that tired people make more mistakes, especially when money's involved. Instead of arguing about how hard we could work, I made a suggestion. Could we launch the catalogue and the booking tool before the show, and leave the payments for three weeks later? People could still place orders, and we'd send them an invoice the old way.
+
+That way we could meet them halfway. The client would have something real to show people, and we wouldn't be taking a silly risk. After a few questions about the invoices, everyone was on board. I don't think it would've gone the same way if I'd just listed technical problems. People find it much easier to accept a limit when you give them another option too, and when they can tell that you want them to do well.
+
+## Paying off technical debt
+focus: Metáforas y lenguaje figurado
+words: take shortcuts=tomar atajos; deliberately=a propósito; worth pursuing=que merece seguir; piling up=acumulándose; paying it off=saldarla; from scratch=desde cero
+
+People talk about technical debt so much that it's starting to lose its meaning. Some of them use it for any code they don't like. The original idea was more specific than that. Borrowing money isn't always a silly thing to do, because it lets you do something today that you couldn't pay for otherwise. In the same way, teams often take shortcuts deliberately so they can find out whether an idea is worth pursuing before they spend a lot on it.
+
+The trouble starts when everyone forgets about the shortcut. A quick fix that was only meant to last two weeks is still there two years later, and other features have been built on top of it. Each new change takes a bit longer than the one before, just like the interest on a loan piling up. Developers start to stay away from certain files. Nobody can say how long things will take, and nobody can explain to the rest of the company why something that sounds simple needs a whole week.
+
+That's usually when someone suggests rewriting the whole thing from scratch. It sounds great, because you get a clean slate and a chance to fix every mistake you've made. In real life, rewrites usually take much longer than expected. The old system is full of little rules that nobody wrote down, and the business can't stop changing while you're building the new one. For a long time you have to look after two products instead of one.
+
+Paying it off a bit at a time usually makes more sense. Keep a short list of the problems that really slow you down, and improve those parts whenever you have to work on them anyway. Set aside a small part of every sprint for this kind of work, and explain it in a way that other people understand. Don't say that the code is ugly. Say that adding a new way to pay takes three weeks at the moment, and that it could take three days.
+
+## Welcoming a newcomer
+focus: Verbos frasales en instrucciones
+words: welcome aboard=bienvenido al equipo; setting up=configurar; out of date=desactualizado; point it out=señalarlo; reach out=ponerse en contacto; settle in=adaptarse
+
+Welcome aboard. We're really happy you've joined us, and we want your first few weeks to be as easy as possible. It'll probably feel like there's loads to learn. There is, but nobody expects you to pick it all up at once. In your first week, please don't worry about getting any big work done. All you need to do is settle in and get to know the people around you.
+
+Start by setting up your computer using the guide in the main repository. Most of it happens automatically, but you'll need to ask for access to a few services. If anything in the guide is out of date, please point it out or, even better, fix it yourself. A fresh pair of eyes usually notices things that the rest of us have stopped seeing. That little fix can also be your first pull request.
+
+In the second week, you'll take on a small task that we've picked for you. It isn't urgent, so use the chance to have a good look around the code and find out how it all fits together. Your mentor will meet you for half an hour every day. Bring your questions, even the ones that seem obvious. Very often an obvious question shows that something is confusing, doesn't make sense or is just wrong.
+
+Please feel free to reach out to anyone at any time. We'd much rather answer a question than have you struggle on your own for two days. If you prefer writing to talking, that's totally fine. Finally, tell us what we could do better. You're in a great position to compare this team with other ones you've worked in, and you'll be surprised how quickly you stop noticing things once you get used to the way we do them.
+
+## The limits of caching
+focus: Matizar y precisar
+words: trade-off=equilibrio entre ventajas e inconvenientes; overlook=pasar por alto; out of step=desincronizado; at the expense of=a costa de; whereas=mientras que; stale=desactualizado
+
+People often say that adding a cache is an easy way to make a system faster, and a lot of the time it works really well. Instead of asking the database for the same information thousands of times, the app keeps a copy close by. Pages load faster, the database has less work to do and the monthly bill might even go down. It's not surprising that caching is usually the first thing people suggest when something's slow.
+
+However, there's a trade-off that's easy to overlook. Once you have a copy of the data, it can get out of step with the original. Imagine that a shop changes the price of a product. The database has the new price, but some visitors are still seeing the old one. One customer complains that the price changed at the last minute, while another one can't understand why their friend sees something different on the same page.
+
+Deciding when to throw the copy away is really hard. If you only keep it for a short time, the information stays fairly fresh at the expense of speed, whereas keeping it for longer does the opposite. You could try deleting the copy every time the original changes. That works well until there's another way of changing the data, maybe a script that someone runs by hand, which doesn't know anything about the cache. It can take days to track down problems like that.
+
+The right balance mostly depends on how much stale data your users can put up with. Nobody's going to mind if the list of popular articles is a few minutes old. The money in a bank account is a completely different story. Before you add a cache, it's worth asking why the operation is slow in the first place. The real reason might be a missing index or a badly written query, and if you fix that, you only have one copy of the truth instead of two.
+
+## Presenting your results
+focus: Guiar a la audiencia en una presentación
+words: outlining=resumiendo; set out to achieve=nos propusimos lograr; crept up=subido poco a poco; walk you through=explicar paso a paso; broadly speaking=en términos generales; room for improvement=margen de mejora
+
+Thanks for coming, everyone. Let me start by outlining what we set out to achieve, and then I'll tell you how far we got. Over the last two years, the time it took to build our project had crept up from a few minutes to almost half an hour. It wasn't because of any one change. It happened so slowly that people just got used to it, and they'd start a build and go and make a coffee while it was running.
+
+It was costing us more than you might think. If you have to wait half an hour, you're not going to check small changes one at a time. Instead, you put several together, and when something breaks it's much harder to find out which one did it. Urgent fixes were late for the same reason. When we asked the team which one thing would help them most, faster builds came top by a long way.
+
+Now I'm going to walk you through the three changes we made. First, we stopped rebuilding the parts that hadn't changed, which sounds obvious but meant we had to separate a lot of things that depended on each other. Second, we ran the tests on several machines at the same time. Third, we got rid of some checks that were doing the same thing twice. That last step made people a bit nervous, so we ran the old and the new process side by side for a month to make sure nothing got missed.
+
+Broadly speaking, the results are better than we expected. A build now usually takes about nine minutes. We do have to pay for the extra machines, but it's not much compared with the hours we save. There's still room for improvement, especially in the tests that need to start a whole database, and we've got a few ideas about how to deal with them. I'll stop there, and I'm happy to answer any questions you've got.
+
+## Privacy by design
+focus: Modales de obligación y prohibición
+words: hand over=entregar; consent=consentimiento; retention period=plazo de conservación; on a need-to-know basis=solo quien lo necesite; breach=filtración de datos; in the first place=para empezar
+
+When people hand over their personal details to use a service, they're trusting us, often without reading a single word of our terms. That means we've got responsibilities. The easiest way to protect information is not to collect it in the first place. Before we add a box to a form, we should ask what it's for. If nobody can give a good answer, it shouldn't be there, even if the data might be interesting one day.
+
+Whatever we do collect, we can only use it for the reason we gave. An address that someone gave us so we could send a parcel can't just end up on a marketing list. When we need someone's consent, it has to be a real choice. A box that's already ticked, or a button that's hidden on purpose, doesn't count. It should be just as easy for people to change their minds as it was to say yes.
+
+Inside the company, people should only get access on a need-to-know basis. The support team might need to see a customer's orders, but there's no reason for them to see payment details. Developers shouldn't work with real records when fake ones would be fine. We also need a retention period for every kind of data. Keeping things forever might seem harmless, but information that's been deleted can't be stolen, published or asked for by anyone.
+
+Even careful companies can have a breach, so we have to be ready before it happens. Who decides what to say, how quickly do we have to tell the authorities and how are we going to contact the people affected? It's much easier to answer these questions on a calm afternoon than in the middle of a crisis. Privacy isn't something a lawyer can just add at the end of a project. It's made up of lots of small design decisions, and most of them are ours.
+
+## Managing your own time
+focus: Hábitos pasados con used to y would
+words: interruption=interrupción; context switching=cambio constante de tarea; block out=reservar en la agenda; put off=posponer; get on top of=ponerse al día; sense of achievement=sensación de logro
+
+I used to think that a good day was one when I'd answered all my messages. I'd start by opening my inbox, reply to whatever was at the top and jump from one thing to another until the evening. I was always busy and quite pleased with how helpful I seemed. But when someone asked me what I'd got done that week, I often found it surprisingly hard to answer.
+
+The problem was context switching. Each interruption might only last a minute, but getting back into a complicated task takes much longer. You have to remember what you were doing, which ideas you'd already decided against and what you were going to try next. After enough interruptions, you stop even trying to do the difficult work. I'd put off an important design document for days and tell myself that I'd do it when things calmed down. They never did.
+
+What made the difference was really simple. These days I block out two hours every morning for the one task that needs the most thought. During that time I close the chat, and my colleagues know they can phone me if something's really urgent. Hardly anyone has. I check my messages at three set times during the day. It turns out that most questions can wait an hour, and quite a lot of them get solved by the person who asked.
+
+I'm not saying this works for everyone. If your main job is to support other people, you have to organise your day differently. I don't always stick to the plan either, because some weeks everything goes wrong. Still, it's helped me get on top of work that had been hanging over me for months. Even better, I now go home with a sense of achievement instead of feeling like I've been running around all day without getting anywhere.
+
+## Automating the boring work
+focus: Voz pasiva avanzada y causativos
+words: tedious=tedioso; prone to=propenso a; have it checked=hacer que lo revisen; paid for itself=amortizado; edge case=caso límite; hand it over=delegarlo
+
+Every Friday, one of us used to spend the whole morning putting together the weekly report. Numbers had to be copied from three different systems, pasted into a spreadsheet and tidied up by hand. It was a tedious job and, like most tedious jobs, it was prone to mistakes. Once a column got moved down by one row, and for two weeks the managers thought that our smallest region was selling more than the biggest one.
+
+The obvious thing to do was to automate it, but not everyone agreed that it was worth it. Writing the script would take several days. I said it would've paid for itself within a few months, even if we only counted the hours saved. There was another good reason too. The person who made the report wouldn't have to do something that everyone hated any more, and they could spend the morning on work that you actually had to think about.
+
+We wrote the first version quickly, and it broke almost as quickly. It was fine in a normal week, but it couldn't cope with public holidays, when one of the systems produced an empty file. Another edge case came up when a product's name was changed in the middle of the month. We learned that a script shouldn't just do the job, it should also make a lot of noise when something looks wrong. A mistake that a machine makes without telling anyone is worse than a slow one that a person makes.
+
+Now the report is ready early on Friday, with a short list of anything unusual at the top. We still have it checked by someone before it's sent, which takes about ten minutes. I wouldn't just hand it over to the machine completely. Automation is really good at doing what we've told it to do, over and over. Noticing that something has changed in a way we didn't expect is still our job, at least for now.
+
+## Giving useful feedback
+focus: Subjuntivo y sugerencias
+words: come across as=dar la impresión de; vague=impreciso; follow through=cumplir lo prometido; take it personally=tomárselo como algo personal; in private=en privado; bring up=sacar un tema
+
+Most of us avoid giving feedback until we can't stand it any longer, and by then we're usually too annoyed to do it well. A colleague turns up late to meetings for weeks, nobody says anything, and then one morning someone makes a sarcastic comment in front of everyone. It would've been much kinder to bring up the problem in private, early and calmly, while it was still a small thing.
+
+Good feedback is about what someone does, not about what kind of person they are. If you tell someone they're careless, they'll almost certainly take it personally, and you'll spend the rest of the conversation arguing about what they're like. It's better to say that the last two versions went out without being tested, and that this caused problems for the support team. You can talk about something like that, and it's something that can be changed.
+
+Vague praise doesn't help much either. Telling a new developer that they're doing great is nice, but it doesn't actually tell them anything. I suggest that you say exactly what worked, like the clear explanation they wrote for a tricky change. Then they know what to do again. If something's worrying you, ask a question before you decide what you think. There might be a reason you don't know about, so it's important that you not assume the worst.
+
+Finally, agree on what's going to happen next and follow through. If you don't, the whole thing can come across as a complaint instead of an attempt to help. It's essential that you both leave with the same idea of what was agreed. A few weeks later, mention anything that's got better. People don't usually change because they've been criticised. They change when someone makes it clear that the effort will be noticed and that they're not in trouble.
+
+## When the estimate is wrong
+focus: Modales perfectos: should have, might have
+words: overrun=retraso sobre el plazo previsto; ought to have=debería haber; turned a blind eye=hacer la vista gorda; scope=alcance; raised a flag=dado la voz de alarma; contingency=margen para imprevistos
+
+We told the client that the new website would take six weeks. It took eleven. Nobody was lazy, and nobody was bad at their job, so it's worth asking how a group of clever people managed to get it so wrong. The easy answer is that you can never tell with software. There's some truth in that, but it's also a handy way of not talking about the things we could've done differently.
+
+To start with, we should've spent more time understanding how the old login system worked. We assumed that it worked like most of them do, and it didn't. Finding that out cost us nine days. We might have found it in an afternoon if someone had built a quick experiment before we gave a date. Instead, we worked out how long the parts we knew well would take, and we just guessed for the riskiest part.
+
+Then the scope got bigger. The client asked for a few extra things, and each one sounded small. We said yes without talking about what it would do to the dates, partly because we wanted to be helpful and partly because nobody likes an awkward conversation. By the fourth week it must have been obvious to several of us that we weren't going to make it. We ought to have raised a flag then. Instead, we turned a blind eye and hoped we'd somehow catch up.
+
+Next time we're going to give a range instead of a single number, and we'll say what we're assuming. Every new request will go on a list that everyone can see, together with how many days it'll take. We'll add some contingency and we won't treat it as spare time. Most importantly, we'll report an overrun as soon as we think there might be one. Clients can usually deal with bad news. What they really can't forgive is bad news that turns up at the very last minute.
+
+## Accessibility in practice
+focus: Oraciones de relativo complejas
+words: screen reader=lector de pantalla; contrast=contraste; rely on=depender de; been left out=quedado excluido; retrofit=adaptar a posteriori; alternative text=texto alternativo
+
+People often talk about accessibility as if it only mattered to a very small number of users with very special needs. In fact, a huge range of people benefit from it. They include people who rely on a screen reader, people who can't use a mouse and people who find it hard to tell some colours apart. They also include anyone who's broken an arm, forgotten their glasses or tried to watch a video on a noisy train.
+
+Most of the problems are caused by small decisions which seemed harmless at the time. Pale grey text that looks nice on a designer's big screen might be impossible to read outside, just because there isn't enough contrast. A form that only shows errors by turning a box red doesn't say anything to someone who can't see red. A picture without alternative text is read out by a screen reader as a meaningless file name, which leaves the listener wondering whether it was important.
+
+The good news is that the basic fixes aren't complicated or expensive. Use proper headings, so people can move around a page without having to listen to every word. Make sure that everything you can click can also be used with a keyboard. Label every box clearly and explain errors in words. You don't need any special technology for this. You just need someone in the team who cares enough to check before you say the work is finished.
+
+It's much harder to retrofit these things at the end, because by then the problems are part of the design. Automatic tools help, but they only catch some of the things that go wrong. Nothing beats unplugging your mouse and trying to do a normal task, or even better, watching someone who uses this kind of technology every day. It can really open your eyes. It usually shows that people have been left out not because anyone wanted to, but just because nobody thought about them.
+
+## Debugging like a detective
+focus: Deducción: must, might, cannot have
+words: clue=pista; red herring=pista falsa; jump to conclusions=sacar conclusiones precipitadas; intermittent=intermitente; ruled out=descartado; trail=rastro
+
+An intermittent bug is the most annoying kind. A customer says that the app sometimes shows a different language for a few seconds and then goes back to normal. You try it twenty times and nothing happens. It'd be easy to jump to conclusions, say that the customer must have changed a setting and close the report. But then three more people tell you the same thing the following week, so they can't have imagined it.
+
+A good detective starts by collecting every clue without deciding what it means yet. When did it happen, what device were they using and what had they just done? In our case, all the reports came from the afternoon, when we're busiest. That made us think it might have something to do with requests sharing something between them. We'd been suspicious of a recent change to the colours, but it turned out to be a red herring. Someone had reported the bug two days before that change went out.
+
+The next step was to come up with an idea that we could test. If two requests were using the same object to store the language, one of them could overwrite what the other one had chosen. We wrote a little program that sent lots of requests in different languages at the same time. The bug showed up within a minute, and it showed up again every time we ran it. Something that had seemed almost impossible to explain was suddenly very ordinary, and we could follow the trail through the code.
+
+It took ten minutes to fix it. It had taken most of a week to find it. Along the way we ruled out the network, the browser and the translation files, and we wrote each of these down in the report so nobody would check them again. My advice is not to start changing things at random until the problem goes away, however tempting it is. If a bug disappears and you don't know why, you haven't fixed it. It's just waiting for a worse moment.
+
+## Meetings worth attending
+focus: Verbos de opinión y propuesta
+words: agenda=orden del día; go round in circles=dar vueltas sin avanzar; action item=tarea acordada; sit in on=asistir como oyente; a waste of time=una pérdida de tiempo; on the grounds that=con el argumento de que
+
+A colleague of mine once worked out how much our weekly planning meeting cost. She multiplied the number of people by the number of hours and by a rough idea of what we all earn. The number wasn't nice to look at. She didn't say that we should cancel the meeting. She just suggested that if something costs that much, we should prepare for it at least as carefully as we would for anything else at that price.
+
+We started by asking for an agenda, sent the day before, which says what we need to decide. If nobody can write that sentence, there's probably no reason to meet. Things that people just need to know can be written down and read whenever it suits them. Some people didn't like this, on the grounds that nobody would read written updates. In fact, people read them at least as carefully as they used to listen to someone talking to a room full of people looking at their laptops.
+
+We also cut down the number of people. It used to be thought polite to invite anyone who might possibly be interested. Now we only invite the people we need to make the decision, and everyone else gets the notes. Anyone can sit in on the meeting if they want to, but nobody has to. When the conversation starts to go round in circles, whoever's running it can stop, say what information is missing and ask someone to find it.
+
+Now every meeting ends with a short list. Every action item has one person and one date, because when a task belongs to everyone, it usually doesn't get done by anyone. I wouldn't say that our meetings are fun now, but they're shorter and there aren't as many of them. Sometimes someone leaves early on the grounds that their part is finished. A few years ago people would've thought that was rude. Now it just seems like a sensible way to avoid a waste of time.
+
+## Moving to the cloud
+focus: Futuro perfecto y continuo
+words: on premises=en servidores propios; scale up=ampliar capacidad; lock-in=dependencia del proveedor; run up a large bill=acumular una gran factura; phase out=retirar gradualmente; up front=por adelantado
+
+By this time next year, we'll have moved most of our systems off the machines in the basement. Some of the people I work with are really excited about it and others think it's a bad idea. They've both got good points, so I'd like to explain what we hope to get out of it, what we might lose and how we're planning to do it. None of us will be working in quite the same way afterwards.
+
+It's easy to see why it's attractive. When we have our own servers on premises, we have to pay for them up front, and we have to guess years ahead how much we're going to need. When a campaign goes really well, we can't scale up quickly. When it's over, the extra machines just sit there doing nothing. With a hosted service we can add more in a few minutes and stop paying when we don't need it. It also means nobody has to drive to the office at night to change a broken disk.
+
+The risks are just as real. It's surprisingly easy to run up a large bill by leaving something running that everyone's forgotten about. Costs that used to be the same every month will go up and down, and someone will have to keep checking them every week. There's also the danger of lock-in. The more we depend on things that only one company offers, the harder it'll be to leave. Every time we design something, we'll be asking ourselves whether the convenience is worth it.
+
+We're not going to move everything in one big weekend. We'll start with a small internal tool, so that if we make mistakes, they won't cost much. Over the summer we'll be running both systems side by side. We'll only start to phase out the old machines when we're happy with the security, the speed and the cost. If it turns out that something works better where it is, we'll leave it there. The point is to do a good job for our customers, not to follow a trend.
+
+## Mentoring someone junior
+focus: Preguntas indirectas y abiertas
+words: spoon-feed=darlo todo masticado; figure it out=resolverlo por sí mismo; bite my tongue=morderme la lengua; hand-holding=llevar de la mano; open-ended=abierta; grow into=llegar a estar a la altura de
+
+The first time I was asked to mentor a junior developer, I thought my job was to have all the answers. He'd come to me with a problem, I'd take the keyboard and a few minutes later the problem would be gone. I felt really useful and, to be honest, quite clever. After a month he was still bringing me exactly the same kind of problem, and I slowly realised that I'd been teaching him to wait for me.
+
+That doesn't mean you should just leave people to struggle on their own. It means asking questions that help them see what to do next. I might ask him what he thought was going to happen, what actually happened and how he could find out where the two start to be different. These open-ended questions take longer than just giving the answer. Some days I have to bite my tongue, because I can see the mistake on the screen and he keeps looking right past it.
+
+It's hard to get the balance right. Too much hand-holding stops people from becoming confident, but too little can knock their confidence completely. What I've found useful is to agree on a simple rule. He tries on his own for about an hour and writes down what he's done. If he's still stuck, he comes to me and there's nothing to be embarrassed about. Quite often, just writing it down is enough for him to figure it out, which makes us both happy.
+
+It's also important to give someone responsibility before they feel completely ready. A few months ago I suggested that he should lead a small project, with me there if he needed me but staying in the background. He made a couple of choices that I wouldn't have made, and one of them turned out better than mine would have. People usually grow into the trust you give them. You don't need to spoon-feed someone who knows that you believe they can do it.
+
+## Security in everyday work
+focus: Advertencias y consecuencias
+words: fall for=dejarse engañar por; phishing=suplantación para robar datos; double-check=volver a comprobar; lest=no sea que; unattended=sin vigilancia; sounds the alarm=da la alarma
+
+Most attacks that work don't start with a genius breaking into a really clever security system. They start with an ordinary person who's busy, tired or just trying to help. You get a message that looks like it's from your manager. It asks you to make a payment urgently and not to tell anyone about it. It sounds convincing, the name at the bottom is right and it's five to six on a Friday.
+
+When something is both urgent and secret, you should be suspicious. Anyone, including an experienced engineer, can fall for a well-written message, so don't think you're too smart for it. The sensible thing to do is to double-check in a different way. Phone the person, using a number you already have instead of the one in the message. A real colleague won't mind. And if they do get annoyed, that's still much better than what could've happened.
+
+Phishing is only part of the story. A laptop left unattended in a café, a password that you've also used on some website you've forgotten about or a document shared with anyone who has the link can all cause real trouble. Use a password manager and turn on the second step when you log in, wherever you can. Install updates as soon as you can, even though they always seem to pop up at the worst time, because a lot of them fix holes that attackers already know about.
+
+Maybe the most important habit is to say something quickly. If you've clicked on something strange, tell someone straight away. People often keep quiet lest they look silly, and that lost time is exactly what an attacker needs. A good company thanks the person who sounds the alarm, even when it turns out to be nothing. Blaming people doesn't make anyone more careful. It just makes them better at hiding what's happened.

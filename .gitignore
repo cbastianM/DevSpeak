@@ -1,0 +1,22 @@
+# Datos de estudiantes: nunca se suben
+datos/
+
+# Modelos de voz (cientos de MB; la app de Windows los descarga sola)
+modelos/
+
+# Archivos generados
+bin/
+obj/
+publish/
+video/
+.vs/
+*.user
+.firebase/
+*.log
+
+# Claves
+*.pem
+*.key
+.env
+*serviceAccount*.json
+*-firebase-adminsdk-*.json

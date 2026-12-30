@@ -1,0 +1,251 @@
+## The outage nobody saw coming
+focus: Inversión: not only, rarely, under no circumstances
+words: outage=caída del servicio; single point of failure=punto único de fallo; apparent=evidente; seemingly=aparentemente; bring down=derribar, tumbar; laid bare=dejado al descubierto
+
+Not only did last month's outage disrupt our own services, but it also exposed how tightly our partners had come to depend on them. Rarely have we seen such a clear illustration of a single point of failure. For almost three hours, shops could not take orders, drivers could not see their routes and the people who were supposed to answer questions had no information to offer. Only when the service returned did the scale of the damage become apparent.
+
+At the centre of it all sat a small component whose sole purpose was to check whether a user had permission to do something. It had been written years earlier, it required very little maintenance and hardly anyone gave it a second thought. So reliable had it been that we had never seriously asked what would happen without it. Every other service consulted it before doing anything at all. When it stopped answering, they did not fail gracefully. They simply waited, and then they collapsed one after another.
+
+What made matters worse was that our monitoring tools depended on the same component. Little did we suspect that the dashboards we intended to use during a crisis would refuse to let us in. Engineers resorted to reading raw files on individual machines, which was slow and confusing. Not until someone found an old emergency account were we able to see what was going on. Had that account been deleted during the last security review, as was briefly proposed, we might have been blind for much longer.
+
+Under no circumstances should one seemingly trivial service be allowed to bring down an entire platform. Since then, we have changed the other services so that they remember recent permissions for a few minutes and continue to work in a limited way. We have also moved monitoring to an independent system. More importantly, we now set aside a morning each quarter to switch something off deliberately and observe the consequences. It is an unsettling exercise, and it has already laid bare two further weaknesses that no document mentioned.
+
+## Hedging your claims
+focus: Expresar cautela como en un informe
+words: premature=prematuro; a handful of=un puñado de; conceivable=posible, imaginable; to some extent=hasta cierto punto; misleading=engañoso; bear in mind=tener presente
+
+The figures from the past two quarters would appear to suggest that shorter code reviews are associated with fewer defects. Changes that were examined within a day produced noticeably fewer complaints than those which waited a week. It is tempting to announce that we have found the secret of quality and to require that every review be completed by the following morning. I believe that would be premature, and I would like to explain why before anyone changes the rules.
+
+To begin with, the sample is relatively small. It covers only a handful of projects, two of which were unusually straightforward. It is also worth asking what else distinguishes the quick reviews from the slow ones. As a rule, the changes that waited longest tended to be the largest. A large change is more likely to contain a mistake regardless of how long it sits in the queue. The delay might therefore be a symptom of complexity rather than a cause of defects.
+
+It is equally conceivable that teams which review code promptly are simply more disciplined in other respects. They may write clearer descriptions, maintain better tests and talk to one another more often. To some extent, then, the apparent relationship could be misleading. We should also bear in mind that defects are only counted when somebody reports them. A feature that hardly anyone uses may seem flawless, not because it is well made but because nobody has had the chance to discover that it is broken.
+
+None of this means that the observation is worthless. It seems reasonably likely that long delays do some harm, if only because authors forget the details of their own work while they wait. What I would propose is a modest experiment. Two teams could aim to respond within a day for three months, while keeping changes roughly the same size as before. We could then compare the results with rather more confidence. Until such evidence is available, I would be inclined to encourage quick reviews without insisting on them.
+
+## The case for automated tests
+focus: Argumentar y anticipar objeciones
+words: take into account=tener en cuenta; safety net=red de seguridad; reluctant=reacio; workarounds=soluciones provisionales; afford=permitirse; false sense of security=falsa sensación de seguridad
+
+It is frequently argued that writing automated tests slows a team down, and in the very short term there is some truth in the claim. A feature that could be demonstrated on Tuesday may not be ready until Wednesday if somebody insists on testing it properly. For a company that is struggling to survive until the end of the month, that day can matter enormously. It would be dishonest to pretend that the cost is imaginary or that every line of code deserves the same degree of attention.
+
+What this argument fails to take into account, however, is the price of not having them. Without a safety net, developers become reluctant to touch unfamiliar code. Rather than improving a confusing function, they add a special case beside it, and before long the workarounds multiply. Releases are preceded by days of anxious manual checking, which nobody performs as thoroughly on the fifth occasion as on the first. Over time, the hesitation itself becomes far more expensive than the tests would ever have been.
+
+A second objection is more subtle and, to my mind, more interesting. Tests can create a false sense of security. A suite may contain thousands of checks and still overlook the one situation that matters. Worse, tests which are tied too closely to the internal structure of a program break whenever that structure changes, even though the behaviour remains correct. People then spend their time repairing the tests instead of the product, and it is hardly surprising that they come to resent them.
+
+Both objections point towards writing better tests rather than fewer. The most valuable ones describe what the system promises to do, in terms that would make sense to someone who had never seen the code. They concentrate on rules where a mistake would be costly, such as prices, permissions and anything involving dates. Seen in this light, the question is not whether we can afford to write them. It is whether we can afford to keep changing software that people rely on while having no reliable way of knowing what we have broken.
+
+## Negotiating the scope
+focus: Registro formal y propuestas condicionadas
+words: keen to accommodate=deseosos de atenderlo; entail=conllevar; take on=asumir; provided that=siempre que; set out=exponer; without prejudice to=sin perjuicio de
+
+Dear Ms Romero, thank you for your message of last week, in which you asked us to include the new reporting tools in the release planned for the end of the month. We fully appreciate the commercial reasons behind the request and we are keen to accommodate it. Having studied it carefully, however, we feel obliged to set out what it would involve, so that you can make an informed decision rather than discover the consequences at a later and less convenient stage.
+
+Delivering all of the proposed features by the original date would entail a level of risk that we are not prepared to take on. The reporting tools draw on information which is currently stored in three separate places, and reconciling it is by no means trivial. Were we to attempt this within the present schedule, the time available for testing would be reduced to a few days. Should an error appear in a financial report, the damage to your organisation could considerably outweigh the benefit of having it early.
+
+We would like to suggest an alternative. Provided that you are willing to postpone the detailed reports, we could guarantee the remaining functionality by the agreed date. In addition, we would supply a simple export of the underlying figures, which your finance department could use in the meantime. The full reporting tools would follow six weeks later. This arrangement would be without prejudice to the existing contract, and no additional charge would be made for the temporary export.
+
+We recognise that this is not precisely what you hoped to hear. Nevertheless, we believe that it offers the soundest route to a result which both parties can stand behind. If it would be helpful, we should be glad to meet at your offices, demonstrate the current version and discuss which figures your team needs most urgently. Should the proposal be acceptable in principle, we will send a revised schedule in writing by Friday. We look forward to hearing from you and remain grateful for your continued confidence in our work.
+
+## Living with language models
+focus: Oraciones largas con subordinadas
+words: plausible=verosímil; subtly=sutilmente; scrutinised=examinado a fondo; calls for=exige; devoted to=dedicado a; at face value=sin cuestionarlo
+
+Language models can produce code that looks entirely plausible while being subtly wrong, which makes them both remarkably useful and surprisingly easy to misuse. A function arrives in seconds, neatly formatted, accompanied by a confident explanation and, as far as a hurried reader can tell, exactly what was requested. The difficulty is that fluency, which in a human colleague is often a reasonable sign of understanding, turns out to be a far less dependable guide when the author is a machine.
+
+The developers who benefit most tend to be those who treat every suggestion as a draft to be scrutinised rather than an answer to be trusted. They ask what assumptions have been made, they try the unusual inputs that the description did not mention and they are prepared to discard a solution which they cannot explain. Those who take the output at face value may move faster for a while, although the advantage tends to evaporate once they are called upon to repair something that they never really understood.
+
+This calls for a shift in skills. Less time is spent typing, whereas far more is devoted to specifying intent precisely and verifying that the outcome actually matches it. Vague requests, which a colleague would question, are often answered without hesitation, the gaps being filled with guesses that may or may not correspond to what the person had in mind. Learning to state what one wants, including the constraints that seemed too obvious to mention, is consequently becoming a valuable craft in its own right.
+
+There remains the question of how newcomers are supposed to acquire judgement if the routine tasks through which it was traditionally developed are increasingly delegated. It seems unlikely that anyone learns to recognise a poor design merely by approving designs produced elsewhere. Some teams have responded by asking junior members to solve certain problems unaided before comparing their attempt with what a model proposes. Whether that will prove sufficient is uncertain, but it at least acknowledges that the ability to evaluate work depends heavily on having struggled to produce it.
+
+## The blameless review
+focus: Hablar de errores sin culpar
+words: at fault=culpable; with hindsight=a posteriori; glaringly obvious=clarísimo; candidly=con franqueza; stumble over=tropezar con; scapegoat=chivo expiatorio
+
+The purpose of a blameless review is not to establish who was at fault but to understand why a reasonable person made the decision that they did. This sounds straightforward, yet it runs against a powerful instinct. When something has gone badly wrong, we want a cause that has a name. Finding one is strangely comforting, because it implies that the rest of us would have behaved differently and that removing the individual, or reprimanding them, will remove the danger.
+
+With hindsight, the warning signs often seem glaringly obvious. At the time, however, they were buried among countless routine alerts, most of which could safely be ignored. The engineer who dismissed the crucial message had dismissed hundreds like it that month, quite correctly. Knowing how the story ends, we cannot easily imagine what it was like not to know, and so we are inclined to describe as negligence what was in fact an entirely ordinary judgement made under pressure, with incomplete information, late in the afternoon.
+
+A useful review therefore reconstructs the situation as it appeared to those involved. What could they see, what did they believe and what competing demands were they facing? It avoids phrases such as should have noticed, which explain nothing. Unless people feel able to speak candidly about their mistakes, the underlying weaknesses will remain hidden. Sooner or later someone else will stumble over them, possibly someone less experienced and on a far worse day.
+
+This does not mean that responsibility disappears. Those closest to an incident are frequently the best placed to propose improvements, and they are usually eager to do so, provided that they are not being treated as a scapegoat. Deliberate recklessness is a different matter and should be handled as such, although in my experience it is exceedingly rare. What the review ought to produce is a short list of concrete changes, each with an owner and a date. A document full of good intentions, filed away and never reopened, merely postpones the next occurrence.
+
+## The virtue of simplicity
+focus: Ideas abstractas y modismos
+words: deceptively=engañosamente; more often than not=la mayoría de las veces; materialise=hacerse realidad; seasoned=experimentado; second-guess=intentar adivinar; over-engineer=complicar en exceso
+
+Simplicity is deceptively hard to achieve. It is tempting to suppose that a simple design is merely what one produces before thinking carefully, and that sophistication consists in adding layers to it. Experience suggests almost exactly the reverse. A first attempt is often tangled precisely because the problem has not yet been understood, and it is only after living with it for some time that one is able to see which parts were essential and which were the product of confusion.
+
+The urge to anticipate every conceivable requirement is particularly seductive. Surely, we tell ourselves, it would be prudent to build a system flexible enough to cope with whatever the business might ask for next year. So we introduce settings that nobody has requested and general mechanisms serving a single case. More often than not, the anticipated requirements never materialise, yet the machinery designed to support them has to be read, tested and maintained indefinitely. Worse still, when a genuine change does arrive, it is rarely the one we prepared for.
+
+A seasoned engineer learns to resist this urge, preferring a modest solution that can readily be changed to an elaborate one that tries to second-guess the future. The distinction is important. To be simple is not to be careless. Simple code still handles errors, protects private information and states clearly what it expects. What it declines to do is solve problems that nobody has. Far from closing off options, it tends to keep them open, since there is less to dismantle when circumstances shift.
+
+The difficulty is that restraint is largely invisible. An intricate framework can be displayed and admired, whereas the three components that were never built earn nobody any praise. Managers may even conclude that a problem was easy because its solution looks obvious. Teams that value simplicity have to make a conscious effort to recognise it, for instance by asking during reviews what could be removed. It is a question that feels slightly rude at first. Asked kindly and often, it may do more for a product than any new technology, and it protects us from our own tendency to over-engineer.
+
+## Your career story
+focus: Narrar logros con precisión
+words: accomplishment=logro; tiptoe around=evitar tocar por miedo; wholesale=de golpe; groundwork=trabajo preparatorio; every bit as much as=tanto como; came forward=se presentaron por iniciativa propia
+
+One accomplishment of which I am particularly proud involved a system that everybody had learned to tiptoe around. It calculated the commissions paid to our sales staff, and it had been modified by a succession of people, none of whom had remained long enough to explain their choices. Any alteration risked paying someone the wrong amount. Unsurprisingly, requests for changes were met with long estimates and a noticeable lack of volunteers.
+
+When I was given responsibility for it, the prevailing view was that it ought to be replaced wholesale. I was inclined to agree until I realised that nobody could state what a replacement was supposed to do. Rather than proposing a rewrite, I set about discovering how the existing system behaved. I fed it several years of historical figures, recorded the results and turned those records into tests. Whenever an outcome puzzled me, I took it to the finance department, where someone usually remembered the agreement that lay behind it.
+
+That groundwork took nearly two months, during which I had very little to show, and I had to defend the time more than once. It eventually allowed us to modernise the system piece by piece without interrupting the business. Along the way we uncovered two errors that had been underpaying a small group of employees for years. Reporting them was uncomfortable, but the company corrected the payments, and several people who had long suspected something came forward to thank us.
+
+What I took away from the experience is that earning people's trust matters every bit as much as getting the technical details right. The finance staff had previously regarded our department as a place where questions disappeared. By the end they were telling us about problems before they became urgent. Were I to start again, I would involve them even sooner and publish a brief weekly note explaining what we had learned. Progress that others cannot see is easily mistaken for no progress at all, and support tends to fade in silence.
+
+## The economics of attention
+focus: Cláusulas participiales
+words: by and large=en general; engagement=interacción del usuario; at stake=en juego; nudge=empujoncito; worn off=desvanecido; in its own right=por derecho propio
+
+Having spent several years building applications that competed for people's time, I have become somewhat ambivalent about a word that our industry uses with great enthusiasm. Engagement sounds wholesome. It suggests that users are interested, involved and receiving something of value. By and large, however, what gets measured is simply how often they return and how long they stay, figures that make no distinction between someone who finds a tool indispensable and someone who cannot quite manage to put it down.
+
+Faced with a target expressed in minutes, even well-intentioned teams drift towards techniques that exploit ordinary human weaknesses. A notification is timed to arrive when resistance is low. A page is arranged so that it never reaches a natural end. Rewards appear at unpredictable intervals, keeping the hand moving long after the pleasure has worn off. None of these decisions need be made by anyone with bad intentions. Each is tested, found to improve the figure and adopted, the cumulative effect being something that no individual would have chosen to design.
+
+It would be too easy to conclude that all persuasion is manipulation. A reminder to take medicine is a nudge, and so is a default setting that protects privacy. The question worth asking is whether the person, fully aware of what was being done and why, would be likely to approve. Where the answer is obviously no, we are not helping anyone to pursue their aims. We are substituting our own, while relying on the fact that they are too busy to notice.
+
+Changing this is harder than lamenting it, given that revenue is often at stake. Some companies have begun to track whether users achieve what they came to do, and to treat a short successful visit as a victory rather than a failure. Others ask a sample of customers, some weeks later, whether the time was well spent. Such measures are imperfect and slower to collect. They do, however, restore a consideration that the simpler numbers had quietly removed, namely that the user is a person whose attention has value in its own right.
+
+## When to rewrite
+focus: Subjuntivo formal y condicionales invertidos
+words: untenable=insostenible; on balance=en conjunto; lest=no sea que; incremental=gradual; in earnest=en serio; hinges on=depende de
+
+Few proposals divide a team as reliably as the suggestion that an old system be rewritten. Advocates point to code that nobody understands, to tools that are no longer supported and to features that cost ten times what they ought to. Sceptics reply that the existing system, however unattractive, has one overwhelming advantage, which is that it works. Behind its most peculiar lines there frequently lie lessons learned from real customers, lessons that a fresh design is apt to forget.
+
+Were the decision merely technical, it would be considerably easier. In practice it hinges on questions that engineers are not always well placed to answer. How long can the business tolerate a period in which improvements arrive slowly or not at all? Who will maintain the old product while the new one is under construction? Should the most knowledgeable people be assigned to the rewrite, the existing system will suffer. Should they remain behind, the replacement will be built by those who least understand what it must do.
+
+This is why many experienced teams insist that any modernisation be incremental. One function at a time is moved to the new design, placed into real use and verified before the next is attempted. The approach lacks glamour and requires the old and new parts to coexist, sometimes awkwardly, for a considerable period. Its great merit is that it delivers value along the way. Were funding to be withdrawn halfway through, the organisation would still possess a working product that was better than the one it started with.
+
+There are, admittedly, circumstances in which the old foundations become untenable, as when no one can obtain security updates for them. Even then, it is essential that the existing behaviour be recorded before work begins in earnest, lest the team discover after the launch that something customers depended on has vanished. On balance, I would want the burden of proof to rest on those who propose starting over. That is not because new designs are suspect, but because the cost of being wrong is so large and so slow to reveal itself.
+
+## Writing that persuades
+focus: Cohesión y marcadores del discurso
+words: buried=enterrado; cut to the chase=ir al grano; notwithstanding=a pesar de; spell out=explicar claramente; hedge=evitar pronunciarse; at a glance=de un vistazo
+
+Engineers are often surprised to discover how much of their influence depends on writing. A sound idea, poorly expressed, may be ignored for months, whereas a mediocre one presented with clarity can be approved in an afternoon. This is not entirely unjust. A reader who cannot follow an argument has no means of judging whether it is correct, and busy people will not usually labour to reconstruct what the author failed to spell out.
+
+The most common fault is that the conclusion is buried. The writer, having reached it by a long and interesting route, is inclined to take the reader along the same path, recounting every dead end before revealing what should be done. Managers, meanwhile, are reading the first few lines on their phones between meetings. It is far better to cut to the chase. State what you recommend, what it will cost and what decision you need, and only then explain how you arrived there.
+
+A second fault is excessive caution. Notwithstanding the value of admitting uncertainty, a document in which every sentence is qualified leaves the reader with nothing to act upon. There is a difference between saying that a risk exists but that we consider it acceptable, and saying that it is perhaps not impossible that some difficulty might arise. The former takes a position that can be challenged. The latter is designed, consciously or otherwise, so that the author can never be shown to have been mistaken. To hedge in this way is to hand the judgement back to someone who knows less than you do.
+
+Finally, consider the shape of the page. Headings that make claims are more informative than headings that merely name topics, and a short table can show at a glance what three paragraphs would obscure. Above all, leave time to revise. The first draft is where one finds out what one thinks, and the second is where that discovery is arranged for somebody else. Reading it aloud is a humble technique that remains surprisingly effective, for any sentence which leaves you short of breath is probably doing the same to your reader.
+
+## Leading without authority
+focus: Estructuras enfáticas con what y it
+words: buy-in=apoyo de los demás; lead by example=predicar con el ejemplo; sway=influir; follow-through=constancia hasta el final; steamroll=imponerse arrollando; earns a hearing=hace que te escuchen
+
+What surprised me most about becoming a senior engineer was how little I could simply order anyone to do. My title suggested influence, yet the people whose habits I wished to change did not report to me and were under no obligation to agree. It was not authority that moved a proposal forward. What did was a slow accumulation of small things, most of which would never appear in a description of the job.
+
+It is credibility that earns a hearing in the first place, and credibility is built largely through follow-through. Someone who fixes what they promised to fix, admits when they were wrong and helps with tasks that bring no glory will be listened to when they raise a concern. Someone who appears only to deliver opinions will not, however brilliant those opinions may be. To lead by example sounds like a platitude until one notices how quickly a team copies what its respected members actually do, as opposed to what they recommend.
+
+What tends to fail is arriving with a finished solution and seeking buy-in afterwards. People who have had no part in shaping an idea are apt to find fault with it, partly from genuine doubt and partly from a reasonable wish not to be steamrolled. It is far more effective to begin by describing the problem and asking how others experience it. The eventual answer may well resemble what you had in mind, but it will contain improvements you had not thought of, and others will defend it in your absence.
+
+There are limits to all this. Consensus is not always available, and an endless search for it can become a way of avoiding responsibility. What a good leader does at that point is state plainly that opinions remain divided, propose a decision that can later be reversed and name the evidence that would justify reversing it. It is surprising how readily dissenters will cooperate on those terms. They have been heard, they know what would change the outcome and nobody has pretended that their objections were foolish. That alone can sway a sceptic more than any clever argument.
+
+## The hidden cost of dependencies
+focus: Nominalización propia del registro formal
+words: reliance=dependencia; scrutiny=escrutinio; liability=riesgo, lastre; vetting=revisión previa; abandonment=abandono; take stock=hacer inventario y evaluar
+
+The ease with which external components can now be added to a project has transformed the way software is produced. A capability that would once have required weeks of effort is obtained with a single command. The benefit is real and it would be absurd to renounce it. Less frequently discussed, however, is the fact that each addition constitutes a lasting commitment, whose costs are deferred and whose extent is rarely apparent at the moment of installation.
+
+A component brings with it further components, chosen by people who have no knowledge of our circumstances. An application that declares twenty dependencies may in practice rely on several hundred. The discovery of a weakness in any one of them can require urgent action, and the absence of anyone in the team who has ever heard of it does not diminish our responsibility. Customers whose information has been exposed are unlikely to be consoled by the explanation that the fault lay in someone else's code.
+
+Then there is the question of continuity. Much of what we depend upon is maintained voluntarily, and the withdrawal of a single exhausted individual can leave a widely used tool without a caretaker. Abandonment is seldom announced. It reveals itself gradually, through the accumulation of unanswered reports and the growing difficulty of upgrading anything else. By the time the problem receives proper scrutiny, the component may be so thoroughly woven into the system that its replacement is a project in its own right.
+
+None of this argues for writing everything ourselves, which would merely exchange one liability for a larger one. It argues for a degree of vetting proportionate to the risk. Before introducing something new, we might ask who maintains it, how promptly problems have been addressed in the past and how difficult it would be to remove. It is also worth our while to take stock once or twice a year and discard what is no longer used. A reliance that has been examined and accepted is a very different thing from one that was acquired on a busy afternoon and then forgotten.
+
+## Burnout and sustainable pace
+focus: Lenguaje emocional y matizado
+words: creeping=que avanza poco a poco; detachment=desapego; being run down=estar agotado; taking its toll=pasando factura; heroics=heroicidades; bounce back=recuperarse
+
+Burnout rarely announces itself. It is a creeping condition which the person affected is often the last to recognise. At first there is merely a tiredness that a weekend does not quite dispel. Later comes a certain detachment, so that problems which once provoked curiosity now provoke nothing but irritation. By the time someone admits to being run down, they have frequently been compensating for months, working longer precisely because each task has begun to take longer.
+
+Our industry has an unfortunate habit of celebrating heroics. The engineer who stays up all night to rescue a release is thanked in public, while the one who prevented the emergency by careful planning goes unnoticed. It would be surprising if people did not draw the obvious conclusion. Occasional intensity is unavoidable and can even be exhilarating. The trouble arises when the exception becomes the arrangement, and a schedule that could only be met through sacrifice is followed by another of exactly the same kind.
+
+Advice directed solely at individuals tends to miss the point. Sleep, exercise and time away from screens are all worthwhile, yet no amount of them will compensate for work that is chronically impossible. Those who are most conscientious are often the most exposed, since they find it hardest to leave something undone. A manager who notices that the same name appears on every urgent task should not feel reassured. The pressure is taking its toll somewhere, whether or not it is visible yet.
+
+A sustainable pace is not a leisurely one. It is a rate of work that could be maintained for years, with enough slack to absorb a crisis when one genuinely occurs. Creating it requires the unglamorous business of declining some requests, sharing the knowledge that only one person holds and treating repeated overtime as a fault in planning. People can bounce back from a hard month. What they struggle to recover from is the dawning belief that nothing will ever be different, and that nobody who could change it is paying attention.
+
+## Ethics in small decisions
+focus: Dilemas y concesiones
+words: albeit=aunque; dubious=dudoso; go along with=aceptar sin estar convencido; grey area=zona gris; speak up=alzar la voz; complicit=cómplice
+
+Discussions about ethics in technology tend to dwell on dramatic cases: surveillance on a vast scale, machines that decide who receives a loan, systems whose failure could cost lives. These matter enormously. Yet most of us will never be asked to design anything of the kind. Our dilemmas are smaller and arrive disguised as ordinary requests, often with a deadline attached and usually from a colleague we like, who would be astonished to hear that any moral question was involved.
+
+Suppose you are asked to make the button that cancels a subscription slightly harder to find. No one is harmed. The option still exists, albeit several screens deep, and a competitor does something similar. Or you are asked to describe a feature as secure when you know that it has not been properly examined. Each case occupies what people like to call a grey area. The phrase is useful when a matter is genuinely uncertain, and rather less so when it serves to avoid looking at something that is merely inconvenient.
+
+The pressure to go along with a dubious decision is considerable. One does not wish to appear self-righteous or to imply that others are behaving badly. It is easy to reason that the choice belongs to somebody senior and that one is only carrying out instructions. There is something in this, since nobody can contest every judgement. But whoever builds a thing knowing that it will mislead people can hardly claim to be a mere bystander. Silent cooperation makes us, in a modest way, complicit.
+
+To speak up need not mean staging a confrontation. Often it is enough to ask a plain question in a friendly tone. Would we be comfortable explaining this to the customer? What do we expect will happen to the people who do not notice? Framed as a concern about reputation or trust, the point may be received far better than an accusation. Sometimes you will lose the argument, and occasionally you will find that you were mistaken. Either outcome is preferable to discovering, years later, that you had stopped asking altogether.
+
+## The art of estimation
+focus: Probabilidad y grados de certeza
+words: bound to=sin duda va a; in all likelihood=con toda probabilidad; remote=remota; ballpark figure=cifra aproximada; pin down=concretar; err on the side of=pecar de
+
+Asked how long a piece of work will take, most developers give a single number, and most listeners treat it as a promise. Both parties know better. An estimate is a statement about an uncertain future, and presenting it as a fixed quantity conceals the very information that a sensible decision requires. It would be far more useful to say that the task will in all likelihood take a week, that it could conceivably take three and that the chance of finishing in two days is remote.
+
+The reluctance to speak in this way is understandable. A range can sound evasive, as though one were unwilling to be held to anything. Managers who must give dates to customers are bound to press for something firmer. Yet the pressure to pin down a figure prematurely tends to produce either reckless optimism or so much padding that the number loses all meaning. Neither serves the person who has to decide whether the work is worth doing at all.
+
+One remedy is to make the sources of doubt explicit. If the difficulty lies in an external service that nobody has used before, say so, and propose a day of investigation before committing to a date. A ballpark figure offered today may then be replaced by a considerably narrower one next week. It also helps to compare the task with similar ones already completed. Our memory of how long things took is notoriously generous, whereas the records, where they exist, are unlikely to flatter us.
+
+Finally, estimates ought to be revised openly as knowledge accumulates. There is a curious tendency to defend an early guess as though changing it were a confession of incompetence. A weather forecaster who refused to update a prediction in the face of new evidence would not be admired for consistency. Where the cost of being late is severe, it is reasonable to err on the side of caution. Where it is slight, a bolder figure may do no harm. What matters is that the people relying on it understand which of the two they have been given.
+
+## Open source and responsibility
+focus: Concesión: however, much as, whatever
+words: take for free=aprovechar sin dar nada; upkeep=mantenimiento; goodwill=buena voluntad; entitled=con derecho a exigir; chip in=contribuir; dry up=agotarse
+
+Much of the digital world rests on software that anyone may take for free. It routes messages, secures connections and interprets the files we open without a moment's thought. However remarkable the arrangement may be, it contains a tension that the industry has been slow to confront. The benefits are spread across millions of organisations, while the burden of upkeep frequently falls on a few individuals who receive little for it beyond the satisfaction of having been useful.
+
+Much as users appreciate these tools, their messages do not always show it. Maintainers describe reports written in the tone of a disappointed customer, demanding that a fault be fixed by the end of the week. The writers appear to feel entitled to a service for which they have paid nothing. Whatever the frustration behind such messages, they consume the one resource that cannot be replenished at will. Goodwill, once exhausted, is not easily restored, and many projects have been abandoned for precisely this reason.
+
+Companies that depend on a project have obvious reasons to chip in, quite apart from any sense of fairness. Money is one form of support, though not the only one. An employee could be allowed a few hours a month to review changes, improve the documentation or reproduce reported problems. Such work is modest, yet it relieves the maintainer and builds an understanding within the company that would prove invaluable in an emergency. Should the original authors ever step back, someone would already know how things fit together.
+
+It would be naive to imagine that generosity alone will solve the matter. Organisations tend to pay for what they cannot obtain otherwise, and free software can by definition be obtained otherwise. Foundations, sponsorship schemes and public funding have each helped to some degree, although none reaches every corner. What individuals can do is more limited but not trivial. A courteous report, a small correction or a note of thanks costs very little. Where such gestures dry up entirely, we should not be surprised if the software eventually does too.
+
+## Change and resistance
+focus: Lenguaje figurado y persuasión
+words: dig their heels in=negarse en redondo; won over=convencido, ganado; sceptic=escéptico; from the top down=impuesto desde arriba; teething problems=dificultades iniciales; take root=arraigar
+
+Introducing a new way of working is rarely defeated by a frontal attack. More commonly it dies of polite neglect. Everyone nods at the presentation, a few people try the new tool for a week and, once attention moves elsewhere, the old habits quietly return. Those responsible may then conclude that their colleagues dig their heels in against anything unfamiliar. The explanation is convenient, since it places the fault entirely with other people, and it is usually incomplete.
+
+Resistance often contains information. The developer who objects to a mandatory checklist may have noticed that it duplicates an automatic test. The support worker who continues to use a private spreadsheet may be recording something for which the new system has no field. To treat such people as obstacles is to discard the knowledge most likely to save the initiative from its own blind spots. A thoughtful sceptic, patiently heard, is frequently worth more than several enthusiasts who will applaud anything.
+
+Changes imposed from the top down can succeed, particularly where safety or legal duties leave no room for choice. Elsewhere they tend to produce compliance on the surface and improvisation underneath. It is generally wiser to begin with a single team that actually feels the problem, let them adapt the proposal and allow others to see the results. People are far more readily won over by a colleague who says that the thing saved them an afternoon than by any number of diagrams explaining why it ought to.
+
+One should also expect a period in which matters become worse before they improve. Teething problems are inevitable, and a team which has not been warned about them will interpret each as proof that the idea was misguided. Saying openly that the first month will be awkward, and agreeing on a date to judge the outcome, buys a measure of patience. Should the results still disappoint on that date, there is no shame in abandoning the experiment. A willingness to reverse course is, paradoxically, one of the things that helps new practices take root.
+
+## The interview, the other side
+focus: Preguntas sofisticadas y registro profesional
+words: put the person at ease=tranquilizar a la persona; probe=indagar; gloss over=pasar por alto; track record=trayectoria; snap judgement=juicio precipitado; stand out=destacar
+
+Candidates tend to imagine that the people interviewing them are supremely confident judges. Having sat on the other side of the table many times, I can report that this is far from the case. Deciding within an hour whether someone will be a good colleague for years is an almost absurd undertaking, and anyone who claims to do it reliably has probably not checked how their decisions turned out. The best we can do is to reduce the influence of our own snap judgements.
+
+The first task is to put the person at ease. Nervous people reveal very little about how they normally think, and an atmosphere of examination rewards those who are merely practised at interviews. I begin by asking the candidate to describe a piece of work they know well and are pleased with. It is here that the most informative details emerge. I probe gently: what alternatives did they consider, what went wrong and what would they do differently if they were starting tomorrow?
+
+The quality of an answer often lies less in its polish than in its honesty. Those who have genuinely done the work usually remember its awkward corners, and they are willing to say that a particular decision still troubles them. Those who watched from a distance tend to speak in smooth generalities and to gloss over any difficulty. A candidate who says that they do not know, and then reasons aloud about how they might find out, will stand out more favourably than one who bluffs with great assurance.
+
+It is worth remembering that the interview runs in both directions. The person opposite is deciding whether to spend a large part of their life with us, and they will notice if we are distracted, dismissive or unprepared. Before closing, I invite them to ask whatever they like and try to answer candidly, including questions about our weaknesses. Some of the strongest candidates have chosen to join us after hearing about a problem we had not solved. A track record of pretending that everything is wonderful would hardly have persuaded them.
+
+## Explaining technology to anyone
+focus: Reformular y aclarar
+words: jargon=jerga; put it another way=dicho de otro modo; get an idea across=transmitir una idea; dumb down=simplificar en exceso; analogy=analogía; lost the thread=perdido el hilo
+
+The ability to explain a technical matter to a person outside the field is often regarded as a pleasant extra, something to be admired in those who happen to possess it. I would argue that it is closer to a core professional duty. Decisions about budgets, risks and priorities are frequently taken by people who have never written a line of code. If they cannot understand what is at stake, they will decide on the basis of confidence, charm or habit.
+
+The obvious obstacle is jargon, which is difficult to notice precisely because it has become second nature. Words that seem perfectly ordinary to us may convey nothing at all, or, more dangerously, something quite different. Yet the remedy is not to dumb down the subject. A finance director is no less intelligent for being unfamiliar with our vocabulary. What is required is to select the consequences that matter to the listener and to express them in terms of time, money, safety or the experience of customers.
+
+An analogy can get an idea across remarkably well, provided that one remembers where it ceases to apply. Comparing a database index to the index of a book conveys why searching becomes faster. It says nothing about why adding many indexes can make saving information slower, and someone who pushes the comparison too far may draw the wrong conclusion. It is therefore wise to state the limit openly, or to put it another way if the first attempt has evidently not landed.
+
+The most reliable guide is the listener. Watch for the moment at which they stop asking questions, since it may indicate that they have understood or, just as easily, that they have lost the thread and are too polite to say so. Inviting them to summarise the decision in their own words is a tactful way of finding out. If the summary is mistaken, the fault is ours and another route must be tried. Explaining well is not a performance in which one displays knowledge. It is an act of consideration for someone else's time and judgement.
+
+## Looking back and ahead
+focus: Reflexión y planes a largo plazo
+words: come a long way=haber avanzado mucho; plateau=estancamiento; take up=empezar una actividad; for their own sake=por sí mismas; keep at it=perseverar; second nature=algo natural
+
+If you have reached this final text, you have come a long way. Twelve weeks ago you were perhaps reading each sentence with some caution, stopping at unfamiliar expressions and wondering whether the sounds you produced resembled what was intended. It is unlikely that all of that hesitation has disappeared. Progress in a language is rarely as visible from the inside as one would wish, and the last stretch before an advanced level is notorious for feeling like a plateau.
+
+One way of measuring the distance travelled is to return to the very first reading in this plan and record it again. Compare not only the number of words that are recognised but also the ease with which you move through a long sentence, the places where you pause and whether your attention is free to follow the meaning. Structures that once demanded deliberate effort, such as a conditional or an inverted clause, may by now be starting to feel like second nature.
+
+It would be misleading to suggest that reading aloud, however diligently practised, is enough. Real conversations are untidy. People interrupt, mumble, change their minds halfway through a sentence and use expressions that no textbook anticipated. To be comfortable amid all that, you will need to listen to unscripted speech, to argue about things you care about and to write messages that somebody actually has to answer. Consider joining a discussion group or contributing to a project where English is the common language.
+
+Above all, choose activities that you would be willing to pursue for their own sake. Few people sustain an exercise for years purely out of duty, whereas almost anyone will keep at it if the content interests them. Take up a podcast about your trade, read an author you enjoy or follow a long debate from beginning to end. There will be weeks when you do nothing at all, and that need not matter. What counts is coming back. The language will not have gone anywhere, and neither will most of what you have learned.

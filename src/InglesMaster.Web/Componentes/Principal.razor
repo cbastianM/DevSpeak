@@ -1,0 +1,275 @@
+@implements IDisposable
+
+@if (_fallo is not null)
+{
+    <div class="centrado">
+        <p>@_fallo</p>
+        <a class="boton principal" href=".">Reintentar</a>
+    </div>
+}
+else if (!_listo)
+{
+    <p class="centrado">Cargando…</p>
+}
+else if (_usuario is null)
+{
+    <div class="centrado ingreso">
+        <h1>DevSpeak</h1>
+        <p class="lema">Habla inglés técnico <em>sin miedo</em></p>
+        <button class="boton principal grande" @onclick="EntrarAsync">Entrar con Google</button>
+        @if (_avisoIngreso is not null)
+        {
+            <p class="aviso">@_avisoIngreso</p>
+        }
+        <p class="suave pequeno">
+            Se guardan tu nombre, tu correo y tu progreso. Cuando grabas, tu navegador envía el audio
+            a su propio servicio de voz (Google o Microsoft) para convertirlo en texto.
+        </p>
+    </div>
+}
+else if (_almacen is null)
+{
+    <p class="centrado">Cargando tu progreso…</p>
+}
+else
+{
+    <header>
+        <strong class="marca">DevSpeak</strong>
+        <nav>
+            <button class="@Activa(Pestana.Practicar)" @onclick="() => Ir(Pestana.Practicar)">Practicar</button>
+            <button class="@Activa(Pestana.Calendario)" @onclick="() => Ir(Pestana.Calendario)">Calendario</button>
+            <button class="@Activa(Pestana.Repasar)" @onclick="() => Ir(Pestana.Repasar)">@TituloRepaso</button>
+        </nav>
+        <span class="suave pequeno">@_almacen.Estado</span>
+        <span class="usuario">@_usuario.Nombre <button class="boton fantasma" @onclick="SalirAsync">Salir</button></span>
+    </header>
+
+    <main>
+        @if (_pestana == Pestana.Practicar)
+        {
+            <div class="cabecera">
+                <div>
+                    <h2>@_titulo</h2>
+                    <p class="suave">@_subtitulo</p>
+                </div>
+                <button class="boton fantasma" @onclick="TextoNuevoAsync" disabled="@_grabando">+ Texto propio</button>
+            </div>
+
+            <div class="dos">
+                <section class="tarjeta">
+                    <div class="fila">
+                        <span class="rotulo">TEXTO PARA LEER</span>
+                        @if (_leccion is not null)
+                        {
+                            <span class="partes">
+                                <button class="boton fantasma" title="Parte anterior" disabled="@(_parte == 0 || _grabando)" @onclick="() => CambiarParteAsync(-1)">‹</button>
+                                <strong>Parte @(_parte + 1) de @_leccion.Parts.Count</strong>
+                                <button class="boton fantasma" title="Parte siguiente" disabled="@(_parte == _leccion.Parts.Count - 1 || _grabando)" @onclick="() => CambiarParteAsync(1)">›</button>
+                            </span>
+                        }
+                        @if (_resultado is not null && !_grabando)
+                        {
+                            <button class="boton fantasma derecha" @onclick="Limpiar">Ver sin colores</button>
+                        }
+                    </div>
+                    @if (_resultado is not null)
+                    {
+                        <div class="texto grande">@TextoEvaluado(_resultado)</div>
+                    }
+                    else if (_editando)
+                    {
+                        <textarea class="editor" value="@_texto" @oninput="EscribirTexto" placeholder="Escribe o pega aquí un texto en inglés"></textarea>
+                        <button class="boton secundario" @onclick="() => _editando = false">Listo</button>
+                    }
+                    else
+                    {
+                        @TextoConTerminos("texto-leer", _texto, "grande")
+                    }
+                </section>
+
+                <section class="tarjeta">
+                    <div class="fila">
+                        <span class="rotulo">LO QUE ESTÁS DICIENDO</span>
+                        @if (_puntuacion is { } puntos)
+                        {
+                            <span class="puntos derecha @(puntos >= LessonProgress.PassingScore ? "aprobado" : "")">@puntos / 100</span>
+                        }
+                    </div>
+                    <div class="texto grande">
+                        @if (_resultado is null || _resultado.Spoken.Count == 0)
+                        {
+                            <span class="suave">@_pista</span>
+                        }
+                        else
+                        {
+                            @foreach (var palabra in _resultado.Spoken)
+                            {
+                                <span class="@(palabra.Matched ? "" : "mal")">@(palabra.Text + " ")</span>
+                            }
+                        }
+                    </div>
+                </section>
+            </div>
+
+            <section class="tarjeta">
+                <div class="controles">
+                    <button class="boton secundario" disabled="@_grabando" @onclick="() => EscucharAsync(_texto)">@(_leyendo ? "■ Parar" : "🔊 Escuchar")</button>
+                    <button class="boton secundario" disabled="@_grabando" @onclick="() => DecirFraseAsync(_frase + 1)">⏭ Siguiente frase</button>
+                    <button class="boton secundario" disabled="@_grabando" @onclick="() => DecirFraseAsync(Math.Max(_frase, 0))">↻ Repetir</button>
+                    <button class="boton grabar @(_grabando ? "activo" : "")" disabled="@_ocupado" @onclick="GrabarAsync">@(_grabando ? "■ Detener" : "🎙 Grabar")</button>
+                    <button class="boton secundario" disabled="@(!_hayGrabacion || _grabando)" @onclick="ReproducirAsync">▶ Mi grabación</button>
+                </div>
+                <div class="controles">
+                    <label class="suave">Voz
+                        <select @bind="_voz">
+                            @if (_voces.Count == 0)
+                            {
+                                <option value="">Voz del navegador</option>
+                            }
+                            @foreach (var voz in _voces)
+                            {
+                                <option value="@voz.Id">@voz.Nombre</option>
+                            }
+                        </select>
+                    </label>
+                    <label class="suave">Velocidad
+                        <input type="range" min="0.6" max="1.3" step="0.1" @bind="_velocidad" @bind:event="oninput" @bind:culture="System.Globalization.CultureInfo.InvariantCulture" />
+                        @_velocidad.ToString("0.0")×
+                    </label>
+                </div>
+            </section>
+
+            <p role="status">@_estado</p>
+            <p class="leyenda">
+                <span class="bien">● Bien</span>
+                <span class="dudosa">● Dudosa</span>
+                <span class="mal">● Se entendió otra palabra</span>
+                <span class="falta">● No se oyó</span>
+                <span class="suave">● Pendiente</span>
+                <span><span class="termino">Resaltado</span> tiene significado: haz clic.</span>
+            </p>
+        }
+        else if (_pestana == Pestana.Calendario)
+        {
+            var completas = StudyPlan.Lessons.Count(Avance.IsCompleted);
+            var partes = StudyPlan.Lessons.Sum(l => l.Parts.Count);
+            var superadas = StudyPlan.Lessons.Sum(Avance.PassedParts);
+            var dia = DiaElegido;
+            var fecha = _elegido.ToString("dddd d 'de' MMMM", Spanish).ToUpper(Spanish);
+
+            <div class="cabecera">
+                <div>
+                    <h2>Calendario de inglés técnico</h2>
+                    <p class="suave">Una lectura nueva de lunes a viernes; el fin de semana repites la más floja. Se supera cada parte con 80 puntos.</p>
+                </div>
+                <button class="boton fantasma" @onclick="EmpezarEstaSemanaAsync">Empezar el plan esta semana</button>
+            </div>
+            <progress max="@partes" value="@superadas"></progress>
+            <p class="suave">@completas de @StudyPlan.Lessons.Count lecturas completadas · @superadas de @partes partes superadas</p>
+
+            <div class="calendario">
+                <section class="tarjeta">
+                    <div class="fila">
+                        <strong>@TituloMes</strong>
+                        <span class="derecha">
+                            <button class="boton fantasma" title="Semanas anteriores" @onclick="() => CambiarPagina(-1)">‹</button>
+                            <button class="boton fantasma" @onclick="() => ElegirDia(Today)">Hoy</button>
+                            <button class="boton fantasma" title="Semanas siguientes" @onclick="() => CambiarPagina(1)">›</button>
+                        </span>
+                    </div>
+                    <div class="semana rotulo"><span>LUN</span><span>MAR</span><span>MIÉ</span><span>JUE</span><span>VIE</span><span>SÁB</span><span>DOM</span></div>
+                    <div class="semana">
+                        @foreach (var casilla in Casillas)
+                        {
+                            <button class="@casilla.Clases" title="@casilla.Aviso" @onclick="() => PulsarDia(casilla.Fecha)" @ondblclick="PracticarElegidaAsync">
+                                <span class="numero">@casilla.Numero <b>@casilla.Marca</b></span>
+                                <span class="titulo">@casilla.Titulo</span>
+                            </button>
+                        }
+                    </div>
+                </section>
+
+                <section class="tarjeta">
+                    @if (dia.Lesson is not { } leccion)
+                    {
+                        <span class="rotulo">@fecha · SIN LECTURA (FUERA DEL PLAN)</span>
+                    }
+                    else
+                    {
+                        <span class="rotulo">@fecha@(dia.IsReview ? " · REPASO DE LA SEMANA" : "")</span>
+                        <h3>@leccion.Title</h3>
+                        <p class="suave">Semana @leccion.Week · Nivel @leccion.Level · @leccion.WordCount palabras · @Avance.PassedParts(leccion) de @leccion.Parts.Count partes superadas<br />@leccion.Focus</p>
+                        <button class="boton principal" @onclick="PracticarElegidaAsync">🎙 Practicar esta lectura</button>
+                        <button class="boton secundario" @onclick="() => EscucharAsync(leccion.Text)">@(_leyendo ? "■ Parar" : "🔊 Escuchar completa")</button>
+                        <button class="boton secundario" @onclick="VocabularioAlRepaso">+ Vocabulario al repaso</button>
+                        <p class="suave">@_notaVocabulario</p>
+                        @TextoConTerminos("texto-dia", leccion.Text, "")
+                        <p class="rotulo">VOCABULARIO</p>
+                        @foreach (var item in leccion.Vocabulary)
+                        {
+                            <p><strong>@item.Term</strong><br /><span class="suave">@item.Meaning</span></p>
+                        }
+                    }
+                </section>
+            </div>
+        }
+        else
+        {
+            <div class="cabecera">
+                <div>
+                    <h2>Repaso</h2>
+                    <p class="suave">@ResumenRepaso</p>
+                </div>
+            </div>
+
+            @if (TarjetaVisible is { } tarjeta)
+            {
+                <div class="repaso-rejilla">
+                    <section class="tarjeta lista">
+                        @foreach (var otra in Tarjetas.Due(Today))
+                        {
+                            <button class="@(otra == tarjeta ? "activa" : "")" @onclick="() => ElegirTarjeta(otra)">@otra.Word</button>
+                        }
+                    </section>
+                    <section class="tarjeta" @key="tarjeta">
+                        <h1>@tarjeta.Word</h1>
+                        @TextoConTerminos("texto-tarjeta", tarjeta.Sentence, "")
+                        <p class="suave">
+                            @(tarjeta.Heard is not null ? $"La última vez se entendió «{tarjeta.Heard}»."
+                                : tarjeta.FromPlan ? "Vocabulario del plan." : "La última vez no se oyó.")
+                        </p>
+                        <p class="rotulo">SIGNIFICADO</p>
+                        <textarea value="@tarjeta.Meaning" @onchange="e => CambiarSignificado(tarjeta, e)"></textarea>
+                        <div class="controles">
+                            <button class="boton principal" @onclick="() => PracticarTarjetaAsync(tarjeta)">🎙 Practicar en voz alta</button>
+                            <button class="boton secundario" @onclick="() => HablarAsync([tarjeta.Word], VelocidadPalabra)">🔊 Palabra</button>
+                            <button class="boton secundario" @onclick="() => HablarAsync([tarjeta.Sentence])">🔊 Frase</button>
+                            <button class="boton secundario" @onclick="() => YaLaSe(tarjeta)">✓ Ya la sé</button>
+                            <button class="boton fantasma" @onclick="() => Quitar(tarjeta)">🗑 Quitar</button>
+                        </div>
+                    </section>
+                </div>
+            }
+        }
+    </main>
+
+    @if (_significado is { } ficha)
+    {
+        <aside class="ficha">
+            <button class="boton fantasma derecha" title="Cerrar" @onclick="CerrarSignificado">✕</button>
+            @if (ficha.IsPhrasalVerb)
+            {
+                <span class="rotulo">PHRASAL VERB</span>
+            }
+            <h3>@ficha.Term</h3>
+            <p>@(ficha.Meaning ?? "No está en el glosario. Puedes añadirla al repaso y escribir allí su significado.")</p>
+            @if (!string.Equals(ficha.Form, ficha.Term, StringComparison.OrdinalIgnoreCase))
+            {
+                <p class="suave">En el texto: «@ficha.Form»</p>
+            }
+            <button class="boton secundario" @onclick="() => HablarAsync([ficha.Term], VelocidadPalabra)">🔊 Escuchar</button>
+            <button class="boton principal" @onclick="SignificadoAlRepaso">+ Al repaso</button>
+            <p class="suave">@_notaSignificado</p>
+        </aside>
+    }
+}

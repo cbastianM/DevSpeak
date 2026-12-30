@@ -1,0 +1,452 @@
+<Window x:Class="InglesMaster.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:InglesMaster.App"
+        Title="DevSpeak"
+        Width="1280" Height="800" MinWidth="1060" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        FontSize="14">
+    <Window.Resources>
+        <ResourceDictionary Source="Theme.xaml" />
+    </Window.Resources>
+
+    <Grid>
+    <TabControl x:Name="MainTabs" Style="{StaticResource SideTabs}">
+
+        <!-- ───────────── Practicar ───────────── -->
+        <TabItem Header="Practicar" Tag="&#xE720;" Style="{StaticResource NavItem}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0" Margin="0,0,0,16">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource Ghost}" Click="NewText_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" />
+                                <TextBlock Text="Texto propio" />
+                            </StackPanel>
+                        </Button>
+                        <ComboBox x:Name="Engine" SelectedIndex="0" Width="240">
+                            <ComboBoxItem Content="Vosk: marca mientras lees" />
+                            <ComboBoxItem Content="Whisper: evalúa al terminar" />
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,16,0">
+                        <TextBlock x:Name="LessonTitle" Style="{StaticResource PageTitle}" />
+                        <TextBlock x:Name="LessonSubtitle" Style="{StaticResource Subtle}" Margin="0,2,0,0" />
+                    </StackPanel>
+                </DockPanel>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MinWidth="260" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" MinWidth="260" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource Card}">
+                        <DockPanel>
+                            <DockPanel DockPanel.Dock="Top" Height="34" Margin="0,0,0,8">
+                                <Button x:Name="EditButton" DockPanel.Dock="Right" Style="{StaticResource Ghost}"
+                                        Padding="10,4" Margin="0" Click="Edit_Click" Visibility="Collapsed">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE70F;" />
+                                        <TextBlock Text="Editar" />
+                                    </StackPanel>
+                                </Button>
+                                <TextBlock Style="{StaticResource SectionLabel}" Text="TEXTO PARA LEER" />
+                                <StackPanel x:Name="PartNav" Orientation="Horizontal" Margin="14,0,0,0" HorizontalAlignment="Left">
+                                    <Button x:Name="PreviousPartButton" Style="{StaticResource Ghost}" Padding="8,4" Margin="0"
+                                            Click="PreviousPart_Click" ToolTip="Parte anterior">
+                                        <TextBlock FontFamily="{StaticResource Icons}" Text="&#xE76B;" />
+                                    </Button>
+                                    <TextBlock x:Name="PartLabel" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                    <Button x:Name="NextPartButton" Style="{StaticResource Ghost}" Padding="8,4" Margin="0"
+                                            Click="NextPart_Click" ToolTip="Parte siguiente">
+                                        <TextBlock FontFamily="{StaticResource Icons}" Text="&#xE76C;" />
+                                    </Button>
+                                </StackPanel>
+                            </DockPanel>
+                            <Grid>
+                                <!-- El editor y el texto marcado ocupan el mismo sitio; se ve uno a la vez. -->
+                                <TextBox x:Name="SourceText"
+                                         AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                         VerticalContentAlignment="Top" FontSize="20" Padding="10"
+                                         IsInactiveSelectionHighlightEnabled="True"
+                                         TextChanged="SourceText_TextChanged"
+                                         PreviewMouseLeftButtonUp="Text_MouseUp" />
+                                <local:TermHighlighter Target="{Binding ElementName=SourceText}" />
+                                <ScrollViewer x:Name="ResultView" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                                    <TextBlock x:Name="ResultText" TextWrapping="Wrap" FontSize="21" LineHeight="36" Margin="4" />
+                                </ScrollViewer>
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+
+                    <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent" />
+
+                    <Border Grid.Column="2" Style="{StaticResource Card}">
+                        <DockPanel>
+                            <DockPanel DockPanel.Dock="Top" Height="34" Margin="0,0,0,8">
+                                <Border x:Name="ScoreBadge" DockPanel.Dock="Right" CornerRadius="15" Padding="14,4"
+                                        Visibility="Collapsed">
+                                    <TextBlock x:Name="ScoreText" FontWeight="Bold" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Style="{StaticResource SectionLabel}" Text="LO QUE ESTÁS DICIENDO" />
+                            </DockPanel>
+                            <ScrollViewer x:Name="SpokenView" VerticalScrollBarVisibility="Auto">
+                                <TextBlock x:Name="SpokenText" TextWrapping="Wrap" FontSize="21" LineHeight="36" Margin="4" />
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,16,0,12" Padding="14">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Orientation="Horizontal">
+                                <Button x:Name="ListenButton" Style="{StaticResource Secondary}" Click="Listen_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="ListenIcon" Style="{StaticResource Icon}" Text="&#xE767;" />
+                                        <TextBlock x:Name="ListenLabel" Text="Escuchar" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource Secondary}" Click="NextSentence_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE893;" />
+                                        <TextBlock Text="Siguiente frase" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource Secondary}" Click="RepeatSentence_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE8EE;" />
+                                        <TextBlock Text="Repetir" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+
+                            <Button x:Name="RecordButton" Grid.Column="1" HorizontalAlignment="Center" Margin="0"
+                                    Style="{StaticResource Record}" Click="Record_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="RecordIcon" Style="{StaticResource Icon}" Text="&#xE720;" />
+                                    <TextBlock x:Name="RecordLabel" Text="Grabar" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button x:Name="ReplayButton" Grid.Column="2" Style="{StaticResource Secondary}" Margin="0"
+                                    Click="Replay_Click" IsEnabled="False">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Icon}" Text="&#xE768;" />
+                                    <TextBlock Text="Mi grabación" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+
+                        <WrapPanel Margin="0,12,0,0">
+                            <TextBlock Text="Voz" Style="{StaticResource Subtle}" VerticalAlignment="Center" Margin="2,0,8,0" />
+                            <ComboBox x:Name="Voices" MinWidth="230" Margin="0,0,24,0" />
+                            <TextBlock Text="Velocidad" Style="{StaticResource Subtle}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <Slider x:Name="SpeedSlider" Width="160" Minimum="0.6" Maximum="1.3" Value="1"
+                                    TickFrequency="0.1" IsSnapToTickEnabled="True" VerticalAlignment="Center"
+                                    ValueChanged="Speed_Changed" />
+                            <TextBlock x:Name="SpeedLabel" Text="1.0×" VerticalAlignment="Center" Margin="8,0,0,0" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Row="3">
+                    <TextBlock x:Name="Status" TextWrapping="Wrap"
+                               Text="Pulsa Grabar, lee el texto en voz alta y pulsa Detener." />
+                    <TextBlock TextWrapping="Wrap" FontSize="12" Margin="0,6,0,0" Style="{StaticResource Subtle}">
+                        <Run Foreground="#5FD08A" Text="● Bien" />
+                        <Run Text="   " />
+                        <Run Foreground="#F0B455" Text="● Dudosa" />
+                        <Run Text="   " />
+                        <Run Foreground="#FF7B7B" Text="● Se entendió otra palabra" />
+                        <Run Text="   " />
+                        <Run Foreground="#FF7B7B" Text="● No se oyó" TextDecorations="Underline" />
+                        <Run Text="   " />
+                        <Run Text="● Pendiente" />
+                        <Run Text="   ·   " />
+                        <Run Background="{StaticResource TermHighlight}" Text=" Resaltado " />
+                        <Run Text=" tiene significado: haz clic." />
+                    </TextBlock>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+
+        <!-- ───────────── Calendario ───────────── -->
+        <TabItem Header="Calendario" Tag="&#xE787;" Style="{StaticResource NavItem}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Margin="0,0,0,14">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource Ghost}" Margin="0" Click="Restart_Click"
+                                VerticalAlignment="Top" Content="Empezar el plan esta semana" />
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource PageTitle}" Text="Calendario de inglés técnico" />
+                            <TextBlock Style="{StaticResource Subtle}" Margin="0,2,0,10"
+                                       Text="Una lectura nueva de lunes a viernes; el fin de semana repites la más floja. Se supera cada parte con 80 puntos." />
+                        </StackPanel>
+                    </DockPanel>
+                    <ProgressBar x:Name="PlanBar" Height="6" Foreground="{StaticResource Accent}" />
+                    <TextBlock x:Name="PlanSummary" Style="{StaticResource Subtle}" Margin="0,6,0,0" />
+                </StackPanel>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" MinWidth="460" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" MinWidth="260" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Style="{StaticResource Card}" Padding="10">
+                        <DockPanel>
+                            <DockPanel DockPanel.Dock="Top" Margin="4,0,0,8">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Style="{StaticResource Ghost}" Margin="0" Click="PreviousPage_Click" ToolTip="Semanas anteriores">
+                                        <TextBlock FontFamily="{StaticResource Icons}" Text="&#xE76B;" />
+                                    </Button>
+                                    <Button Style="{StaticResource Ghost}" Margin="0" Click="Today_Click" Content="Hoy" />
+                                    <Button Style="{StaticResource Ghost}" Margin="0" Click="NextPage_Click" ToolTip="Semanas siguientes">
+                                        <TextBlock FontFamily="{StaticResource Icons}" Text="&#xE76C;" />
+                                    </Button>
+                                </StackPanel>
+                                <TextBlock x:Name="MonthTitle" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <UniformGrid DockPanel.Dock="Top" Columns="7" Margin="0,0,0,4">
+                                <TextBlock Style="{StaticResource SectionLabel}" HorizontalAlignment="Center" Text="LUN" />
+                                <TextBlock Style="{StaticResource SectionLabel}" HorizontalAlignment="Center" Text="MAR" />
+                                <TextBlock Style="{StaticResource SectionLabel}" HorizontalAlignment="Center" Text="MIÉ" />
+                                <TextBlock Style="{StaticResource SectionLabel}" HorizontalAlignment="Center" Text="JUE" />
+                                <TextBlock Style="{StaticResource SectionLabel}" HorizontalAlignment="Center" Text="VIE" />
+                                <TextBlock Style="{StaticResource SectionLabel}" HorizontalAlignment="Center" Text="SÁB" />
+                                <TextBlock Style="{StaticResource SectionLabel}" HorizontalAlignment="Center" Text="DOM" />
+                            </UniformGrid>
+                            <ItemsControl x:Name="CalendarGrid">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="7" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Click="Day_Click" MouseDoubleClick="Day_DoubleClick" Margin="1" Cursor="Hand"
+                                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                                Opacity="{Binding Opacity}" ToolTip="{Binding Tip}">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="Cell" Background="{Binding Background}" BorderBrush="{Binding Border}"
+                                                            BorderThickness="2" CornerRadius="9" Padding="3,4">
+                                                        <DockPanel>
+                                                            <DockPanel DockPanel.Dock="Top">
+                                                                <TextBlock DockPanel.Dock="Right" Text="{Binding Status}" FontSize="11"
+                                                                           FontWeight="Bold" Foreground="{Binding StatusBrush}" />
+                                                                <TextBlock Text="{Binding Number}" FontWeight="Bold" FontSize="12.5" />
+                                                            </DockPanel>
+                                                            <!-- Una palabra que no cabe se recorta con puntos, no se parte por la mitad. -->
+                                                            <TextBlock Text="{Binding Title}" FontSize="11" TextWrapping="WrapWithOverflow"
+                                                                       TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+                                                        </DockPanel>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Cell" Property="Opacity" Value="0.82" />
+                                                        </Trigger>
+                                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                                            <Setter TargetName="Cell" Property="BorderBrush" Value="White" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </DockPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock x:Name="DetailDate" DockPanel.Dock="Top" Style="{StaticResource SectionLabel}"
+                                       Margin="0,0,0,10" TextWrapping="Wrap" />
+                            <Grid x:Name="DetailPanel">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <ScrollViewer x:Name="LessonScroll" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock x:Name="DetailTitle" Style="{StaticResource PageTitle}" FontSize="20" />
+                                        <TextBlock x:Name="DetailMeta" Style="{StaticResource Subtle}" Margin="0,4,0,12" />
+                                        <Grid>
+                                            <TextBox x:Name="DetailText" Style="{StaticResource Selectable}" FontSize="15" TextBlock.LineHeight="24"
+                                                     PreviewMouseLeftButtonUp="Text_MouseUp" />
+                                            <local:TermHighlighter Target="{Binding ElementName=DetailText}" />
+                                        </Grid>
+                                        <TextBlock Style="{StaticResource SectionLabel}" Text="VOCABULARIO" Margin="0,18,0,6" />
+                                        <ItemsControl x:Name="DetailVocabulary">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Margin="0,4">
+                                                        <TextBlock Text="{Binding Term}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{Binding Meaning}" Style="{StaticResource Subtle}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </ScrollViewer>
+                                <StackPanel Grid.Row="1" Margin="0,12,0,0">
+                                    <Button Style="{StaticResource Primary}" Margin="0,0,0,8" Click="PracticeLesson_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource Icon}" Text="&#xE720;" />
+                                            <TextBlock Text="Practicar esta lectura" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource Secondary}" Margin="0,0,0,8" Click="ListenAll_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock x:Name="ListenAllIcon" Style="{StaticResource Icon}" Text="&#xE767;" />
+                                            <TextBlock x:Name="ListenAllLabel" Text="Escuchar completa" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource Secondary}" Margin="0" Click="AddVocabulary_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" />
+                                            <TextBlock Text="Vocabulario al repaso" />
+                                        </StackPanel>
+                                    </Button>
+                                    <TextBlock x:Name="VocabularyNote" Style="{StaticResource Subtle}" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </TabItem>
+
+        <!-- ───────────── Repasar ───────────── -->
+        <TabItem x:Name="ReviewTab" Header="Repasar" Tag="&#xE8EE;" Style="{StaticResource NavItem}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Margin="0,0,0,16">
+                    <TextBlock Style="{StaticResource PageTitle}" Text="Repaso" />
+                    <TextBlock x:Name="ReviewSummary" Style="{StaticResource Subtle}" Margin="0,2,0,0" />
+                </StackPanel>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Style="{StaticResource Card}" Padding="6">
+                        <ListBox x:Name="ReviewList" Background="Transparent" BorderThickness="0"
+                                 DisplayMemberPath="Word" SelectionChanged="ReviewList_SelectionChanged" />
+                    </Border>
+
+                    <Border x:Name="CardPanel" Grid.Column="2" Style="{StaticResource Card}" Padding="24">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock x:Name="CardWord" Style="{StaticResource PageTitle}" FontSize="34" />
+                                <Grid Margin="0,10">
+                                    <TextBox x:Name="CardSentence" Style="{StaticResource Selectable}" FontSize="18"
+                                             PreviewMouseLeftButtonUp="Text_MouseUp" />
+                                    <local:TermHighlighter Target="{Binding ElementName=CardSentence}" />
+                                </Grid>
+                                <TextBlock x:Name="CardHeard" Style="{StaticResource Subtle}" />
+
+                                <TextBlock Style="{StaticResource SectionLabel}" Text="SIGNIFICADO" Margin="0,20,0,8" />
+                                <TextBox x:Name="CardMeaning" Padding="8" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70"
+                                         VerticalContentAlignment="Top"
+                                         TextChanged="CardMeaning_TextChanged" LostFocus="CardMeaning_LostFocus" />
+
+                                <WrapPanel Margin="0,18,0,0">
+                                    <Button Style="{StaticResource Primary}" Margin="0,0,8,8" Click="CardPractice_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource Icon}" Text="&#xE720;" />
+                                            <TextBlock Text="Practicar en voz alta" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource Secondary}" Margin="0,0,8,8" Click="CardListenWord_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource Icon}" Text="&#xE767;" />
+                                            <TextBlock Text="Palabra" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource Secondary}" Margin="0,0,8,8" Click="CardListenSentence_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource Icon}" Text="&#xE767;" />
+                                            <TextBlock Text="Frase" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource Secondary}" Margin="0,0,8,8" Click="CardKnown_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource Icon}" Text="&#xE73E;" />
+                                            <TextBlock Text="Ya la sé" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource Ghost}" Margin="0,0,8,8" Click="CardRemove_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Style="{StaticResource Icon}" Text="&#xE74D;" />
+                                            <TextBlock Text="Quitar" />
+                                        </StackPanel>
+                                    </Button>
+                                </WrapPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Grid>
+        </TabItem>
+    </TabControl>
+
+    <!-- Ficha con el significado, junto al ratón. -->
+    <Popup x:Name="MeaningPopup" Placement="MousePoint" VerticalOffset="18" AllowsTransparency="True" StaysOpen="True">
+        <Border x:Name="MeaningCard" Style="{StaticResource Card}" Background="{StaticResource SurfaceRaised}"
+                BorderBrush="{StaticResource Accent}" Width="330" Padding="16">
+            <StackPanel TextElement.Foreground="{StaticResource Text}">
+                <TextBlock x:Name="MeaningKind" Style="{StaticResource SectionLabel}" Margin="0,0,0,4" />
+                <TextBlock x:Name="MeaningTerm" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock x:Name="MeaningBody" FontSize="16" TextWrapping="Wrap" Margin="0,6,0,0" />
+                <TextBlock x:Name="MeaningForm" Style="{StaticResource Subtle}" Margin="0,8,0,0" />
+                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                    <Button Style="{StaticResource Secondary}" Click="MeaningListen_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE767;" />
+                            <TextBlock Text="Escuchar" />
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource Primary}" Click="MeaningAdd_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" />
+                            <TextBlock Text="Al repaso" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <TextBlock x:Name="MeaningNote" Style="{StaticResource Subtle}" Margin="0,6,0,0" />
+            </StackPanel>
+        </Border>
+    </Popup>
+    </Grid>
+</Window>

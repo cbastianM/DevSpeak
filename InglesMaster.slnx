@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/InglesMaster.App/InglesMaster.App.csproj" />
+    <Project Path="src/InglesMaster.Core/InglesMaster.Core.csproj" />
+    <Project Path="src/InglesMaster.Web/InglesMaster.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/InglesMaster.Tests/InglesMaster.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,239 @@
+## The daily stand-up
+focus: Pasado simple frente a presente perfecto
+words: pull request=solicitud para integrar cambios; so far=hasta ahora; wrap up=terminar, cerrar; blocker=algo que impide avanzar; get round to=llegar a hacer; heads-up=aviso previo
+
+Good morning, everyone. I'll keep this short because we've got a lot to get through today. Yesterday I finished the login screen and opened a pull request in the afternoon. I've also looked at two changes from the mobile team, but I haven't had a chance to test them properly yet. So far I haven't found any big problems, but there are a couple of small things that I'd like to talk about after the meeting.
+
+Today I'm going to work on the password reset. The basic version already works, but the email that users get looks a bit strange on small screens. I noticed it last week, but I didn't get round to fixing it. If the design team sends me the new design before lunch, I should be able to wrap up the task this afternoon. If they don't, I'll carry on with the tests and go back to the email tomorrow morning.
+
+I've got one blocker. The test server has been really slow since Monday, and some of my tests keep failing for no clear reason. I've run them again several times and they usually pass the second time. That makes me think the problem isn't in our code. Has anyone else had the same problem? It'd be great if someone who knows the server well could take a look with me.
+
+Finally, just a heads-up about next week. I'll be on holiday from Wednesday to Friday, so I'd like to hand over anything urgent before I go. I've written some notes about the password reset, including what we decided and what we still don't know. Please read them when you get a minute, and let me know if anything isn't clear. That's all from me. Who wants to go next?
+
+## Reporting a bug properly
+focus: Describir lo que pasa y lo que debería pasar
+words: reproduce=reproducir un error; freezes=se congela; steps to follow=pasos a seguir; workaround=solución provisional; latest release=última versión publicada; narrow down=acotar, delimitar
+
+A good bug report can save you hours of work, but a bad one usually makes things even more confusing. Imagine you get a message that just says the app doesn't work. The person who reads it has to guess what happened, what phone or computer was used and what the user was trying to do. Before they can fix anything, they've got to ask lots of questions and wait for the answers. Everyone wastes time, and the user gets more annoyed with every new email.
+
+Now look at a better report. The app freezes when a user uploads a big photo from their phone. It happens every time the picture is larger than usual, and it started after the latest release. The upload starts normally, the progress bar gets about halfway, and then the screen stops working. After a few seconds, the app closes and doesn't show any message. What should happen is that it either accepts the file or politely explains why it can't.
+
+The report also gives the steps to follow if you want to see the problem yourself. First, open the profile page. Second, choose the option to change your picture. Third, pick a really big image and confirm. Because a developer can reproduce the error on their own computer, they can start looking into it right away. They can try smaller and bigger files, narrow down the cause and check whether older versions do the same thing.
+
+It also helps to mention anything that makes the problem less painful while it's being fixed. In this case, users can make the picture smaller before they upload it. That workaround isn't perfect, but the support team can share it with anyone who complains. In short, a useful report tells us what you did, what you expected and what actually happened. It takes a few extra minutes to write, and it's almost always worth it.
+
+## Asking for help
+focus: Peticiones educadas e indirectas
+words: stuck on=atascado con; a second pair of eyes=alguien más que lo revise; times out=supera el tiempo de espera; come across=encontrarse con; rule out=descartar; figure out=averiguar
+
+A lot of developers wait too long before they ask for help. They're worried about looking like they don't know what they're doing, or they don't want to bother someone who's busy. So they can spend a whole day stuck on a problem that someone else could solve in ten minutes. Asking for help doesn't mean you're bad at your job. In a good team it's a normal part of the work, as long as you do it in a thoughtful way.
+
+Here's an example of a polite message. "Hi Daniel, have you got a few minutes this afternoon? I've been stuck on a database problem since this morning and I could really use a second pair of eyes. The query works on my laptop, but it times out on the test server. I was wondering if you've ever come across something like this before. There's no rush, so just let me know when it's a good time for you."
+
+Notice that the message says what you've already tried. You could add that you've checked the connection settings, that you've compared both environments and that you managed to rule out a problem with the network. This is really useful because it stops your colleague from checking the same things again. It also shows that you've really tried to figure out what's wrong before asking.
+
+When you finally sit down together, listen carefully and take notes. Ask your colleague to explain why they suggest each thing, not just what to do. That way you'll be able to deal with something similar next time on your own. Once the problem is fixed, thank them and write down what you learned. Maybe someone else in the team will have exactly the same problem next month, and your short note will save them a lot of trouble.
+
+## Explaining your code
+focus: Voz pasiva
+words: required field=campo obligatorio; otherwise=de lo contrario; background worker=proceso en segundo plano; kept waiting=obligado a esperar; keeps track of=lleva el control de; behind the scenes=entre bastidores
+
+When a customer places an order on our website, lots of things happen behind the scenes. First, the request is received and the data is checked. Every required field has to be filled in, and the quantities have to be more than zero. If something's missing, an error is sent back to the browser and nothing gets saved. Otherwise, the order is saved in the database and the customer is shown a confirmation page with a reference number.
+
+The payment is handled separately. The total is worked out on the server, never in the browser, because you can't trust information that comes from the user. The card details are sent straight to the payment company, so they're never seen or stored by our system. Once the payment has been approved, the order is marked as paid. If it's rejected, the customer is asked to try a different way of paying and the products are saved for them for a little while.
+
+Next, a message is added to a queue. It's picked up by a background worker, which sends the confirmation email and lets the warehouse know. It was designed this way so that the user isn't kept waiting while slower tasks are being done. If the email service is down, the message stays in the queue and gets sent later. Nothing is lost, although the customer might get the email a few minutes late.
+
+Finally, every important step is written to a log. The log keeps track of what happened and when it happened, which is really useful when something goes wrong. Personal information is left out on purpose, because logs are often read by lots of people. If a customer contacts us about a missing parcel, the support team can search by reference number and see exactly where things stopped. Most of the time, the answer is found in a couple of minutes.
+
+## Code review comments
+focus: Sugerir sin imponer
+words: block the merge=impedir la integración; worth splitting=conviene dividir; at the moment=ahora mismo; would you mind=te importaría; nitpick=detalle menor; up to you=como tú veas
+
+Hi Laura, nice work on this one. The new search filter is exactly what our users have been asking for, and the code is easy to follow. I've left a few comments below. Most of them are just suggestions, and none of them should block the merge. Feel free to disagree with any of them, because you know this part of the system much better than I do.
+
+My first comment is about the main function. It might be worth splitting it into two smaller ones, because it's doing quite a lot at the moment. One part could read the options that the user picked, and the other one could build the query. That would make each part easier to test. You could also think about changing the name of the variable called data, so it's clearer what it's for when someone reads the file for the first time.
+
+My second comment is about what happens when there are no results. Right now, the page just stays empty, and a user might think something's broken. Would you mind adding a short message that suggests removing some of the filters? While you're at it, it'd be good to add a test for the empty list. I can imagine someone changing this later and forgetting about that case.
+
+The last one is just a nitpick. A few lines are written in a slightly different style from the rest of the project. The automatic formatter should sort it out, so you don't need to change them by hand. You can do it now or later, it's up to you. Once you've added the message for empty results, I'll be happy to approve it. Thanks again for all the work, and let me know if you want to talk any of this through.
+
+## Planning a sprint
+focus: Futuro y estimaciones
+words: reckon=calcular, creer; assuming=suponiendo que; run into=toparse con; made a difference=tuvo efecto; leave some slack=dejar margen; priorities=prioridades
+
+Right, let's start planning the next two weeks. Our main goal is going to be speed, because customers have been complaining that the search page takes too long to load. We're not going to add any big features this time. If we manage to make the pages we already have a lot faster, I'll be happy with the sprint, even if a few smaller tasks have to wait.
+
+The search page comes first. I reckon it'll take about three days, assuming we don't run into anything we didn't expect. Marta's going to start by measuring how long each request takes, so we're not just guessing. After that, she'll add an index to the database and cut down the amount of information we send to the browser. We'll compare the numbers before and after to see if the changes have really made a difference.
+
+The reports are much harder to estimate because nobody's touched that code for over a year. Instead of promising a date, I think Pedro should spend the first day reading the code and writing down what he finds. On Wednesday we'll meet again and decide how much of the work we can actually get done. It's better to be honest now about what we don't know than to let people down at the end.
+
+Please remember that other things are going to come up during the sprint. There'll be urgent bugs, questions from the support team and at least one meeting that nobody saw coming. That's why we should leave some slack in the plan and not fill every single hour. If our priorities change, I'll tell you as soon as I can. By the end of next week we'll have a better idea of where we are, and we can change our plans then. Any questions before we start?
+
+## A release note
+focus: Conectores de contraste y causa
+words: previously=anteriormente; in batches=por lotes; as a result=como consecuencia; no action is required=no hace falta hacer nada; on top of that=además; roll out=desplegar gradualmente
+
+We're happy to tell you about the new version of our app. This time we've focused on notifications, which lots of you told us were slow and sometimes confusing. Previously, messages were sent one at a time, so there were long delays when things got busy. Now they're grouped and sent in batches. As a result, messages arrive much faster than before, especially on weekday mornings when the system is at its busiest.
+
+We've also redesigned the settings page. Instead of a long list of options with technical names, you'll now see three simple groups for messages, reminders and security alerts. You can turn each group on or off separately. Security alerts are on by default, and we really recommend leaving them that way. If you'd already chosen your settings, we've kept them, so no action is required on your part.
+
+Some things work differently now, and we want to be clear about that. Because messages are grouped, some of them might arrive in a slightly different order from before. On top of that, very similar notifications are now put together into one summary. Most people who tried the early version found this helpful. However, if you'd rather get every message on its own, you can choose that option at the bottom of the settings page.
+
+We're going to roll out the update slowly over the next few days, which means your colleagues might see it before you do. This way we can spot any problems while only a few accounts are affected. If you notice anything strange, please get in touch with the support team and tell them what you were doing at the time. Your comments have really helped us with this version, and we're grateful for every one of them. Thanks for using our app.
+
+## Keeping secrets safe
+focus: Consejos y obligaciones
+words: by mistake=por error; sensitive values=datos sensibles; revoke=anular; straight away=de inmediato; leaked=filtrado; grant access=conceder acceso
+
+Every team has to deal with passwords, access keys and other sensitive values, and every team should have clear rules about them. The first rule is simple. You should never write a secret directly in your code. Even a private repository can be shared by mistake, copied to someone's own computer or opened to a new supplier. Once a key is in the history, it's really hard to know who has seen it.
+
+Instead, keep your secrets in environment variables or in a tool that's made for storing them. This has another advantage, which is that each environment can have different values. The key on your laptop shouldn't be able to get to real customer data. You should only grant access to the people and services that really need it, and you should check that list from time to time. People who leave the team have to be removed on their last day.
+
+Even if you're careful, accidents happen. If you find out that a key has been leaked, you have to revoke it straight away. Deleting the file or making a new commit isn't enough, because the old value is still in the history, where anyone with access can still get it. After you revoke the key, create a new one, update the services that use it and check the logs for anything suspicious.
+
+Most importantly, you should report what happened, even if you feel embarrassed. Nobody's going to thank you for hiding a problem that turns into a much bigger one later. A good team sees these situations as a chance to improve its tools. For example, it might add an automatic check that looks for passwords in every change before it's accepted. A check like that is really easy to set up, and it can stop a very expensive mistake. When it comes to security, being honest and quick matters much more than looking perfect.
+
+## Working from home
+focus: Presente simple y adverbios de frecuencia
+words: commute=trayecto al trabajo; switch off=desconectar; in person=en persona; distractions=distracciones; on the other hand=por otro lado; stick to=ceñirse a
+
+I've been working from home for almost three years, and people often ask me if I miss the office. To be honest, it depends on the day. On the one hand, I save nearly two hours that I used to spend on the daily commute. I usually start early, when the house is quiet and my head is clear. That's when I do the hardest tasks, before the messages start coming in.
+
+On the other hand, working alone can be harder than it looks. There are loads of distractions at home, and nobody notices if you spend twenty minutes washing up. The bigger risk, though, is the opposite one. Because my computer is always right there, I sometimes find it hard to switch off. I answer a message during dinner, then I check something else, and before I know it the evening's gone.
+
+To stop this happening, I've got a few simple habits and I try to stick to them. I work in the same spot every day and I don't take my laptop to the sofa. I take a proper break at lunchtime, preferably outside. At the end of the afternoon I make a short list of what I'm going to do tomorrow, close everything and go for a walk. The walk has taken the place of my old journey home, and it makes it clear that the day is over.
+
+I also make an effort to stay close to the people I work with. We turn our cameras on for longer chats, and we have a casual call on Fridays where we're not allowed to talk about work. Twice a year the whole team meets in person for a few days. Those meetings are really tiring but worth it, because it's much easier to disagree in a friendly way with someone once you've had a meal together.
+
+## Learning a new language
+focus: Comparativos y consejos
+words: get used to=acostumbrarse a; along the way=por el camino; hands-on=práctico; rather than=en lugar de; pick up=aprender sobre la marcha; give up=rendirse
+
+Learning a new programming language is a bit like moving to another country. At first, everything feels strange, and simple things take much longer than they should. You know exactly what you want to say, but you can't find the right words. The good news is that experienced developers usually get used to a new language much faster than beginners, because a lot of the basic ideas are the same.
+
+The best way to learn is a hands-on one. Rather than reading a huge book from start to finish, choose a small project that you're interested in and start building it. It could be a tool that renames your photos or a page that shows the weather. You'll have real questions almost straight away, and you'll remember the answers because you needed them. You'll pick up a lot along the way.
+
+It's also a good idea to read other people's code. Popular open source projects show you how the language is really used, which is often quite different from the examples in tutorials. Look at how things are named, how errors are dealt with and how files are organised. At first you might copy these habits without really understanding them. Later you'll find out why people do them, and you'll be able to decide which ones you agree with.
+
+Finally, be patient with yourself. There'll be a frustrating stage when the excitement has worn off but you're still slow. A lot of people give up at exactly this point. It helps to write down what you've learned each day, because it's hard to notice how much better you're getting. After a few weeks, go back and look at your first code. You'll probably want to rewrite all of it, and that's a really good sign.
+
+## A difficult customer
+focus: Estilo indirecto
+words: run out of patience=perder la paciencia; apologised=pedí perdón; look into=investigar; refund=reembolso; follow up=hacer seguimiento; calmed down=se calmó
+
+Last month I had a conversation that I still think about. A customer called our support line and said she'd been charged twice for the same subscription. She explained that she'd already sent two emails and that nobody had replied to either of them. By the time she got to me, she'd clearly run out of patience, and she told me she wanted to close her account right away.
+
+My first reaction was to defend the company, but I stopped myself. I asked her to tell me what had happened from the beginning, and I let her talk without interrupting. Then I apologised for not replying and said I could see why she was upset. I didn't promise anything that I couldn't do. I just told her that I'd look into the payments while she was still on the phone.
+
+The records showed that she was right. A fault in our system had charged her a second time after her connection dropped. I explained this in simple words, without any technical details, and told her we'd give her the extra money back. She asked how long the refund would take. I said it usually took a few working days and that I'd send her a written confirmation that afternoon, which I did.
+
+By the end of the call she'd calmed down, and she even asked if other customers might have had the same problem. It was a really good question. I passed it on to the developers, and they found a few similar cases. A week later I decided to follow up with her, and she replied that she was going to stay with us. She said that mistakes didn't really bother her, but being ignored definitely did.
+
+## Writing documentation
+focus: Oraciones de finalidad y obligación
+words: up to date=actualizado; newcomer=recién llegado; take for granted=dar por sentado; step by step=paso a paso; in case=por si acaso; worth the time=merece la pena dedicarle tiempo
+
+Most developers agree that documentation is important, and most of them admit that they'd rather be writing code. We all know what happens next. The instructions describe how the system worked two years ago, some links don't go anywhere and the only person you can trust is a colleague who happens to remember. When that person leaves, a lot of what they know leaves with them.
+
+Good documentation doesn't need to be long. In fact, short pages are more likely to be kept up to date. A good place to start is a single file that explains what the project does, how to install it and how to run the tests. You should write it for a newcomer, not for yourself. Things that you take for granted, like which tool has to be installed first, are exactly the things that confuse someone on their first morning.
+
+It's a good idea to ask a new team member to follow the instructions step by step while you watch and keep quiet. You'll soon see where they get stuck. Every time they look confused, there's a sentence that needs to be added or rewritten. Ask them to fix the page themselves, because they can still see the gaps that everyone else has stopped noticing.
+
+You should also write down why you made important decisions. The code shows what the system does, but it doesn't usually show what other options you thought about and didn't choose. A few lines are enough. Include the date, the problem, what you chose and why, in case someone wants to change it later. Without this, someone might undo a decision that was carefully made and run into the same problem all over again. Writing these notes takes a bit of discipline, but it's definitely worth the time.
+
+## The database that filled up
+focus: Pasado continuo y narración
+words: woke me up=me despertó; run out of space=quedarse sin espacio; culprit=culpable; grew=creció; set an alert=configurar una alerta; lesson learned=lección aprendida
+
+It was a quiet Sunday night when my phone woke me up. I wasn't the person on duty, but the engineer who was supposed to answer hadn't heard the alarm. While I was looking for my glasses, three more messages came in. Customers could open the website, but they couldn't save anything. Every time they clicked the button, they got an error message that didn't tell them anything useful.
+
+I connected to the server and started reading the logs. At first I thought the new version was causing it, because we'd released it on Friday afternoon. I was getting ready to go back to the old version when I noticed something else. The database couldn't save any new information because the disk had run out of space. It was a simple explanation, and it was a bit embarrassing that nobody had seen it coming.
+
+The culprit was a table that stored temporary records. A cleanup task was supposed to delete old records every night, but it had stopped working weeks before and nobody had noticed. The table grew a little bit every day until there was no room left. I moved some old files to another disk to free up enough space, and the website started working again almost straight away. Then I ran the cleanup task myself and watched the numbers go down.
+
+On Monday we talked about what had happened. We didn't waste time asking who should have checked the disk. Instead, we set an alert that warns us when the disk is nearly full, and another one that tells us if the cleanup task hasn't finished. The lesson learned wasn't very exciting. Small jobs that run quietly in the background need just as much attention as the things that everyone can see.
+
+## Choosing the right tool
+focus: Primer y segundo condicional
+words: out of the box=sin configurar nada; learning curve=curva de aprendizaje; in the long run=a largo plazo; overkill=excesivo; vendor=proveedor; get the job done=cumplir la tarea
+
+Our team is going to choose a tool to manage our tasks, and people already have much stronger opinions about it than I expected. Some of them want a powerful system with detailed reports. Others would be happy with a shared list. Before we compare any products, I think we should agree on what problem we're trying to solve. If we don't know that, we'll probably just choose whatever has the nicest website.
+
+The first option comes with a huge number of features out of the box. If we went for it, we'd be able to track every hour, make charts and connect it to almost any other service. However, the learning curve is steep, and someone would have to spend time setting it up. For a team of six people, it might be overkill. There's a risk that we'd end up working for the tool instead of getting it to help us.
+
+The second option is much simpler. It shows tasks on a board, and you can move each card from one column to the next. New people will understand it in a few minutes. If our projects get more complicated, we might find that it isn't enough, but that might never happen. It'll definitely get the job done for the kind of work we're doing now, and it's a lot cheaper.
+
+Whatever we choose, we should check how easy it'd be to stop using it. If a vendor puts their prices up or shuts down the service, we'll want to take our information with us. A tool that lets you export your data in a common format is safer in the long run. My suggestion is that we try the simple board for a month. If it doesn't solve our problem, at least we'll know exactly what we need from a more advanced one.
+
+## A conference talk
+focus: Lenguaje para resumir lo que escuchaste
+words: keynote=conferencia principal; takeaway=conclusión principal; stood out=destacó; drawn to=atraído por; in a nutshell=en pocas palabras; hallway=pasillo
+
+I went to a software conference last Thursday, and I said I'd tell the team about the most interesting parts. The day started with a keynote about accessibility. The speaker didn't begin with laws or numbers. She asked us to use a website with the screen turned off, using only a voice that read the page out loud. After a couple of minutes everyone in the room was frustrated, which was exactly what she wanted.
+
+Her main takeaway was that accessibility isn't a special feature for a few people. Clear buttons, text that's easy to read and menus that make sense help everybody, including a tired parent holding a baby or someone on the bus looking at their phone in bright sunlight. She showed us several examples from well-known products. What stood out to me was how cheap most of the fixes were when people thought about them from the start.
+
+In the afternoon I went to a talk about testing. I was drawn to the title, which promised to make slow tests fast again. In a nutshell, the advice was to test the important rules separately from the database and the network. The speaker said that this wasn't a new idea. He just showed what it looked like in a big project, including the mistakes his team had made along the way.
+
+As usual, the best conversations happened in the hallway. I met a developer from a small company who has almost the same problems with old code as we do. We agreed to swap notes next month. I got home tired but full of ideas. I don't think we should try all of them at once. If I had to choose one, I'd start by checking whether you can use our main pages with just a keyboard.
+
+## Improving a slow page
+focus: Causa y consecuencia
+words: bottleneck=cuello de botella; due to=debido a; trim=recortar; on demand=bajo demanda; noticeably=notablemente; guesswork=conjeturas
+
+People had been complaining about our main page for weeks. It took so long to load that some of them kept refreshing it, which only made things worse. Several people in the team had their own ideas about why. One thought it was the server, another blamed the pictures and a third wanted to rewrite everything with a newer library. We decided to stop arguing and measure it, because trying to fix speed problems by guesswork hardly ever works.
+
+The numbers made it very clear. The server was replying quickly, so it wasn't the bottleneck. The delay was mainly due to the huge amount of stuff that the browser had to download. One photo at the top of the page was bigger than all our code put together. On top of that, the page was loading the whole list of products, even though most visitors only looked at the first few.
+
+We made the changes one at a time and checked what happened after each one. First we made the photo smaller and chose a better format. Then we changed the list so that more products are loaded on demand, when the visitor scrolls down the page. Finally, we managed to trim a surprising amount of code that nobody was using. Some of it was for a campaign that had finished the summer before.
+
+The page is now noticeably faster, especially on older phones and bad connections. We've hardly had any complaints since then, and more visitors get to the part where they can place an order. It also changed the way we work. We added a simple limit to our automatic checks, so we get a warning if the page gets too heavy again. It's much easier to keep a page fast than to fix a slow one.
+
+## Saying no kindly
+focus: Condicionales y cortesía
+words: on my plate=que tengo pendiente; take on=asumir; turn down=rechazar; trade-off=equilibrio entre ventajas e inconvenientes; spread too thin=abarcar demasiado; upfront=por adelantado
+
+Saying no is one of the hardest things to learn at work. When a colleague asks you for a favour, it feels friendly to say yes straight away. The problem comes later, when you realise that you've promised three things to three people and you can't do any of them well. If you try to keep everyone happy, you end up letting them down, and you usually wear yourself out too.
+
+It helps to remember that you're not saying no to the person. You're just being honest about your time. You could say something like this. "I'd love to help, but I've already got a lot on my plate this week. If it can wait until Monday, I'll be happy to look at it. If it's urgent, maybe we could ask if someone else is free." An answer like this is polite, clear and useful, because it gives them another option.
+
+Sometimes it's your manager who's asking, and that's much harder to turn down. In that case, explain what you're working on and ask which task should wait. For example, you might say that you can take on the new report, but that the security update would then be late. When you make the trade-off clear, the person who can see the whole picture gets to decide. It's not just your problem any more.
+
+The most important thing is to be upfront. A quick, honest answer today is much kinder than saying nothing and then missing a deadline. Your colleagues can plan around a clear no, but they can't plan around a maybe. Over time, people tend to trust the ones who only promise what they can actually do. You'll still say yes a lot. The difference is that your yes will mean something, and you won't be spread too thin.
+
+## Remote pair programming
+focus: Gerundios e infinitivos
+words: take turns=turnarse; thinking out loud=pensar en voz alta; drift off=distraerse; back and forth=intercambio de ida y vuelta; blind spot=punto ciego; worn out=agotado
+
+I used to think that pair programming was a waste of money. Why would a company want two people working on the same task? After doing it regularly for a few months, I've changed my mind, although I wouldn't recommend doing it all day. It works really well for hard problems, for parts of the system you don't know and for helping new people find their way around.
+
+The usual way to do it is to take turns. One person writes the code while the other one reads it, asks questions and thinks about what could go wrong. After twenty minutes or so, you swap. When we're working from home, we share a screen and keep our microphones on. The person who's writing tries to keep thinking out loud, which feels a bit weird at first. If they don't, the other person has no idea what's going on and starts to drift off.
+
+The best thing about it is that someone else can see your blind spot. I've often spent ages staring at an error that my partner noticed in a few seconds. There's also a lot of back and forth about design, so you question your decisions while they're still easy to change. By the end, two people understand the code instead of one, and reviewing it later takes much less time.
+
+Of course, you have to be careful about how you do it. Some people find it stressful to be watched, especially if the other person keeps correcting tiny things. It's important to let your partner finish what they're thinking before you interrupt. It's also a good idea to agree on breaks before you start, because working together like this is tiring and nobody thinks clearly when they're worn out. Two hours of real concentration are usually worth more than a whole day of only half paying attention.
+
+## Your first open source contribution
+focus: Instrucciones y recomendaciones
+words: maintainer=responsable del proyecto; guidelines=normas; fork=copia propia del repositorio; issue tracker=registro de incidencias; feedback=comentarios; keep it small=mantenerlo pequeño
+
+Contributing to an open source project is a great way to learn, but getting started can be a bit scary. There's a lot of code, everyone else seems to know everything and you're not sure if they actually want your help. In most healthy projects they do, especially if you start in the right place. You don't have to redesign anything or solve the biggest problem.
+
+Start by choosing a tool that you actually use, because you'll understand what it's supposed to do. Read the guidelines for contributors carefully before you change a single line. Then look through the issue tracker for tasks that are marked as good for beginners. Fixing an explanation in the documentation is a perfectly good first contribution. It teaches you how things work without the pressure of touching complicated code.
+
+Before you begin, leave a short comment saying that you'd like to work on the task. That way you won't have two people doing the same thing. Next, create your own fork, make the change and run the tests on your computer. Keep it small. A maintainer can review a small change in a few minutes, but a huge one might have to wait for months. Explain clearly what you changed and why, so nobody has to guess.
+
+Then be ready to get some feedback. They might ask you to rename something, to add a test or to do things a different way. That doesn't mean they're saying no. Remember that lots of maintainers look after the project in their free time, so it can take them a while to reply. It's fine to send a polite reminder after a couple of weeks. When your change is finally accepted, take a moment to enjoy it. Something you wrote is now helping people you'll never meet.
+
+## Reflecting on a project
+focus: Hablar de logros y errores
+words: looking back=mirando atrás; paid off=dio resultado; underestimated=subestimamos; in hindsight=visto en retrospectiva; next time round=la próxima vez; proud of=orgulloso de
+
+The booking system has been running for a month now, so this seems like a good time to think about how the project went. Looking back, we've got a lot to be proud of. We delivered the main features close to the date we planned, we're getting fewer support calls and the staff who use the system every day say it saves them time. That was the whole point, so we should celebrate it.
+
+One decision that really paid off was showing early versions to real users. During the first demo, a receptionist pointed out that our calendar didn't let two people share a room. None of us had thought of that. If we'd found out after the launch, it would've been really painful to change. Because we found out in the second week, it only cost us a couple of days.
+
+Other things didn't go so well. We really underestimated how much work it'd take to move the information from the old system. There were names that appeared twice, missing phone numbers and dates written in all sorts of ways. In hindsight, we should've looked at some of the data before we promised anything. Instead, two people had to work late in the last week, and we don't want that to happen again.
+
+Next time round, I think we should do three things differently. First, look at the data we already have in the first few days. Second, agree on who makes the final decision when users want different things, because we spent ages arguing about that. Third, keep the two weeks after the launch quiet, so we can fix small problems without starting anything new. I'd like to hear what you think too, even if you don't agree with me.
