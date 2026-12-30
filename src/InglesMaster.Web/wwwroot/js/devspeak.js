@@ -1,69 +1,139 @@
-// Lo que solo puede hacerse desde el navegador: cuenta y datos (Firebase), voz y micrófono.
-const SDK = 'https://www.gstatic.com/firebasejs/13.5.1';
+// Lo que solo puede hacerse desde el navegador: cuenta, datos, voz y micrófono.
+// La cuenta y el progreso están en la base de datos común de GeoPractica (el portal del curso).
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js';
+import {
+    GoogleAuthProvider, getAuth, onAuthStateChanged, signInWithPopup, signOut
+} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js';
+import {
+    collection, doc, getDoc, getDocFromServer, getFirestore, increment, serverTimestamp,
+    setDoc, writeBatch
+} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
+import { createActivityTracker, createEventLogger } from 'https://geopractica-geo2-26.web.app/hub/tracker-core.js';
 
-let firebase, auth, db, red;
+// Configuración pública del portal. No es secreta: las reglas de seguridad son lo que protege los datos.
+const CONFIG = {
+    apiKey: 'AIzaSyA99qI6tfmJUNZ_VhG65GQqz6Mj91uEcXU',
+    authDomain: 'geopractica-geo2-26.firebaseapp.com',
+    projectId: 'geopractica-geo2-26',
+    storageBucket: 'geopractica-geo2-26.firebasestorage.app',
+    messagingSenderId: '209654786950',
+    appId: '1:209654786950:web:df1497ae688a652ff65a07'
+};
+const CURSO = 'geotecnia-banco-parcial-2';
+const APP_ID = 'devspeak'; // debe existir en el Catálogo del portal para registrar tiempo
+
+let auth, db, red;
+let inscrito = false;
 let pendientes = 0;
 
 // ───── Cuenta y progreso ─────
 
 export async function iniciar(red_) {
     red = red_;
-    const [app, authSdk, store] = await Promise.all([
-        import(`${SDK}/firebase-app.js`),
-        import(`${SDK}/firebase-auth.js`),
-        import(`${SDK}/firebase-firestore.js`)
-    ]);
-    firebase = { ...authSdk, ...store };
-
-    // Firebase Hosting entrega aquí la configuración: así no hay claves en el repositorio.
-    const respuesta = await fetch('/__/firebase/init.json');
-    const proyecto = app.initializeApp(await respuesta.json());
-    auth = firebase.getAuth(proyecto);
-    db = firebase.getFirestore(proyecto);
-
-    // Solo para pruebas en la propia máquina, con los emuladores de Firebase.
-    if (location.hostname === 'localhost' && sessionStorage.getItem('emuladores')) {
-        firebase.connectAuthEmulator(auth, 'http://localhost:9099', { disableWarnings: true });
-        firebase.connectFirestoreEmulator(db, 'localhost', 8080);
-    }
+    const proyecto = initializeApp(CONFIG);
+    auth = getAuth(proyecto);
+    db = getFirestore(proyecto);
 
     window.addEventListener('beforeunload', e => { if (pendientes > 0) e.preventDefault(); });
 
     let anterior;
-    firebase.onAuthStateChanged(auth, usuario => {
+    onAuthStateChanged(auth, async usuario => {
         // Al cambiar de cuenta se recarga, para no mezclar el progreso de dos personas.
         if (anterior && anterior !== usuario?.uid) { location.reload(); return; }
         anterior = usuario?.uid;
+        if (usuario) await inscribir(usuario);
         red.invokeMethodAsync('AlCambiarUsuario',
             usuario ? { uid: usuario.uid, nombre: usuario.displayName ?? usuario.email ?? '' } : null);
     });
 }
 
+// Igual que en GeoPractica: si el curso admite inscripciones, la cuenta entra como estudiante.
+async function inscribir(usuario) {
+    const miembro = doc(db, 'courses', CURSO, 'members', usuario.uid);
+    try {
+        if (!(await getDoc(miembro)).exists()) {
+            await setDoc(miembro, {
+                uid: usuario.uid,
+                email: usuario.email || '',
+                displayName: usuario.displayName || usuario.email || 'Estudiante',
+                role: 'student',
+                joinedAt: serverTimestamp()
+            });
+        }
+        inscrito = true;
+    } catch {
+        inscrito = false; // cargar() lo explicará a la persona
+        return;
+    }
+    medir();
+}
+
+// Tiempo de uso y acciones, con el mismo medidor que usan las apps de GeoPractica.
+function medir() {
+    const uid = () => (inscrito ? auth.currentUser?.uid ?? null : null);
+
+    const tiempo = createActivityTracker({
+        appId: APP_ID,
+        getUid: uid,
+        saveSeconds: (u, app, dia, segundos) => setDoc(
+            doc(db, 'courses', CURSO, 'activity', `${u}_${app}_${dia}`),
+            { uid: u, courseId: CURSO, appId: app, day: dia, seconds: increment(segundos), updatedAt: serverTimestamp() },
+            { merge: true }
+        )
+    });
+
+    const acciones = createEventLogger({
+        appId: APP_ID,
+        getUid: uid,
+        saveEvents: async (u, app, lista) => {
+            const lote = writeBatch(db);
+            for (const evento of lista) {
+                lote.set(doc(collection(db, 'courses', CURSO, 'events')), {
+                    uid: u, courseId: CURSO, appId: app, type: evento.type, target: evento.target, at: serverTimestamp()
+                });
+            }
+            await lote.commit();
+        }
+    });
+
+    tiempo.start();
+    acciones.start();
+    acciones.log('sesion_inicio');
+    acciones.log('app_abierta');
+    window.addEventListener('pagehide', () => acciones.log('sesion_fin'));
+}
+
 export async function entrar() {
     try {
-        await firebase.signInWithPopup(auth, new firebase.GoogleAuthProvider());
+        await signInWithPopup(auth, new GoogleAuthProvider());
         return null;
     } catch (error) {
         return error.code ?? String(error);
     }
 }
 
-export const salir = () => firebase.signOut(auth);
+export const salir = () => signOut(auth);
 
-const miDocumento = () => firebase.doc(db, 'users', auth.currentUser.uid);
+const miDocumento = () => doc(db, 'courses', CURSO, 'devspeak', auth.currentUser.uid);
 
 export async function cargar() {
-    // Siempre del servidor: una copia vacía no debe sobrescribir el progreso guardado.
-    const documento = await firebase.getDocFromServer(miDocumento());
-    if (!documento.exists()) return null;
-    const { progreso, repaso, inicio } = documento.data();
-    return { progreso, repaso, inicio };
+    if (!inscrito) throw new Error('sin-inscripcion');
+    try {
+        // Siempre del servidor: una copia vacía no debe sobrescribir el progreso guardado.
+        const documento = await getDocFromServer(miDocumento());
+        if (!documento.exists()) return null;
+        const { progreso, repaso, inicio } = documento.data();
+        return { progreso, repaso, inicio };
+    } catch (error) {
+        if (error.code === 'permission-denied') throw new Error('sin-inscripcion');
+        throw error;
+    }
 }
 
 export async function guardar(datos) {
     pendientes++;
     try {
-        await firebase.setDoc(miDocumento(), { ...datos, actualizado: firebase.serverTimestamp() });
+        await setDoc(miDocumento(), { ...datos, actualizado: serverTimestamp() });
     } finally {
         pendientes--;
     }

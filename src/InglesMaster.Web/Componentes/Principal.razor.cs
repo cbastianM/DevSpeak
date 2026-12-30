@@ -65,7 +65,9 @@ public partial class Principal
             catch (JSException ex)
             {
                 _almacen = null;
-                _fallo = $"No se pudo cargar tu progreso. No se ha cambiado nada. ({ex.Message})";
+                _fallo = ex.Message.Contains("sin-inscripcion")
+                    ? "Tu cuenta no está inscrita en el curso de GeoPractica. Pide al docente que te inscriba."
+                    : $"No se pudo cargar tu progreso. No se ha cambiado nada. ({ex.Message})";
             }
         }
 
@@ -80,6 +82,7 @@ public partial class Principal
         {
             null or "auth/popup-closed-by-user" or "auth/cancelled-popup-request" => null,
             "auth/popup-blocked" => "El navegador bloqueó la ventana de Google. Permite las ventanas emergentes.",
+            "auth/unauthorized-domain" => "Esta página no está autorizada para iniciar sesión en el curso. Avisa al docente.",
             _ => $"No se pudo entrar ({error})."
         };
     }
