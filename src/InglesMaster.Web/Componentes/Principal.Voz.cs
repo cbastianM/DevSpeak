@@ -6,12 +6,14 @@ namespace InglesMaster.Web.Componentes;
 /// <summary>Escuchar el texto: entero, frase por frase o una palabra.</summary>
 public partial class Principal
 {
-    private sealed record Voz(string Id, string Nombre);
+    public sealed record Voz(string Id, string Nombre);
 
     private const double VelocidadPalabra = 0.85; // una palabra suelta se entiende mejor algo más lenta
 
     private List<Voz> _voces = [];
     private string? _voz;
+    private bool _vozElegida; // si no, se usa la mejor que haya en cada momento
+    private string _avisoVoz = "";
     private double _velocidad = 1;
     private int _lectura;      // cambia al parar, para abandonar la lectura anterior
     private bool _leyendo;
@@ -19,8 +21,23 @@ public partial class Principal
 
     private async Task PrepararVozAsync()
     {
-        _voces = await _js.InvokeAsync<List<Voz>>("voces");
-        _voz = _voces.FirstOrDefault(v => v.Nombre.Contains("en-US"))?.Id ?? _voces.FirstOrDefault()?.Id;
+        PonerVoces(await _js.InvokeAsync<List<Voz>>("voces", _yo));
+    }
+
+    private void PonerVoces(List<Voz> voces)
+    {
+        _voces = voces;
+        if (!_vozElegida || voces.All(v => v.Id != _voz))
+            _voz = voces.FirstOrDefault()?.Id;
+    }
+
+    [JSInvokable]
+    public void AlCambiarVoces(List<Voz> voces)
+    {
+        PonerVoces(voces);
+        if (voces.Count > 0)
+            _avisoVoz = "";
+        StateHasChanged();
     }
 
     private async Task CallarAsync()
@@ -39,6 +56,7 @@ public partial class Principal
         await CallarAsync();
         var lectura = _lectura;
         _leyendo = true;
+        _avisoVoz = "";
         StateHasChanged();
         try
         {
@@ -51,7 +69,9 @@ public partial class Principal
         }
         catch (JSException ex)
         {
-            _estado = $"No se pudo leer en voz alta: {ex.Message}";
+            _avisoVoz = ex.Message.Contains("sin-voz-inglesa")
+                ? "No encontré ninguna voz en inglés. Prueba en Chrome o Edge con internet, o agrega el inglés en Windows: Configuración → Hora e idioma → Voz → Agregar voces."
+                : $"No se pudo leer en voz alta: {ex.Message}";
         }
 
         if (lectura == _lectura)

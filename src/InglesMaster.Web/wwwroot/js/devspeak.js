@@ -72,28 +72,34 @@ export async function guardar(datos) {
 
 // ───── Escuchar ─────
 
-export function voces() {
-    const inglesas = () => speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith('en'))
-        .map(v => ({ id: v.voiceURI, nombre: `${v.name} (${v.lang})` }));
+// Solo voces en inglés, las que mejor suenan primero.
+function inglesas() {
+    const nota = v => (/natural/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0) + (/^en[-_]US/i.test(v.lang) ? 1 : 0);
+    return speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang)).sort((a, b) => nota(b) - nota(a));
+}
 
+const lista = () => inglesas().map(v => ({ id: v.voiceURI, nombre: `${v.name} (${v.lang})` }));
+
+export function voces(destino) {
     if (!('speechSynthesis' in window)) return [];
-    if (inglesas().length) return inglesas();
 
-    // Algunos navegadores cargan las voces un momento después.
-    return new Promise(listo => {
-        const terminar = () => listo(inglesas());
-        speechSynthesis.addEventListener('voiceschanged', terminar, { once: true });
-        setTimeout(terminar, 1500);
-    });
+    // Las voces pueden llegar tarde y en varias tandas: se avisa cada vez que cambian.
+    speechSynthesis.addEventListener('voiceschanged', () => destino.invokeMethodAsync('AlCambiarVoces', lista()));
+    return lista();
 }
 
 let frase; // se guarda para que Chrome no la descarte antes de avisar que terminó
 
 export function hablar(texto, voz, velocidad) {
     return new Promise((listo, fallo) => {
+        const disponibles = inglesas();
+        const elegida = disponibles.find(v => v.voiceURI === voz) ?? disponibles[0];
+
+        // Mejor no leer que leer inglés con una voz de otro idioma.
+        if (!elegida && speechSynthesis.getVoices().length) return fallo('sin-voz-inglesa');
+
         frase = new SpeechSynthesisUtterance(texto);
         frase.lang = 'en-US';
-        const elegida = speechSynthesis.getVoices().find(v => v.voiceURI === voz);
         if (elegida) { frase.voice = elegida; frase.lang = elegida.lang; }
         frase.rate = velocidad;
         frase.onend = () => listo();

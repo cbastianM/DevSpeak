@@ -45,6 +45,11 @@ else
     </header>
 
     <main>
+        @if (_avisoVoz.Length > 0)
+        {
+            <p class="aviso" role="alert">@_avisoVoz</p>
+        }
+
         @if (_pestana == Pestana.Practicar)
         {
             <div class="cabecera">
@@ -121,10 +126,10 @@ else
                 </div>
                 <div class="controles">
                     <label class="suave">Voz
-                        <select @bind="_voz">
+                        <select @bind="_voz" @bind:after="() => _vozElegida = true">
                             @if (_voces.Count == 0)
                             {
-                                <option value="">Voz del navegador</option>
+                                <option value="">Voz en inglés del sistema</option>
                             }
                             @foreach (var voz in _voces)
                             {
