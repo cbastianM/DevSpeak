@@ -25,6 +25,7 @@ public partial class MainWindow
 
     private readonly PlanProgress _progress = PlanProgress.Load(ProgressPath);
     private StudyCalendar _calendar = null!;
+    private static readonly IReadOnlyList<Lesson> Plan = StudyPlan.For("B2", "C1");
     private const int WeeksShown = 5;
 
     private DateOnly _page;     // lunes de la primera semana que se ve
@@ -43,14 +44,14 @@ public partial class MainWindow
             SaveStart(start.Value);
         }
 
-        _calendar = new StudyCalendar(start.Value, StudyPlan.Lessons);
+        _calendar = new StudyCalendar(start.Value, Plan);
         SelectDay(Today);
 
         // Se abre lo más atrasado; si se va al día, lo de hoy.
-        var pending = StudyPlan.Lessons
+        var pending = Plan
             .Where((lesson, i) => _calendar.DateOf(i) <= Today && !_progress.IsCompleted(lesson))
             .FirstOrDefault();
-        var lessonToOpen = pending ?? _calendar.Day(Today, _progress.Score).Lesson ?? StudyPlan.Lessons[0];
+        var lessonToOpen = pending ?? _calendar.Day(Today, _progress.Score).Lesson ?? Plan[0];
         OpenLesson(lessonToOpen, FirstPendingPart(lessonToOpen));
     }
 
@@ -88,12 +89,12 @@ public partial class MainWindow
             .Select(i => CellFor(_page.AddDays(i)))
             .ToList();
 
-        var completed = StudyPlan.Lessons.Count(_progress.IsCompleted);
-        var parts = StudyPlan.Lessons.Sum(l => l.Parts.Count);
-        var passed = StudyPlan.Lessons.Sum(_progress.PassedParts);
+        var completed = Plan.Count(_progress.IsCompleted);
+        var parts = Plan.Sum(l => l.Parts.Count);
+        var passed = Plan.Sum(_progress.PassedParts);
         PlanBar.Maximum = parts;
         PlanBar.Value = passed;
-        PlanSummary.Text = $"{completed} de {StudyPlan.Lessons.Count} lecturas completadas · {passed} de {parts} partes superadas";
+        PlanSummary.Text = $"{completed} de {Plan.Count} lecturas completadas · {passed} de {parts} partes superadas";
     }
 
     private DayCell CellFor(DateOnly date)
@@ -268,7 +269,7 @@ public partial class MainWindow
 
         var start = StudyCalendar.MondayOf(Today);
         SaveStart(start);
-        _calendar = new StudyCalendar(start, StudyPlan.Lessons);
+        _calendar = new StudyCalendar(start, Plan);
         SelectDay(Today);
     }
 

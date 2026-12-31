@@ -35,14 +35,47 @@ public static class StudyPlan
 {
     private const int DaysPerWeek = 5;
 
+    /// <summary>Los niveles que puede elegir cada estudiante. B2 incluye las lecturas B2+.</summary>
+    public static IReadOnlyList<string> Levels { get; } = ["A1", "A2", "B1", "B2", "C1"];
+
+    /// <summary>Todas las lecturas, de A1 a C1.</summary>
     public static IReadOnlyList<Lesson> Lessons { get; } = Load();
+
+    /// <summary>Las lecturas desde el nivel actual hasta el deseado (ambos incluidos), numeradas de nuevo.</summary>
+    public static IReadOnlyList<Lesson> For(string from, string to)
+    {
+        var first = IndexOf(from);
+        var last = Math.Max(first, IndexOf(to));
+
+        return Lessons
+            .Where(l => IndexOf(l.Level.TrimEnd('+')) is var level && level >= first && level <= last)
+            .Select((l, i) => l with { Week = i / DaysPerWeek + 1, Day = i % DaysPerWeek + 1 })
+            .ToList();
+    }
+
+    private static int IndexOf(string level)
+    {
+        for (var i = 0; i < Levels.Count; i++)
+        {
+            if (Levels[i] == level)
+                return i;
+        }
+
+        throw new ArgumentException($"Nivel desconocido: {level}");
+    }
 
     private static List<Lesson> Load()
     {
         var lessons = new List<Lesson>();
-        (string Resource, string Level)[] files = [("plan-b2.txt", "B2"), ("plan-b2plus.txt", "B2+"), ("plan-c1.txt", "C1")];
+        // El código de cada lectura no puede cambiar: con él se guarda el avance.
+        // (d01–d60 fueron lecturas anteriores; no se reutilizan.)
+        (string Resource, string Level, int FirstId)[] files =
+        [
+            ("plan-a1.txt", "A1", 201), ("plan-a2.txt", "A2", 221), ("plan-b1.txt", "B1", 241),
+            ("plan-b2.txt", "B2", 101), ("plan-b2plus.txt", "B2+", 121), ("plan-c1.txt", "C1", 141)
+        ];
 
-        foreach (var (resource, level) in files)
+        foreach (var (resource, level, firstId) in files)
         {
             using var stream = typeof(StudyPlan).Assembly.GetManifestResourceStream(resource)
                 ?? throw new InvalidOperationException($"Falta {resource} en el programa.");
@@ -51,15 +84,15 @@ public static class StudyPlan
             var blocks = reader.ReadToEnd().Replace("\r\n", "\n")
                 .Split("\n## ", StringSplitOptions.RemoveEmptyEntries);
 
-            foreach (var block in blocks)
-                lessons.Add(Parse(block, level, lessons.Count));
+            for (var i = 0; i < blocks.Length; i++)
+                lessons.Add(Parse(blocks[i], level, firstId + i, lessons.Count));
         }
 
         return lessons;
     }
 
     // Título, líneas "focus:", "words:" y "topic:" y, tras una línea vacía, los párrafos.
-    private static Lesson Parse(string block, string level, int index)
+    private static Lesson Parse(string block, string level, int id, int index)
     {
         var sections = block.Split("\n\n", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         var header = sections[0].Split('\n');
@@ -70,9 +103,8 @@ public static class StudyPlan
             .Select(pair => new VocabularyItem(pair[0].Trim(), pair[1].Trim()))
             .ToList();
 
-        // Desde d101: d01–d60 fueron las lecturas anteriores y su avance guardado no debe contar para estas.
         return new Lesson(
-            $"d{index + 101}",
+            $"d{id}",
             index / DaysPerWeek + 1,
             index % DaysPerWeek + 1,
             level,

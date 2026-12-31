@@ -1,0 +1,259 @@
+## Why the study matters
+focus: Presente perfecto
+words: have seen=he visto; so far=hasta ahora; skip=saltarse; turned out=resultó; client=cliente; redesign=rediseñar
+topic: Geotecnia II · Introducción y estudio del suelo
+
+I have worked with a geotechnical company for six months, and I have already learned an important lesson. Some people think that a soil study is only a document that you need in order to get a building permit. They are wrong.
+
+So far this year, I have seen two projects with serious problems. In the first one, the client wanted to save money, so he decided to skip the study and copy the foundations of the building next door.
+
+The ground turned out to be completely different. There was an old stream under half of the site, full of soft, dark soil. When the workers started to dig, water came into the holes and one side collapsed.
+
+The company had to stop the work and redesign everything. It cost much more than a study. Since then, I have explained this example to several clients. Most of them understand it quickly, although a few still ask if we really need so many boreholes.
+
+## Reading a borehole log
+focus: Oraciones de relativo con which y where
+words: borehole log=registro de perforación; which=que, el cual; layer=estrato; depth=profundidad; stiff=rígida, firme; notice=notar
+topic: Geotecnia II · Introducción y estudio del suelo
+
+A borehole log is a document which tells the story of one hole. It looks like a long table, and at first it can be confusing. However, it follows a simple order from top to bottom.
+
+On the left, you can see the depth in metres. Next to it, there is a description of each layer, which includes the colour, the type of soil and how hard it feels. A typical line might say brown stiff clay with some gravel.
+
+There is also a column where the results of the field tests are written. When the numbers suddenly go up, you have probably reached a much stronger material. When they go down, you should be careful.
+
+Finally, look for the small symbol which shows the water level and the date when it was measured. Students often forget to read it. If you notice it at the beginning, many later calculations will make more sense.
+
+## Strength depends on water
+focus: Primer condicional
+words: pore pressure=presión de poros; unless=a menos que; effective stress=esfuerzo efectivo; rises=sube; get weaker=debilitarse; drainage=drenaje
+topic: Geotecnia II · Resistencia al corte y ensayos triaxiales
+
+Soil is made of solid particles with spaces between them, and those spaces usually contain air, water or both. The way the particles and the water share a load explains a lot about strength.
+
+If the water carries more of the load, the particles press less against each other. Engineers call the pressure of the water the pore pressure. The part that the particles really feel is called the effective stress.
+
+When the pore pressure rises, the effective stress falls. As a result, friction is smaller and the soil will get weaker. This is what happens in many slopes during a long storm.
+
+Unless the water can escape, the ground may fail even though nobody has touched it. That is why good drainage is one of the cheapest ways to protect a structure. If you control the water, you will control a large part of the problem. It sounds simple, but it is often forgotten on site.
+
+## Three kinds of triaxial test
+focus: Depende de: it depends on whether
+words: whether=si; drain=drenar; in advance=de antemano; quick=rápida; loading=carga, aplicación de carga; find out=averiguar
+topic: Geotecnia II · Resistencia al corte y ensayos triaxiales
+
+There are three common kinds of triaxial test, and the difference between them is the water. Choosing one depends on whether the soil will have time to drain in the real project.
+
+In the first kind, no water can leave the sample at any time. It is a quick test, and it is used when a building goes up fast on saturated clay.
+
+In the second kind, the sample is allowed to drain at the beginning, but not while it is being loaded. It takes longer. During the loading stage, we can measure the pore pressure and find out the effective values.
+
+In the third kind, the water can leave all the time and the loading is very slow. It can take several days. Before ordering any test, the engineer should decide in advance which situation matters. Otherwise, the laboratory may produce excellent numbers that answer the wrong question.
+
+## How much can the ground take
+focus: Segundo condicional
+words: if we built=si construyéramos; would=haría, -ía; bearing capacity=capacidad de carga; wider=más ancha; allowable=admisible; underneath=debajo
+topic: Geotecnia II · Capacidad de carga en cimentaciones superficiales
+
+Every soil has a limit. The highest pressure that it can resist below a foundation is called the bearing capacity. We never want to get close to it, so we design with a much smaller allowable value.
+
+Three things help a shallow foundation. The first is the strength of the soil itself. The second is the depth, because the soil beside the footing acts like a weight that holds the ground down. The third is the width.
+
+If we built the same footing on dense sand and made it wider, each square metre would usually resist more. The total load that it could carry would increase a lot. On soft clay, the effect of the width would be much smaller.
+
+What would happen if there were a weak layer underneath? A wide footing would send its pressure deeper and might reach it. That is why a bigger foundation is not automatically a better one.
+
+## When the load leans
+focus: Used to y now
+words: inclined load=carga inclinada; used to=solía; nowadays=hoy en día; sideways=de lado; reduce=reducir; earthquake=sismo
+topic: Geotecnia II · Capacidad de carga en cimentaciones superficiales
+
+Most examples in class show a load that goes straight down through the centre of a footing. Real life is often more complicated, because wind, earthquakes and soil pressure also push structures sideways.
+
+When the total force is not vertical, we call it an inclined load. The ground can resist less in this situation. The failure happens mainly on one side, so only part of the soil is really helping.
+
+Engineers used to treat this problem with very simple rules. Nowadays, we usually apply factors that reduce each part of the bearing capacity equation. The larger the angle, the bigger the reduction.
+
+We also have to check that the footing does not slide. A heavy structure with a small horizontal force is normally fine. However, a light roof on a windy hill can be difficult. In that case, the foundation may need more weight, more depth or a beam that connects it to other footings.
+
+## Two parts of settlement
+focus: Voz pasiva en presente y pasado
+words: immediate settlement=asentamiento inmediato; consolidation=consolidación; is called=se llama; was measured=se midió; meanwhile=mientras tanto; take place=ocurrir
+topic: Geotecnia II · Asentamientos
+
+When a building is constructed, the ground underneath moves down. This movement does not happen all at once. It can be divided into different parts.
+
+The first part is called immediate settlement. It occurs while the load is being applied, mainly because the soil changes its shape. In sand and gravel, this is usually most of the total.
+
+The second part is consolidation, which can take place in saturated clay. Water is slowly pushed out of the soil, and the particles move closer together. Meanwhile, the building continues to go down, often without anybody noticing.
+
+In one project that I visited, the movement was measured every two weeks with precise instruments. After one year, only half of the expected settlement had happened. The owners were worried, but the engineers had explained it from the beginning, and the pipes and doors had been designed to accept it.
+
+## The history of a clay
+focus: Pasado perfecto
+words: had carried=había soportado; overconsolidated=sobreconsolidada; eroded=erosionado; remember=recordar; before that=antes de eso; therefore=por lo tanto
+topic: Geotecnia II · Asentamientos
+
+Some clays behave as if they could remember their past. This sounds strange, but the idea is easy to understand with an example.
+
+Imagine a layer of clay that is now five metres below the surface. A long time ago, it was much deeper, because there were thick layers of soil above it. Those layers had carried a great weight on top of the clay before a river eroded them.
+
+The clay had already been squeezed. Therefore, when we build on it today, it does not compress very much, as long as the new pressure is smaller than the old one. We say that it is overconsolidated.
+
+A young clay is different. It has never carried more than it carries now, so a new load can produce a large settlement. The oedometer test helps us discover which kind we have. Before that test, we can only guess, and guessing is risky.
+
+## Pressure on walls
+focus: Cuanto más... más: the more, the more
+words: earth pressure=presión de tierras; at rest=en reposo; coefficient=coeficiente; triangle=triángulo; surcharge=sobrecarga; the deeper=cuanto más profundo
+topic: Geotecnia II · Presión lateral
+
+Soil does not only press down. It also presses to the sides, and any wall that holds it must resist that force. We call it earth pressure.
+
+The deeper you go, the greater the pressure becomes. If you draw it next to the wall, you get a triangle, with zero at the surface and the maximum value at the base. For this reason, the total force acts quite low, at one third of the height.
+
+To calculate it, we multiply the vertical pressure by a coefficient. The value is different when the soil is at rest, when the wall moves away and when the wall is pushed into the ground.
+
+We must not forget anything that is on top. A road, a parking area or a pile of bricks creates a surcharge, which adds pressure over the whole height. The heavier it is, the more the wall has to work.
+
+## Cracks behind the wall
+focus: Deducción: must, might, can't
+words: tension crack=grieta de tensión; must be=debe de ser; can't be=no puede ser; cohesive=cohesivo; fill with=llenarse de; dry spell=periodo seco
+topic: Geotecnia II · Presión lateral
+
+A farmer called our office because he had found a long opening in the ground, just behind a wall on his property. He was afraid that the wall was falling.
+
+My colleague looked at the photos. "It can't be a serious movement," she said, "because the wall is still perfectly straight. It must be a tension crack." The soil there is a cohesive clay, and it had not rained for two months.
+
+During a dry spell, clay shrinks and can separate from the structure near the surface. The crack itself is not always dangerous. The real problem might come later.
+
+The next heavy rain could make the whole opening fill with water. That water would push hard against the upper part of the wall. We advised the farmer to close the crack with compacted clay, to change the slope of the surface and to check that the weep holes were not blocked.
+
+## Factor of safety of a slope
+focus: Gerundio después de preposiciones
+words: factor of safety=factor de seguridad; without checking=sin revisar; slip surface=superficie de falla; by comparing=comparando; close to=cerca de; software=programa
+topic: Geotecnia II · Taludes y estabilidad
+
+We describe the stability of a slope with one number, the factor of safety. We obtain it by comparing the resistance that the ground can offer with the forces that try to move it.
+
+A value close to one means that the slope is about to fail. A higher value means that there is a margin. The minimum that we accept depends on the importance of the works and on the conditions that we are studying, such as heavy rain or an earthquake.
+
+Instead of testing only one line, we study many possible curves inside the hill. Each one is a slip surface. The one with the lowest number is called the critical surface.
+
+Today, software can analyse thousands of them in a few seconds. Even so, you should not accept a result without checking the model. After introducing the layers and the water level, always ask yourself whether the picture looks like the real place.
+
+## Simple methods for slopes
+focus: Comparar métodos: while, whereas
+words: planar=plana; circular=circular; whereas=mientras que; chart=gráfica, ábaco; slice=dovela; quite=bastante
+topic: Geotecnia II · Taludes y estabilidad
+
+Students usually learn several methods for analysing slopes. They may seem very different, but all of them ask the same question: will the ground move?
+
+Culmann's method assumes a planar surface. It does not cut the soil into pieces: a single triangle of soil tries to slide down a straight line. It is quite useful for steep cuts.
+
+Taylor prepared a chart for simple slopes made of one kind of soil. With the height, the angle and the strength, you can read an answer in a few minutes, whereas doing the same work by hand would take hours.
+
+For more complex cases, we divide the moving soil into vertical strips. Each strip is called a slice. We calculate its weight and the forces at its base, and then we add everything together. This approach can include different layers and water, and it works with a circular surface.
+
+## Where a pile gets its strength
+focus: Both... and, either... or
+words: shaft=fuste; tip resistance=resistencia por punta; both=ambos; either=ya sea; rely mainly on=depender principalmente de; ignore=ignorar
+topic: Geotecnia II · Pilotes
+
+A pile can transfer the load of a building in two ways. The first is through its lower end, which presses on the ground below. This is the tip resistance.
+
+The second is through the friction along its sides, which engineers call the shaft. In most cases, both work at the same time, but not in equal amounts.
+
+A short pile that reaches hard rock works mainly with its tip. A long pile in a thick deposit of clay has to rely mainly on the shaft, because there is no strong layer to stand on.
+
+The way of building the pile also matters. Driving it into loose sand can make the ground denser, while drilling a hole can loosen it. Either effect changes the final capacity. For this reason, we should not ignore the construction method, and important projects include load tests on real piles.
+
+## Sizing an isolated footing
+focus: Explicar un procedimiento
+words: to begin with=para empezar; footprint=área en planta; allowable pressure=presión admisible; round up=redondear hacia arriba; once=una vez que; as well=también
+topic: Geotecnia III · Zapatas aisladas
+
+Designing an isolated footing is a good first exercise, because the steps are clear. To begin with, you need the load that comes down through the column and the pressure that the soil can safely accept.
+
+The load divided by the allowable pressure gives the minimum area. You should include the weight of the footing and of the soil above it as well, since the ground has to carry them too.
+
+Once you know the area, you can choose the shape of the footprint. A square is normally the best option for a single column with a centred load. If there is not enough space in one direction, a rectangle may be used.
+
+It is practical to round up the dimensions, for example to the next ten centimetres. Workers find it easier to build, and the pressure becomes a little lower. After that, the thickness and the steel are calculated.
+
+## Keep the load near the middle
+focus: As long as y in case
+words: eccentricity=excentricidad; middle third=tercio central; as long as=siempre que; lift=levantarse; in case=por si; rearrange=reorganizar
+topic: Geotecnia III · Zapatas aisladas
+
+A column can bring a moment as well as a vertical force, for example in a building that has to resist wind. The effect is the same as moving the load away from the centre of the footing.
+
+That distance is called the eccentricity. As long as the load stays within the middle third of the base, the whole footing presses on the soil, although one edge presses more than the other.
+
+If the load moves further out, one side of the footing tends to lift. The ground cannot pull it down, so the contact area becomes smaller and the maximum pressure grows quickly.
+
+Designers can rearrange the geometry to avoid this. They may make the footing longer in the direction of the moment, or place the column away from the centre on purpose. In case of earthquakes, remember that the moment can change direction, so both sides must be checked.
+
+## A continuous footing
+focus: So that e in order to
+words: per metre=por metro; cross section=sección transversal; so that=de modo que; in order to=para; projecting=que sobresale; uneven=desigual
+topic: Geotecnia III · Zapatas corridas
+
+A continuous or strip footing supports a whole wall. Since it is very long, engineers do not usually study all of it. They analyse only a piece that is one metre long and then express the results per metre.
+
+To find the width, we divide the weight that arrives on each metre of wall by the allowable pressure of the soil. Light houses often need a narrow footing.
+
+The cross section looks like an upside down letter T. The projecting parts receive the pressure of the ground from below. We choose a thickness so that the concrete can resist the shear, and we add steel in order to resist bending.
+
+Long footings have one special risk. The soil may be uneven along the wall, stronger at one end than at the other. For that reason, longitudinal bars are placed too, even though the basic calculation does not ask for much.
+
+## One footing for two columns
+focus: Instead of y rather than
+words: resultant=resultante; instead of=en lugar de; rectangular=rectangular; trapezoidal=trapezoidal; heavier=más pesada; line up=alinear
+topic: Geotecnia III · Zapatas combinadas
+
+A combined footing supports two or more columns. We choose it when separate footings would overlap, or when one column is too close to the limit of the property.
+
+The main idea is to line up the centre of the footing with the resultant of the loads. The resultant is one single force that has the same effect as all of them together, and it is closer to the heavier column.
+
+When we manage to do this, the pressure under the footing is almost the same everywhere. A rectangular shape is the usual choice because it is simple to build.
+
+Sometimes we cannot make the footing longer on either side. Instead of a rectangle, we can use a trapezoidal shape, which is wider under the column with the larger load. It is a clever solution, although cutting and placing the steel takes more time than in a rectangular one.
+
+## Designing a retaining wall
+focus: Consejos: you'd better, it's worth
+words: cantilever wall=muro en voladizo; it's worth=vale la pena; you'd better=más te vale; first guess=primera suposición; overturn=volcar; adjust=ajustar
+topic: Geotecnia III · Muros de contención
+
+A cantilever wall is one of the most common structures for holding soil. It has a vertical part and a horizontal base, and it uses the weight of the backfill to stay in place.
+
+You cannot calculate anything until you have some dimensions, so you start with a first guess. A base of a little more than half the total height is a reasonable beginning.
+
+Then you check that the wall will not overturn, slide or crush the ground. If one of these checks fails, you adjust the shape. Making the heel longer usually helps, because it adds more soil weight.
+
+It's worth drawing all the forces on one clear sketch before you touch the computer. You'd better include the water as well, unless you are completely sure that the drains will work. Most failures of walls are connected with water rather than with arithmetic.
+
+## Loads in a pile cap
+focus: Reparto y proporciones
+words: pile cap=cabezal; evenly=uniformemente; outermost=el más exterior; symmetrical=simétrico; misplaced=mal ubicado; as a result=como resultado
+topic: Geotecnia III · Pilotes y cabezales
+
+A pile cap is a thick block of reinforced concrete that connects a column with a group of piles. Its job is to distribute the load and to make all of them work together.
+
+If the arrangement is symmetrical and the column is in the centre, the load is shared evenly. Six piles under a load of six hundred tons would receive about one hundred tons each.
+
+A moment changes this. The piles on one side take more and those on the other side take less. The outermost pile on the loaded side is the critical one, and it must not exceed its capacity.
+
+On site, piles are rarely in the exact position shown on the drawing. A misplaced pile changes the distances, and as a result it changes the loads. Before casting the cap, the engineer should ask for the real positions and repeat the calculation if it is necessary.
+
+## A workshop with the whole team
+focus: Estilo indirecto
+words: workshop=taller; suggested=sugirió; asked whether=preguntó si; pointed out=señaló; agreed to=acordó; summary=resumen
+topic: Geotecnia III · Talleres
+
+Last Friday we had a workshop to discuss the foundations of a small clinic. Everybody brought a proposal, and the meeting was longer than we had expected.
+
+Camilo suggested isolated footings because they were cheap and easy to build. Laura pointed out that the settlement under the heaviest columns would be too large for the medical equipment.
+
+Then our teacher asked whether we had considered a combined solution. Nobody had. After some calculations, we saw that joining the central columns reduced the pressure and the difference in movement.
+
+At the end, we agreed to use combined footings in the centre and isolated ones at the corners. I wrote a summary with the reasons, the numbers and the doubts that were still open. The teacher said that writing down the doubts was the most professional part, because the next person would know exactly what to check.

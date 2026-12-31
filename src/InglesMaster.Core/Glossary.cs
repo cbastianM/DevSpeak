@@ -12,7 +12,8 @@ public sealed record GlossaryMatch(string Term, string? Meaning, string Form, in
 /// <summary>Phrasal verbs y vocabulario del plan, incluidos en el programa.</summary>
 public static partial class Glossary
 {
-    private sealed record Entry(string Term, string[] Words, string Meaning, bool Separable, bool IsPhrasalVerb);
+    /// <remarks>Basic: vocabulario de A1 a B1. Se consulta al hacer clic, pero no se resalta.</remarks>
+    private sealed record Entry(string Term, string[] Words, string Meaning, bool Separable, bool IsPhrasalVerb, bool Basic = false);
 
     private readonly record struct Token(string Text, int Start)
     {
@@ -92,8 +93,12 @@ public static partial class Glossary
         var known = entries.Select(e => e.Term).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var phrasalVerbs = entries.ToLookup(e => e.Words[0]);
 
-        // El vocabulario del plan completa el glosario.
-        foreach (var item in StudyPlan.Lessons.SelectMany(l => l.Vocabulary))
+        // El vocabulario del plan completa el glosario. Primero el avanzado, para que siga resaltándose.
+        var vocabulary = StudyPlan.Lessons
+            .SelectMany(l => l.Vocabulary.Select(item => (item, basic: l.Level is "A1" or "A2" or "B1")))
+            .OrderBy(entry => entry.basic);
+
+        foreach (var (item, basic) in vocabulary)
         {
             var words = WordPattern().Matches(item.Term.ToLowerInvariant()).Select(m => m.Value).ToArray();
 
@@ -106,7 +111,7 @@ public static partial class Glossary
 
             if (!isPhrasalVerb && known.Add(item.Term))
             {
-                entries.Add(new Entry(item.Term, words, item.Meaning, Separable: false, IsPhrasalVerb: false));
+                entries.Add(new Entry(item.Term, words, item.Meaning, Separable: false, IsPhrasalVerb: false, basic));
             }
         }
 
@@ -156,7 +161,7 @@ public static partial class Glossary
 
         for (var i = 0; i < tokens.Count; i++)
         {
-            var found = FindEntry(text, tokens, i, i);
+            var found = FindEntry(text, tokens, i, i, highlighting: true);
             if (found is not null)
             {
                 // Las palabras seguidas de una misma expresión forman un solo tramo.
@@ -172,7 +177,8 @@ public static partial class Glossary
         return terms;
     }
 
-    private static (Entry Entry, int From, int To)? FindEntry(string text, List<Token> tokens, int first, int last)
+    private static (Entry Entry, int From, int To)? FindEntry(
+        string text, List<Token> tokens, int first, int last, bool highlighting = false)
     {
         (Entry Entry, int From, int To)? best = null;
         var bestScore = 0;
@@ -184,6 +190,9 @@ public static partial class Glossary
             {
                 foreach (var entry in ByFirstWord[verb])
                 {
+                    if (highlighting && entry.Basic)
+                        continue;
+
                     var positions = Match(text, tokens, i, entry);
 
                     // Debe incluir lo seleccionado, no solo rodearlo (el objeto en medio no cuenta).

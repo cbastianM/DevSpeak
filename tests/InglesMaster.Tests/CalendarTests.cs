@@ -5,7 +5,8 @@ namespace InglesMaster.Tests;
 public class CalendarTests
 {
     // Miércoles: el plan empieza el lunes de esa semana.
-    private static readonly StudyCalendar Calendar = new(new DateOnly(2026, 1, 7), StudyPlan.Lessons);
+    private static readonly IReadOnlyList<Lesson> Advanced = StudyPlan.For("B2", "C1");
+    private static readonly StudyCalendar Calendar = new(new DateOnly(2026, 1, 7), Advanced);
 
     private static CalendarDay Day(int month, int day) =>
         Calendar.Day(new DateOnly(2026, month, day), lesson => lesson.Id == "d103" ? 0 : 90);
@@ -45,7 +46,7 @@ public class CalendarTests
     [Fact]
     public void PendingReadingsStartOnTheChosenDateAndUseOnlyTheChosenDays()
     {
-        var calendar = new StudyCalendar(Personal, StudyPlan.Lessons);
+        var calendar = new StudyCalendar(Personal, Advanced);
 
         Assert.Equal(new DateOnly(2027, 1, 1), calendar.DateOf(2));  // viernes
         Assert.Equal(new DateOnly(2027, 1, 4), calendar.DateOf(3));  // lunes
@@ -57,7 +58,7 @@ public class CalendarTests
     [Fact]
     public void FinishedReadingsStayBeforeTheChosenDate()
     {
-        var calendar = new StudyCalendar(Personal, StudyPlan.Lessons);
+        var calendar = new StudyCalendar(Personal, Advanced);
 
         Assert.Equal(new DateOnly(2026, 12, 28), calendar.DateOf(0));
         Assert.Equal(new DateOnly(2026, 12, 30), calendar.DateOf(1));
@@ -68,7 +69,8 @@ public class CalendarTests
     public void ThePlanIsSavedAndFitsWhatTheDatabaseAccepts()
     {
         var path = Path.Combine(Directory.CreateTempSubdirectory().FullName, "calendario.json");
-        var plan = new PlanSettings(new DateOnly(2026, 12, 31), 127, (1L << 60) - 1);
+        var plan = new PlanSettings(new DateOnly(2026, 12, 31), 127, From: "A1", To: "C1")
+            .WithDone(StudyPlan.Lessons.Select(l => l.Id));
 
         PlanStart.Save(path, plan);
 
@@ -86,10 +88,18 @@ public class CalendarTests
     }
 
     [Fact]
+    public void EveryLessonCanBeRememberedAsDone()
+    {
+        var plan = new PlanSettings(new DateOnly(2026, 1, 5)).WithDone(["d101", "d160", "d201", "d260"]);
+
+        Assert.Equal(["d201", "d260", "d101", "d160"], StudyPlan.Lessons.Select(l => l.Id).Where(plan.IsDone));
+    }
+
+    [Fact]
     public void AReadingIsCompleteWhenEveryPartPasses()
     {
         var progress = PlanProgress.Load(Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString()));
-        var lesson = StudyPlan.Lessons[0];
+        var lesson = Advanced[0];
         var today = new DateOnly(2026, 1, 5);
 
         progress.Record(lesson.PartId(0), 90, today);

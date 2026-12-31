@@ -6,30 +6,49 @@ public class StudyPlanTests
 {
     private static readonly DateOnly Today = new(2026, 1, 10);
 
-    [Fact]
-    public void PlanHasOneLongReadingForEachWeekdayOfTwelveWeeks()
+    [Theory]
+    [InlineData("A1", 20, 70)]
+    [InlineData("A2", 20, 100)]
+    [InlineData("B1", 20, 140)]
+    [InlineData("B2", 40, 270)]
+    [InlineData("C1", 20, 270)]
+    public void EachLevelHasItsReadingsAndCoversEveryGeoFlixTopic(string level, int readings, int minimumWords)
     {
-        var lessons = StudyPlan.Lessons;
+        var lessons = StudyPlan.For(level, level);
 
-        Assert.Equal(60, lessons.Count);
-        Assert.Equal(Enumerable.Range(0, 60).Select(i => (i / 5 + 1, i % 5 + 1)), lessons.Select(l => (l.Week, l.Day)));
-        Assert.Equal(["B2", "B2+", "C1"], lessons.Select(l => l.Level).Distinct());
+        Assert.Equal(readings, lessons.Count);
+        Assert.Equal(Enumerable.Range(0, readings).Select(i => (i / 5 + 1, i % 5 + 1)), lessons.Select(l => (l.Week, l.Day)));
         Assert.All(lessons, l =>
         {
             Assert.Equal(4, l.Parts.Count);
-            Assert.True(l.WordCount >= 270, $"{l.Title}: {l.WordCount} palabras");
+            Assert.True(l.WordCount >= minimumWords, $"{l.Title}: {l.WordCount} palabras");
             Assert.Equal(6, l.Vocabulary.Count);
         });
+
     }
 
-    [Fact]
-    public void ReadingsCoverEveryGeoFlixTopicOfGeotechnicsTwoAndThree()
+    // B2 y C1 recorren los temas entre los dos; cada nivel anterior, por sí solo.
+    [Theory]
+    [InlineData("A1", "A1")]
+    [InlineData("A2", "A2")]
+    [InlineData("B1", "B1")]
+    [InlineData("B2", "C1")]
+    public void CoversEveryGeoFlixTopicOfGeotechnicsTwoAndThree(string from, string to)
     {
-        var topics = StudyPlan.Lessons.Select(l => l.Topic).Distinct().ToList();
+        var topics = StudyPlan.For(from, to).Select(l => l.Topic).Distinct().ToList();
 
         Assert.Equal(7, topics.Count(t => t.StartsWith("Geotecnia II · ")));
         Assert.Equal(6, topics.Count(t => t.StartsWith("Geotecnia III · ")));
-        Assert.Equal(13, topics.Count);
+    }
+
+    [Fact]
+    public void APlanGoesFromTheCurrentLevelToTheWantedOne()
+    {
+        var plan = StudyPlan.For("A1", "B2");
+
+        Assert.Equal(["A1", "A2", "B1", "B2", "B2+"], plan.Select(l => l.Level).Distinct());
+        Assert.Equal((100, "d201"), (plan.Count, plan[0].Id));
+        Assert.Equal(StudyPlan.Lessons.Count, StudyPlan.Lessons.Select(l => l.Id).Distinct().Count());
     }
 
     [Fact]

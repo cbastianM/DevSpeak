@@ -36,9 +36,9 @@ else
     <header>
         <strong class="marca">DevSpeak</strong>
         <nav>
-            <button class="@Activa(Pestana.Practicar)" @onclick="() => Ir(Pestana.Practicar)">Practicar</button>
+            <button class="@Activa(Pestana.Practicar)" disabled="@SinNivel" @onclick="() => Ir(Pestana.Practicar)">Practicar</button>
             <button class="@Activa(Pestana.Calendario)" @onclick="() => Ir(Pestana.Calendario)">Calendario</button>
-            <button class="@Activa(Pestana.Repasar)" @onclick="() => Ir(Pestana.Repasar)">@TituloRepaso</button>
+            <button class="@Activa(Pestana.Repasar)" disabled="@SinNivel" @onclick="() => Ir(Pestana.Repasar)">@TituloRepaso</button>
         </nav>
         <span class="suave pequeno">@_almacen.Estado</span>
         <span class="usuario">@_usuario.Nombre <button class="boton fantasma" @onclick="SalirAsync">Salir</button></span>
@@ -156,9 +156,9 @@ else
         }
         else if (_pestana == Pestana.Calendario)
         {
-            var completas = StudyPlan.Lessons.Count(Avance.IsCompleted);
-            var partes = StudyPlan.Lessons.Sum(l => l.Parts.Count);
-            var superadas = StudyPlan.Lessons.Sum(Avance.PassedParts);
+            var completas = _lecciones.Count(Avance.IsCompleted);
+            var partes = _lecciones.Sum(l => l.Parts.Count);
+            var superadas = _lecciones.Sum(Avance.PassedParts);
             var dia = DiaElegido;
             var fecha = _elegido.ToString("dddd d 'de' MMMM", Spanish).ToUpper(Spanish);
 
@@ -169,8 +169,40 @@ else
                 </div>
             </div>
             <section class="tarjeta plan">
-                <span class="rotulo">GENERA TU PLAN</span>
+                @if (SinNivel)
+                {
+                    <h3>¿En qué nivel de inglés estás y a cuál quieres llegar?</h3>
+                    <p class="suave">Con eso preparamos tu plan: solo las lecturas de ese tramo.</p>
+                }
+                else
+                {
+                    <span class="rotulo">GENERA TU PLAN</span>
+                }
                 <div class="controles">
+                    <label class="suave">Mi nivel
+                        <select value="@_nivel" @onchange="ElegirNivel">
+                            @if (_nivel.Length == 0)
+                            {
+                                <option value="">Elige…</option>
+                            }
+                            @foreach (var nivel in StudyPlan.Levels)
+                            {
+                                <option value="@nivel">@nivel</option>
+                            }
+                        </select>
+                    </label>
+                    <label class="suave">Quiero llegar a
+                        <select @bind="_meta" @bind:after='() => _notaPlan = ""'>
+                            @if (_meta.Length == 0)
+                            {
+                                <option value="">Elige…</option>
+                            }
+                            @foreach (var nivel in Metas)
+                            {
+                                <option value="@nivel">@nivel</option>
+                            }
+                        </select>
+                    </label>
                     <label class="suave">Empezar el
                         <input type="date" @bind="_desde" @bind:after='() => _notaPlan = ""' />
                     </label>
@@ -181,12 +213,14 @@ else
                             <label><input type="checkbox" checked="@((_dias & PlanSettings.Bit(diaSemana)) != 0)" @onchange="e => MarcarDia(diaSemana, e)" /> @nombre</label>
                         }
                     </fieldset>
-                    <button class="boton principal" disabled="@(_dias == 0)" @onclick="RecalcularFechas">↻ Recalcular fechas</button>
+                    <button class="boton principal" disabled="@(!PuedeCalcular)" @onclick="RecalcularFechas">@(SinNivel ? "Crear mi plan" : "↻ Recalcular fechas")</button>
                 </div>
                 <p class="suave" role="status">@(_notaPlan.Length > 0 ? _notaPlan : VistaPrevia)</p>
             </section>
+            if (!SinNivel)
+            {
             <progress max="@partes" value="@superadas"></progress>
-            <p class="suave">@completas de @StudyPlan.Lessons.Count lecturas completadas · @superadas de @partes partes superadas · última lectura: @FechaLarga(_calendario.End)</p>
+            <p class="suave">@completas de @_lecciones.Count lecturas completadas · @superadas de @partes partes superadas · última lectura: @FechaLarga(_calendario.End)</p>
 
             <div class="calendario">
                 <section class="tarjeta">
@@ -233,6 +267,7 @@ else
                     }
                 </section>
             </div>
+            }
         }
         else
         {

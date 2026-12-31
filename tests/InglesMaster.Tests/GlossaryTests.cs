@@ -99,6 +99,15 @@ public class GlossaryTests
     }
 
     [Fact]
+    public void BasicVocabularyCanBeLookedUpButIsNotHighlighted()
+    {
+        const string text = "It rained yesterday.";
+
+        Assert.NotNull(Click(text, "yesterday").Meaning);
+        Assert.Empty(Glossary.FindTerms(text));
+    }
+
+    [Fact]
     public void NothingWhereThereIsNoWord()
     {
         Assert.Null(Glossary.Lookup("one  two", 4, 0));

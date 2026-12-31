@@ -1,0 +1,259 @@
+## I study the ground
+focus: Presente simple con I y we
+words: soil=suelo; rock=roca; engineer=ingeniero; building=edificio; study=estudiar; strong=resistente, fuerte
+topic: Geotecnia II · Introducción y estudio del suelo
+
+My name is Ana. I am an engineer. I study the soil and the rock under a building. It is my job and I like it.
+
+A building is very heavy. The ground under it must be strong. If the ground is weak, the building can move. That is a big problem.
+
+In the morning, I visit the site. I look at the soil. I take photos. I write notes in my small book.
+
+In the afternoon, we work in the office. We study the notes. We talk to the team. Then we make a plan for the new building.
+
+## Holes in the ground
+focus: There is y there are
+words: borehole=sondeo, perforación; sample=muestra; clay=arcilla; sand=arena; water=agua; deep=profundo
+topic: Geotecnia II · Introducción y estudio del suelo
+
+There is a new project in our town. There are three points on the map. At each point, we make a borehole.
+
+The first borehole is ten metres deep. There is sand at the top. There is brown clay under the sand.
+
+We take a sample every metre. We put each sample in a bag. We write the number and the depth on the bag.
+
+At six metres, there is water. We write it down. The water is important. Tomorrow, we measure it again. Then we send the samples to the laboratory.
+
+## Soil can be strong or weak
+focus: El verbo to be con adjetivos
+words: hard=duro; soft=blando; wet=húmedo, mojado; dry=seco; heavy=pesado; slide=deslizarse
+topic: Geotecnia II · Resistencia al corte y ensayos triaxiales
+
+Some soil is hard. Some soil is soft. A good engineer knows the difference. You can feel it with your hand.
+
+Dry clay is often hard. Wet clay is often soft. Water changes the soil, and this is very important for us.
+
+Put a heavy box on a table. It is difficult to push. A light box is easy to push. Soil is similar.
+
+When the load presses the sand, the grains do not move easily. When there is a lot of water, the grains can slide. Then the ground is not safe.
+
+## A test in the laboratory
+focus: Imperativos para dar instrucciones
+words: test=ensayo; box=caja; push=empujar; load=carga; measure=medir; break=romper, romperse
+topic: Geotecnia II · Resistencia al corte y ensayos triaxiales
+
+Today we do a shear test. It is a simple test. We want to know how strong the soil is.
+
+First, open the metal box. Put the soil inside. Close the box carefully. Put a load on the top.
+
+Then start the machine. It can push one half of the box. The other half does not move. Look at the screen and measure the force.
+
+The force goes up. After a few minutes, the soil starts to break. Stop the machine. Write the number. Clean the box. Now do the test again with a bigger load.
+
+## Under the foundation
+focus: Can y cannot
+words: foundation=cimentación; footing=zapata; column=columna; carry=soportar, llevar; wide=ancho; sink=hundirse
+topic: Geotecnia II · Capacidad de carga en cimentaciones superficiales
+
+A house has walls and columns. Under each column, there is a footing. The footing is part of the foundation.
+
+The column brings the load down. The footing is wide. It spreads the load on the soil. The soil can carry it.
+
+A small footing on soft clay cannot carry a big load. It can sink into the ground. Then the walls can crack.
+
+We can make the footing wider. We can also put it deeper. A wide footing is usually safer. But it needs more concrete, and it costs more money.
+
+## Is it safe
+focus: Preguntas con how much
+words: safe=seguro; weight=peso; maximum=máximo; three times=tres veces; number=número; answer=respuesta
+topic: Geotecnia II · Capacidad de carga en cimentaciones superficiales
+
+How much weight can the ground carry? This is a key question. We must find the answer before we build.
+
+First, we calculate the maximum load. With this load, the ground breaks. We do not want to go near that number.
+
+Then we divide it. We often divide by three. So the ground is three times stronger than we need. This is a safe idea.
+
+For example, the soil can carry thirty tons. We only put ten tons on it. The building is safe. The client is happy, and the engineer can sleep well.
+
+## The house moves down
+focus: Presente continuo
+words: settlement=asentamiento; crack=grieta; wall=muro, pared; door=puerta; slowly=lentamente; level=nivel, a nivel
+topic: Geotecnia II · Asentamientos
+
+Look at this old house. There is a crack in the wall. One door does not close. What is happening?
+
+The house is moving down. This is called settlement. All buildings settle a little. That is normal.
+
+But here, one corner is moving more than the others. The floor is not level. The wall is breaking slowly near the window.
+
+We are measuring the house every month. We are also checking the water pipes. Maybe water is making the soil soft. Next week, we are taking a sample near that corner.
+
+## Water leaves the clay
+focus: Primero, después, al final
+words: sponge=esponja; goes out=sale; slow=lento; thin=delgado; year=año; layer=capa, estrato
+topic: Geotecnia II · Asentamientos
+
+Think about a wet sponge. Put a book on it. First, the water inside holds the book.
+
+After a moment, the water goes out. The sponge gets thin. The book moves down. This is easy to see.
+
+A layer of clay is like this sponge. A building pushes on it. The water goes out, but it is very slow.
+
+It can take one year. It can take ten years. In the end, the clay is thinner and stronger. The building is a little lower. Engineers must know this before they build.
+
+## The soil pushes a wall
+focus: Preposiciones de lugar
+words: retaining wall=muro de contención; behind=detrás; in front of=delante de; push=empujar; high=alto; bottom=parte inferior
+topic: Geotecnia II · Presión lateral
+
+This is a retaining wall. It is next to a road. There is soil behind the wall. There is a garden in front of it.
+
+The soil behind the wall wants to fall. It pushes the wall all the time. The wall must be strong.
+
+The push is small at the top. It is big at the bottom. So the wall is thick at the bottom and thin at the top.
+
+A high wall has a big push. If the wall is two times higher, the push is four times bigger. Be careful with high walls.
+
+## Rain behind the wall
+focus: Cuando + presente
+words: rain=lluvia; drain=dren; pipe=tubo; gravel=grava; get out=salir; dirty=sucio
+topic: Geotecnia II · Presión lateral
+
+It rains a lot in this city. When it rains, water goes into the soil. Then the water is behind the wall.
+
+Water is heavy. When it cannot get out, it pushes the wall. The wall can move or break.
+
+So we put gravel behind the wall. We put a pipe at the bottom. We make small holes in the wall. This is the drain.
+
+When the drain works, the water goes out. When the pipe is dirty, the water stays. We clean the drain every year. It is cheap and very important.
+
+## A slope near the road
+focus: Should y shouldn't
+words: slope=talud; steep=empinado; fall=caer; tree=árbol; road=carretera, vía; danger=peligro
+topic: Geotecnia II · Taludes y estabilidad
+
+A slope is ground that goes up or down. Some slopes are gentle. Some slopes are very steep. A steep slope can fall.
+
+This slope is next to a road. There are cars and people here. If the soil falls, there is danger.
+
+We should look for cracks at the top. We should look at the trees. When trees are not straight, the ground is maybe moving.
+
+People shouldn't cut the bottom of the slope. They shouldn't put heavy things at the top. They should keep the water away from it.
+
+## Why did it fall
+focus: Pasado simple de to be y verbos regulares
+words: yesterday=ayer; mud=lodo, barro; rained=llovió; moved=se movió; closed=cerró; nobody=nadie
+topic: Geotecnia II · Taludes y estabilidad
+
+Yesterday there was a problem on the mountain road. It rained all night. In the morning, part of the slope moved.
+
+A lot of mud covered the road. The police closed the road at seven. Nobody was hurt. That was very good news.
+
+Our team visited the place at noon. The soil was very wet. A water pipe was broken at the top of the slope.
+
+We talked to the neighbours. They noticed a crack last month, but nobody called us. Small signs are important. Please tell an engineer.
+
+## Long columns in the soil
+focus: Comparativos con -er y more
+words: pile=pilote; longer=más largo; bridge=puente; river=río; tip=punta; side=lado, costado
+topic: Geotecnia II · Pilotes
+
+Sometimes the soil near the top is very weak. A footing is not enough. Then we use a pile.
+
+A pile is like a long column under the ground. It takes the load down to stronger soil. A bridge over a river often has piles.
+
+The pile works in two ways. The tip stands on hard soil or rock. The side of the pile rubs against the soil.
+
+A longer pile has more side. So it can carry more load. But it is more expensive than a footing, and it is more difficult to check.
+
+## One column, one footing
+focus: Números y medidas
+words: square=cuadrada; metre=metro; area=área; ton=tonelada; need=necesitar; size=tamaño, dimensión
+topic: Geotecnia III · Zapatas aisladas
+
+This building has twelve columns. Each column has its own footing. We call it an isolated footing.
+
+One column brings forty tons. The soil can safely carry ten tons on each square metre. How big is the footing?
+
+We need four square metres. We can use a square footing. Each side is two metres. That is the area we need.
+
+Another column is bigger. It brings ninety tons. Its footing needs nine square metres. The size is three metres by three metres. Heavy columns need big footings.
+
+## The load is not in the centre
+focus: Vocabulario de posición
+words: centre=centro; edge=borde; moment=momento; turn=girar; one side=un lado; equal=igual
+topic: Geotecnia III · Zapatas aisladas
+
+A simple footing has the column in the centre. The load goes down in the centre. The soil pressure is equal under all the footing.
+
+Sometimes there is also a moment. The moment wants to turn the column. Then the pressure is not equal.
+
+One side of the footing pushes more on the soil. The other side pushes less. The strong pressure is near one edge.
+
+This can be a problem. The footing can turn. We can make the footing bigger. We can also move the column. Then the load is near the middle again.
+
+## A footing under a wall
+focus: Have y has
+words: long=largo; narrow=angosto, estrecho; brick=ladrillo; steel bar=barra de acero; concrete=concreto; along=a lo largo de
+topic: Geotecnia III · Zapatas corridas
+
+This house has brick walls. The walls are long. They do not have many columns. So the house has a strip footing.
+
+A strip footing is long and narrow. It goes along the wall. It has concrete and steel bars.
+
+The wall puts its weight on the footing. The footing gives the weight to the soil. It has the same shape from one end to the other.
+
+The footing has short bars across it. It has long bars along it. The bars help the concrete. Concrete alone can break easily.
+
+## Two columns together
+focus: Because para dar razones
+words: together=juntos; close=cerca; limit=límite; neighbour=vecino; space=espacio; share=compartir
+topic: Geotecnia III · Zapatas combinadas
+
+Two columns are very close. Their footings touch each other. So we make one footing for both. It is a combined footing.
+
+Another column is at the limit of the land. We cannot build under the house of the neighbour. There is no space.
+
+So that column shares a footing with another column inside. The two columns work together. This is possible and safe.
+
+Sometimes we join two footings with a beam. We do this because the columns are far from each other. The beam stops the outside footing when it wants to turn.
+
+## Parts of a wall
+focus: This, these, that
+words: stem=vástago, pantalla; base=base; heel=talón; toe=puntera; stable=estable; turn over=volcarse
+topic: Geotecnia III · Muros de contención
+
+This is a concrete retaining wall. It has two main parts. The tall part is the stem. The flat part is the base.
+
+The base has two ends. This short end in front is the toe. That long end behind is the heel.
+
+There is soil on the heel. This soil is heavy. It helps the wall. It keeps the wall in its place.
+
+The soil behind pushes the wall. The wall can slide or turn over. A wide base and a heavy heel make the wall stable.
+
+## Piles with a cap
+focus: Plurales y cantidades
+words: group=grupo; pile cap=cabezal; four=cuatro; join=unir; top=parte superior, cabeza; each=cada
+topic: Geotecnia III · Pilotes y cabezales
+
+One pile is sometimes not enough. We use a group of piles. There can be two, three, four or more.
+
+The column cannot stand on many piles alone. We need a block of concrete on top. This block is the pile cap.
+
+The pile cap has a column on it. It has piles under it. It joins them and shares the load.
+
+With four piles, each pile takes one part of the load. If the column is in the centre, the four parts are equal. The top of each pile goes into the cap.
+
+## My first report
+focus: Pasado y futuro con going to
+words: client=cliente; page=página; map=mapa; results=resultados; advice=recomendación; finish=terminar
+topic: Geotecnia III · Talleres
+
+This week I am writing my first report. It is about a small school. I am going to finish it on Friday.
+
+The first page has a map. It shows the school and the boreholes. The next pages show the soil layers.
+
+Then I write the results of the tests. I explain them with simple words. The client is not an engineer, so this is important.
+
+At the end, I give my advice. I recommend square footings, two metres deep. My boss is going to read it. I am a little nervous, but I am ready.

@@ -1,0 +1,259 @@
+## A visit to the site
+focus: Pasado simple
+words: site visit=visita a la obra; arrived=llegué; noticed=noté; neighbour=vecino; wet ground=suelo mojado; filled=rellenado
+topic: Geotecnia II · Introducción y estudio del suelo
+
+Last Monday I made my first site visit. I arrived at eight o'clock with my boss. The land was empty, and there was only some grass and a few old trees. A new school is going to be there next year.
+
+First, we walked around the whole area. I noticed a patch of wet ground near one corner, although it did not rain that week. My boss said that this could mean a broken pipe or a high water level.
+
+Then we talked to a neighbour who was watering her plants. She told us that there was a small lake here many years ago. Later, somebody filled it with soil and old bricks.
+
+That information was very useful. Filled ground is often weak and irregular. We decided to make one more borehole in that corner. I learned that a short walk and a friendly conversation can save a lot of money.
+
+## Looking at the samples
+focus: Comparar texturas
+words: grain=grano; smooth=liso, suave; rough=áspero; sticky=pegajoso; sieve=tamiz; smaller than=más pequeño que
+topic: Geotecnia II · Introducción y estudio del suelo
+
+In the laboratory, I have five bags of soil on my table. Each one looks different. My job is to describe them before we do any test.
+
+The first sample is sand. I can see every grain, and it feels rough between my fingers. It falls apart easily when it is dry. The second one is very different. It is smooth and sticky when it is wet.
+
+That second soil is clay. Its grains are much smaller than sand grains, so you cannot see them with your eyes. Clay is also darker than the sand in the first bag.
+
+Next, I put the sand through a sieve. A sieve is a metal plate with many small holes. The big pieces stay on top and the small ones go down. After that, I weigh each part and write the numbers in a table.
+
+## Friction and glue
+focus: Comparativos y superlativos
+words: friction=fricción; cohesion=cohesión; stick together=pegarse; stronger=más resistente; the weakest=el más débil; surface=superficie
+topic: Geotecnia II · Resistencia al corte y ensayos triaxiales
+
+Why does a pile of sand keep its shape? The answer is friction. The grains touch each other, and their surfaces are rough. It is difficult for one grain to slide over another.
+
+Clay has something more. Its very small particles stick together, a little like glue. We call this cohesion. That is why you can make a ball with wet clay, but not with dry sand.
+
+When we press the soil harder, friction becomes stronger. So a soil deep in the ground is often stronger than the same soil near the surface. Water can change this, because it pushes the grains apart.
+
+In a slope, the soil breaks along the weakest surface. It does not ask where we want it to break. For this reason, engineers look for thin soft layers. One small weak layer can be more important than ten metres of good soil.
+
+## Squeezing a cylinder
+focus: Voz pasiva en presente, frases cortas
+words: triaxial test=ensayo triaxial; cylinder=cilindro; rubber=caucho, goma; pressure=presión; is placed=se coloca; failure=falla
+topic: Geotecnia II · Resistencia al corte y ensayos triaxiales
+
+The triaxial test is used in many laboratories. The soil has the shape of a cylinder. It is about twice as tall as it is wide.
+
+First, the sample is covered with thin rubber. Then it is placed inside a clear cell. The cell is filled with water, and the water is pushed with air. This pressure squeezes the soil from all sides, just like in the ground.
+
+After that, a load is added from the top. The machine moves slowly, and the numbers are saved by a computer. The sample becomes shorter and wider.
+
+At the end, the soil cannot carry more load. This moment is called failure. Sometimes a diagonal line appears on the sample. The test is repeated with three different pressures, and the results are compared on a graph.
+
+## Choosing the depth of a footing
+focus: Have to y don't have to
+words: depth=profundidad; topsoil=capa vegetal; roots=raíces; dig=excavar; have to=tener que; enough=suficiente
+topic: Geotecnia II · Capacidad de carga en cimentaciones superficiales
+
+A footing is not built on the surface of the ground. We have to dig first. The question is how deep we need to go.
+
+The top part of the ground is called topsoil. It has plants, roots and small animals. It is soft and it changes a lot, so we have to remove it. A footing should never rest on it.
+
+We also have to think about rain and the dry season. Near the surface, some clays grow when they are wet and become smaller when they are dry. A deeper footing is protected from these changes.
+
+We don't have to dig more than necessary. A very deep hole is expensive and can be dangerous for the workers. Usually, one or two metres is enough for a small building. Good ground decides the final depth.
+
+## Water makes it weaker
+focus: Primer condicional sencillo
+words: water table=nivel freático; rise=subir; will be=será; capacity=capacidad; lower=menor, más bajo; check=revisar
+topic: Geotecnia II · Capacidad de carga en cimentaciones superficiales
+
+Under the ground, there is often a level where all the holes in the soil are full of water. We call it the water table. It is not always at the same depth.
+
+During the rainy months, the water table can rise. If it reaches the footing, the soil will be weaker. The capacity will be lower, although the building has not changed.
+
+In sand, the difference can be large. Water helps to lift each grain, so the grains press less on each other. Less pressure means less friction.
+
+For this reason, we measure the water level in every borehole. We also check it again some days later. If we are not sure, we use the highest level. It is better to be careful now than to repair a broken building later.
+
+## A tower that leans
+focus: Pasado continuo y pasado simple
+words: tower=torre; lean=inclinarse; was building=estaba construyendo; began=empezó; softer=más blando; famous=famoso
+topic: Geotecnia II · Asentamientos
+
+You probably know the famous tower in Pisa, in Italy. It is beautiful, but it is not straight. Why did this happen?
+
+Workers started the tower a very long time ago. While one team was building the third floor, the tower began to lean. The soil on one side was softer than the soil on the other side.
+
+The builders stopped for many years. That was lucky. During that time, the clay became a little stronger. Later, other workers continued and tried to correct the shape as they were building.
+
+The tower leaned more and more for centuries. Recently, engineers removed a small amount of soil from the higher side. The tower moved back a little. Today, visitors can climb it again, and it is safer than before.
+
+## Fast sand, slow clay
+focus: Cuantificadores: much, many, a few
+words: quickly=rápidamente; a few days=unos días; many years=muchos años; holes=huecos, poros; finish=terminar; wait=esperar
+topic: Geotecnia II · Asentamientos
+
+All soils have small holes between the grains. When a soil is below the water table, these holes are full of water.
+
+Sand has big holes. When we put a load on it, the water can leave quickly. Most of the settlement happens during construction. After a few days or weeks, the movement almost stops.
+
+Clay has very small holes, so the water needs much more time. The settlement can continue for many years. The building is finished, people live in it, and the ground is still moving.
+
+Sometimes we cannot wait so long. Then we put a lot of soil on the site before we build. This extra weight pushes the water out. After some months, we remove it and start the building on stronger ground.
+
+## Active and passive
+focus: Verbos de movimiento
+words: active pressure=presión activa; passive pressure=presión pasiva; away from=alejándose de; towards=hacia; bigger=mayor; pushes against=empuja contra
+topic: Geotecnia II · Presión lateral
+
+The force of the soil on a wall is not always the same. It depends on how the wall moves. There are two important cases.
+
+In the first case, the wall moves a little away from the soil. The soil follows it, and the force becomes smaller. We call this active pressure. It is common behind retaining walls.
+
+In the second case, something pushes the wall towards the soil. Now the soil pushes against the wall with much more force. We call this passive pressure.
+
+Passive pressure can be many times bigger than active pressure. However, the wall has to move a lot before the soil gives all this force. So engineers do not use all of it. They use only a part, or sometimes nothing.
+
+## Choosing the backfill
+focus: Because, so y but
+words: backfill=relleno; clean sand=arena limpia; swell=hincharse; let through=dejar pasar; compact=compactar; thin layers=capas delgadas
+topic: Geotecnia II · Presión lateral
+
+After we build a retaining wall, there is an empty space behind it. We have to fill it. This soil is called the backfill.
+
+Clean sand and gravel are very good choices. They let through the water easily, so the pressure behind the wall stays low. They are also easy to work with.
+
+Some workers want to use the clay from the excavation because it is free. But clay keeps the water. It can also swell when it is wet and push the wall very hard.
+
+We put the backfill in thin layers. After each layer, we use a small machine to compact it. A big heavy machine near the wall is a bad idea, because it can damage the new concrete.
+
+## What makes a slope move
+focus: Adverbios de frecuencia
+words: often=a menudo; rarely=rara vez; earthquake=sismo; heavy rain=lluvia fuerte; cut=corte; landslide=deslizamiento
+topic: Geotecnia II · Taludes y estabilidad
+
+In the mountains of my country, we often see landslides. Some are small and others close roads for weeks. There are usually several causes.
+
+Heavy rain is the most common one. Water gets into the ground, the soil becomes heavier and it also becomes weaker. That is a dangerous combination.
+
+People often cause problems too. They make a cut at the bottom of a hill to build a house. They remove trees, or they let water from the kitchen go into the soil.
+
+Earthquakes are another cause. They rarely happen, but they can move many slopes at the same time. An engineer cannot stop the rain or the earthquake. However, we can change the shape of the slope and control the water, and that helps a lot.
+
+## Making a slope safer
+focus: Sugerencias: we could, let's, how about
+words: we could=podríamos; flatter=menos empinado; bench=berma; ditch=cuneta, zanja; soil nails=clavos de suelo, anclajes pasivos; plant=sembrar
+topic: Geotecnia II · Taludes y estabilidad
+
+The team is having a meeting about a slope behind a hospital. It is very steep, and there are some cracks. Everybody has an idea.
+
+"We could make the slope flatter," says Carlos. "Let's also cut a bench in the middle." A bench is a flat step. It stops small stones and helps to control the water.
+
+"Good idea," says Marta. "How about a ditch at the top? It will take the rain away before it enters the soil. After that, we can plant grass to protect the surface."
+
+"There is not much space," answers the director. "We cannot cut so much." So the team decides to use soil nails, which are long steel bars in the ground, together with good drains.
+
+## Driven or drilled
+focus: Ventajas y desventajas
+words: driven pile=pilote hincado; drilled pile=pilote perforado; noisy=ruidoso; cage=canasta de refuerzo; hammer=martillo; advantage=ventaja
+topic: Geotecnia II · Pilotes
+
+There are two common kinds of piles. The first one is the driven pile. It is made in a factory and then hit into the ground with a big hammer.
+
+It has a clear advantage: we can check the quality before we put it in. But it is very noisy, and the shaking can damage old houses nearby.
+
+The second kind is the drilled pile. A machine makes a deep round hole. Then the workers put a steel cage inside and pour concrete.
+
+This method is quieter, and the pile can be very wide. However, the hole can collapse when there is water in the sand. The engineer chooses the best method for each site. There is no perfect answer.
+
+## Checking a square footing
+focus: Verbos para calcular
+words: divide=dividir; multiply=multiplicar; result=resultado; larger than=mayor que; try=probar; own weight=peso propio
+topic: Geotecnia III · Zapatas aisladas
+
+Today I am checking an isolated footing that a classmate designed. The column load is sixty tons. The footing is two metres by two metres.
+
+First, I add the own weight of the footing and the soil on top. Together they are about eight tons. So the total is sixty-eight tons.
+
+Then I divide the total by the area, which is four square metres. The result is seventeen tons on each square metre.
+
+The soil report says that we can use fifteen. Our number is larger than that, so the footing is too small. I try again with a bigger one. If I multiply two and a half by two and a half, I get more area, and now the pressure is fine.
+
+## The footing can break
+focus: Might y could
+words: thickness=espesor; punch=punzonar; bend=doblarse, flexionarse; shear=cortante; might=podría; reinforcement=refuerzo
+topic: Geotecnia III · Zapatas aisladas
+
+The soil can be strong and the footing can still fail. The footing is made of concrete, and concrete has limits too.
+
+First, the column might punch through the footing, like a finger through thin paper. This happens when the thickness is too small. A thicker footing solves the problem.
+
+Second, the footing can bend. The soil pushes up on the parts that stick out from the column. The bottom of the concrete is stretched, so we put steel reinforcement there.
+
+We also check shear near the column. If you only look at the soil, you might forget these checks. A good design looks at both: the ground below and the concrete itself.
+
+## The wall and its footing
+focus: Instrucciones de obra
+words: strip footing=zapata corrida; trench=zanja; level=nivelar; lean concrete=concreto de limpieza; spacing=separación; cover=recubrimiento
+topic: Geotecnia III · Zapatas corridas
+
+The workers are going to build a strip footing this week. The engineer gives them clear instructions.
+
+First, dig a trench along the line of the wall. Make the sides straight and level the bottom. Don't leave loose soil or water inside.
+
+Next, pour a thin layer of lean concrete. It gives a clean surface to work on. When it is hard, place the steel bars. Keep the same spacing between them.
+
+The bars must not touch the soil. Use small blocks to give them enough cover. If water reaches the steel, it will rust. Finally, pour the concrete and keep it wet for several days. Good work at this stage lasts for decades.
+
+## Next to the neighbour
+focus: Explicar un problema y su solución
+words: property line=lindero; combined footing=zapata combinada; strap beam=viga de enlace; off centre=descentrada; inside column=columna interior; solution=solución
+topic: Geotecnia III · Zapatas combinadas
+
+Our new building is very close to the house next door. Some columns are right on the property line. This creates a problem.
+
+We cannot put the footing under the neighbour's house. So the footing goes only to one side, and the column is off centre. A footing like this wants to turn.
+
+One solution is a combined footing. It holds the outside column and the inside column together. It is long, but it is stable.
+
+Another solution is a strap beam. It joins two separate footings. The beam is strong and does not allow the outside footing to rotate. We will compare the cost of both ideas before we choose one.
+
+## Three checks for a wall
+focus: Ordinales: first, second, third
+words: overturning=volcamiento; sliding=deslizamiento; bearing=capacidad de apoyo; safety factor=factor de seguridad; heavier=más pesado; key=dentellón
+topic: Geotecnia III · Muros de contención
+
+When we design a retaining wall, we always do three main checks. Each one answers a simple question.
+
+First, can the wall fall forwards? This is overturning. The weight of the wall and the soil must be much more helpful than the push is dangerous.
+
+Second, can the wall move along its base? This is sliding. If there is not enough friction, we can make the wall heavier or add a key under the base.
+
+Third, is the ground strong enough? This is the bearing check, because the toe presses very hard on the soil. For every check, we calculate a safety factor. If one number is too low, we change the design and start again.
+
+## Many piles, one group
+focus: Too y enough
+words: too close=demasiado cerca; spacing=separación; diameter=diámetro; share=repartir; corner=esquina; overlap=traslaparse
+topic: Geotecnia III · Pilotes y cabezales
+
+A large column often needs a group of piles. The pile cap on top must share the load between them.
+
+The piles cannot be too close. Each pile uses the soil around it. If they are too close, these zones overlap and the group is weaker than we think.
+
+The piles cannot be too far either, because then the cap must be very big and expensive. A common spacing is about three times the diameter.
+
+When the column has a moment, the piles do not take the same load. The piles in one corner can work much harder than the others. We check the most loaded pile, because it decides if the design is good enough.
+
+## Presenting the project
+focus: Presentaciones: today I'm going to
+words: slide=diapositiva; first of all=antes que nada; soil profile=perfil del suelo; propose=proponer; question=pregunta; thank you=gracias
+topic: Geotecnia III · Talleres
+
+Good morning, everyone. Today I'm going to present our workshop project. It is a three floor building on soft ground.
+
+First of all, look at this slide. It shows the soil profile. There are two metres of filled soil, then soft clay and finally dense sand.
+
+At the beginning, we thought about isolated footings. But the settlement was too large. So we propose a different solution: piles that reach the sand, with a small cap for each column.
+
+It costs more, but the building will move very little. That is the end of my presentation. Thank you for listening. Do you have any questions? Please speak slowly, because my English is still improving.

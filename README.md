@@ -1,6 +1,6 @@
 # DevSpeak
 
-Practica inglés de geotecnia en voz alta: 60 lecturas de B2 a C1 sobre los temas de Geotecnia II y III
+Practica inglés de geotecnia en voz alta: 120 lecturas de A1 a C1 sobre los temas de Geotecnia II y III
 (los mismos de GeoFlix), puntuación palabra por palabra, significados al instante y repaso de las palabras
 falladas.
 
@@ -8,9 +8,10 @@ falladas.
 
 ## Plan de cada estudiante
 
-En **Calendario**, cada estudiante elige desde qué fecha empieza y qué días estudia, y pulsa
-**Recalcular fechas**: las lecturas que le faltan se reparten de nuevo. Las puntuaciones se conservan.
-(La app de Windows mantiene el plan de lunes a viernes.)
+La primera vez, la app pregunta en qué nivel está el estudiante y a cuál quiere llegar (A1, A2, B1, B2
+o C1) y arma el plan solo con ese tramo. En **Calendario** puede cambiar los niveles, la fecha de inicio y
+los días de estudio con **Recalcular fechas**: las lecturas que le faltan se reparten de nuevo y las
+puntuaciones se conservan. (La app de Windows mantiene el plan de B2 a C1, de lunes a viernes.)
 
 Las lecturas están en `src/InglesMaster.Core/plan-*.txt`, cada una con su tema en la línea `topic:`.
 
