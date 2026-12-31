@@ -35,11 +35,15 @@ else
 {
     <header>
         <strong class="marca">DevSpeak</strong>
-        <nav>
-            <button class="@Activa(Pestana.Practicar)" disabled="@SinNivel" @onclick="() => Ir(Pestana.Practicar)">Practicar</button>
-            <button class="@Activa(Pestana.Calendario)" @onclick="() => Ir(Pestana.Calendario)">Calendario</button>
-            <button class="@Activa(Pestana.Repasar)" disabled="@SinNivel" @onclick="() => Ir(Pestana.Repasar)">@TituloRepaso</button>
-        </nav>
+        @if (!SinNivel)
+        {
+            <nav>
+                <button class="@Activa(Pestana.Practicar)" @onclick="() => Ir(Pestana.Practicar)">Practicar</button>
+                <button class="@Activa(Pestana.Calendario)" @onclick="() => Ir(Pestana.Calendario)">Calendario</button>
+                <button class="@Activa(Pestana.Repasar)" @onclick="() => Ir(Pestana.Repasar)">@TituloRepaso</button>
+                <button class="@Activa(Pestana.Configuracion)" @onclick="() => Ir(Pestana.Configuracion)">⚙ Configuración</button>
+            </nav>
+        }
         <span class="suave pequeno">@_almacen.Estado</span>
         <span class="usuario">@_usuario.Nombre <button class="boton fantasma" @onclick="SalirAsync">Salir</button></span>
     </header>
@@ -50,7 +54,52 @@ else
             <p class="aviso" role="alert">@_avisoVoz</p>
         }
 
-        @if (_pestana == Pestana.Practicar)
+        @if (SinNivel || _pestana == Pestana.Configuracion)
+        {
+            <section class="asistente">
+                <h2>@(SinNivel ? "Arma tu plan de inglés para geotecnia" : "Configuración del plan")</h2>
+                <p class="suave">@(SinNivel ? "Tres preguntas y empiezas hoy." : "Cambia lo que necesites y recalcula: el plan vuelve a empezar hoy con lo que te falta.")</p>
+
+                <fieldset class="paso">
+                    <legend>¿Cuál es tu nivel de inglés?</legend>
+                    <div class="niveles">
+                        @foreach (var (nivel, nombre) in NombresNivel)
+                        {
+                            <button class="opcion @(_nivel == nivel ? "marcada" : "")" aria-pressed="@(_nivel == nivel ? "true" : "false")" @onclick="() => ElegirNivel(nivel)">
+                                <strong>@nivel</strong><span>@nombre</span>
+                            </button>
+                        }
+                    </div>
+                </fieldset>
+
+                <fieldset class="paso">
+                    <legend>¿A cuál quieres llegar?</legend>
+                    <div class="niveles">
+                        @foreach (var (nivel, nombre) in NombresNivel)
+                        {
+                            <button class="opcion @(_meta == nivel ? "marcada" : "")" aria-pressed="@(_meta == nivel ? "true" : "false")" disabled="@(!Metas.Contains(nivel))" @onclick="() => _meta = nivel">
+                                <strong>@nivel</strong><span>@nombre</span>
+                            </button>
+                        }
+                    </div>
+                </fieldset>
+
+                <fieldset class="paso">
+                    <legend>¿Qué días vas a estudiar?</legend>
+                    <div class="dias">
+                        @foreach (var (diaSemana, nombre) in DiasSemana)
+                        {
+                            var marcado = (_dias & PlanSettings.Bit(diaSemana)) != 0;
+                            <button class="opcion @(marcado ? "marcada" : "")" aria-pressed="@(marcado ? "true" : "false")" @onclick="() => MarcarDia(diaSemana)">@nombre</button>
+                        }
+                    </div>
+                </fieldset>
+
+                <p class="resumen" role="status">@VistaPrevia</p>
+                <button class="boton principal grande ancho" disabled="@(!PuedeCalcular)" @onclick="RecalcularFechas">@(SinNivel ? "Crear mi plan" : "↻ Recalcular desde hoy")</button>
+            </section>
+        }
+        else if (_pestana == Pestana.Practicar)
         {
             <div class="cabecera">
                 <div>
@@ -165,62 +214,16 @@ else
             <div class="cabecera">
                 <div>
                     <h2>Tu plan de inglés para geotecnia</h2>
-                    <p class="suave">Una lectura en cada día que estudies, sobre los temas de Geotecnia II y III. Los fines de semana libres repites la más floja. Cada parte se supera con 80 puntos.</p>
+                    <p class="suave">@ResumenPlan</p>
                 </div>
+                <button class="boton secundario" @onclick="() => Ir(Pestana.Configuracion)">⚙ Configurar plan</button>
             </div>
-            <section class="tarjeta plan">
-                @if (SinNivel)
-                {
-                    <h3>¿En qué nivel de inglés estás y a cuál quieres llegar?</h3>
-                    <p class="suave">Con eso preparamos tu plan: solo las lecturas de ese tramo.</p>
-                }
-                else
-                {
-                    <span class="rotulo">GENERA TU PLAN</span>
-                }
-                <div class="controles">
-                    <label class="suave">Mi nivel
-                        <select value="@_nivel" @onchange="ElegirNivel">
-                            @if (_nivel.Length == 0)
-                            {
-                                <option value="">Elige…</option>
-                            }
-                            @foreach (var nivel in StudyPlan.Levels)
-                            {
-                                <option value="@nivel">@nivel</option>
-                            }
-                        </select>
-                    </label>
-                    <label class="suave">Quiero llegar a
-                        <select @bind="_meta" @bind:after='() => _notaPlan = ""'>
-                            @if (_meta.Length == 0)
-                            {
-                                <option value="">Elige…</option>
-                            }
-                            @foreach (var nivel in Metas)
-                            {
-                                <option value="@nivel">@nivel</option>
-                            }
-                        </select>
-                    </label>
-                    <label class="suave">Empezar el
-                        <input type="date" @bind="_desde" @bind:after='() => _notaPlan = ""' />
-                    </label>
-                    <fieldset class="dias">
-                        <legend class="suave">Días de estudio</legend>
-                        @foreach (var (diaSemana, nombre) in DiasSemana)
-                        {
-                            <label><input type="checkbox" checked="@((_dias & PlanSettings.Bit(diaSemana)) != 0)" @onchange="e => MarcarDia(diaSemana, e)" /> @nombre</label>
-                        }
-                    </fieldset>
-                    <button class="boton principal" disabled="@(!PuedeCalcular)" @onclick="RecalcularFechas">@(SinNivel ? "Crear mi plan" : "↻ Recalcular fechas")</button>
-                </div>
-                <p class="suave" role="status">@(_notaPlan.Length > 0 ? _notaPlan : VistaPrevia)</p>
-            </section>
-            if (!SinNivel)
+            @if (_notaPlan.Length > 0)
             {
+                <p role="status">@_notaPlan</p>
+            }
             <progress max="@partes" value="@superadas"></progress>
-            <p class="suave">@completas de @_lecciones.Count lecturas completadas · @superadas de @partes partes superadas · última lectura: @FechaLarga(_calendario.End)</p>
+            <p class="suave">@completas de @_lecciones.Count lecturas completadas · @superadas de @partes partes superadas (cada una con 80 puntos)</p>
 
             <div class="calendario">
                 <section class="tarjeta">
@@ -267,7 +270,6 @@ else
                     }
                 </section>
             </div>
-            }
         }
         else
         {

@@ -8,7 +8,7 @@ public partial class Principal
 {
     public sealed record Usuario(string Uid, string Nombre);
 
-    private enum Pestana { Practicar, Calendario, Repasar }
+    private enum Pestana { Practicar, Calendario, Repasar, Configuracion }
 
     [Inject] private IJSRuntime JS { get; set; } = null!;
 
@@ -98,6 +98,10 @@ public partial class Principal
     private void Ir(Pestana pestana)
     {
         CerrarSignificado();
+        _notaPlan = "";
+        // La configuración siempre se abre con el plan guardado, no con cambios a medias.
+        if (pestana == Pestana.Configuracion)
+            CargarFormulario();
         _pestana = pestana;
     }
 

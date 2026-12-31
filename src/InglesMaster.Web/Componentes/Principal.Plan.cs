@@ -1,6 +1,5 @@
 using System.Globalization;
 using InglesMaster.Core;
-using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
 namespace InglesMaster.Web.Componentes;
@@ -20,12 +19,16 @@ public partial class Principal
     private Lesson? _leccion;    // la lectura que está en el editor, si no se ha cambiado
     private int _parte;
     private string _notaVocabulario = "";
-    private DateOnly _desde;     // fecha y días elegidos para recalcular el plan
-    private int _dias;
+    private int _dias;           // días de estudio elegidos en el formulario
     private string _notaPlan = "";
     private string _nivel = "";      // nivel actual y nivel deseado, elegidos en el formulario
     private string _meta = "";
     private IReadOnlyList<Lesson> _lecciones = [];
+
+    private static readonly (string Nivel, string Nombre)[] NombresNivel =
+    [
+        ("A1", "Principiante"), ("A2", "Básico"), ("B1", "Intermedio"), ("B2", "Intermedio alto"), ("C1", "Avanzado")
+    ];
 
     private static readonly (DayOfWeek Dia, string Nombre)[] DiasSemana =
     [
@@ -47,21 +50,34 @@ public partial class Principal
     private void PrepararPlan()
     {
         var plan = _almacen!.Plan;
-        _desde = Today;
-        _dias = plan.Days;
-        _nivel = plan.From ?? "";
-        _meta = plan.To ?? "";
+        CargarFormulario();
         _notaPlan = "";
         _lecciones = plan.Lessons();
         _calendario = new StudyCalendar(plan, _lecciones);
-        ElegirDia(Today < _calendario.Start ? _calendario.Start : Today); // un plan futuro se abre en su primer día
+        ElegirDia(DiaInicial());
 
-        // Sin saber su nivel no hay plan: primero se pregunta.
-        if (SinNivel)
-            _pestana = Pestana.Calendario;
-        else
+        // Sin saber su nivel no hay plan: la pantalla pregunta antes de mostrar nada más.
+        if (!SinNivel)
             AbrirPendiente();
     }
+
+    private void CargarFormulario()
+    {
+        var plan = _almacen!.Plan;
+        _dias = plan.Days;
+        _nivel = plan.From ?? "";
+        _meta = plan.To ?? "";
+    }
+
+    // Hoy si tiene lectura; si no, el próximo día que la tenga.
+    private DateOnly DiaInicial() =>
+        _calendario.Day(Today, Avance.Score).Lesson is not null
+            ? Today
+            : Enumerable.Range(0, _lecciones.Count)
+                .Select(_calendario.DateOf)
+                .Where(fecha => fecha >= Today)
+                .DefaultIfEmpty(Today)
+                .Min();
 
     // Se abre lo más atrasado; si se va al día, lo de hoy.
     private void AbrirPendiente()
@@ -197,24 +213,17 @@ public partial class Principal
 
     private void CambiarPagina(int paso) => _pagina = _pagina.AddDays(paso * SemanasVisibles * 7);
 
-    // El plan nuevo: los niveles y días elegidos, desde la fecha elegida, solo con lo que falta.
-    private PlanSettings PlanNuevo()
-    {
-        // Se acota la fecha: al escribirla a mano puede pasar por años imposibles.
-        var minimo = Today.AddYears(-1);
-        var maximo = Today.AddYears(2);
-        var desde = _desde < minimo ? minimo : _desde > maximo ? maximo : _desde;
-
-        return new PlanSettings(desde, _dias, From: _nivel, To: _meta)
+    // El plan nuevo: los niveles y días elegidos, desde hoy, solo con lo que falta.
+    private PlanSettings PlanNuevo() =>
+        new PlanSettings(Today, _dias, From: _nivel, To: _meta)
             .WithDone(StudyPlan.Lessons.Where(Avance.IsCompleted).Select(l => l.Id));
-    }
 
     private string VistaPrevia
     {
         get
         {
             if (_nivel.Length == 0 || _meta.Length == 0)
-                return "Elige tu nivel actual y al que quieres llegar.";
+                return "Elige tu nivel y al que quieres llegar.";
             if (_dias == 0)
                 return "Marca al menos un día de estudio.";
 
@@ -225,24 +234,30 @@ public partial class Principal
                 return "Ya completaste todas las lecturas de esos niveles.";
 
             var fin = new StudyCalendar(plan, lecturas).End;
-            return $"De {_nivel} a {_meta}: te faltan {faltan} lecturas y las terminarías el {FechaLarga(fin)}.";
+            return $"{faltan} lecturas desde hoy. Terminas el {FechaLarga(fin)}.";
         }
     }
 
     private static string FechaLarga(DateOnly fecha) => fecha.ToString("d 'de' MMMM 'de' yyyy", Spanish);
 
-    private void MarcarDia(DayOfWeek dia, ChangeEventArgs e)
+    private string ResumenPlan
     {
-        _dias = e.Value is true ? _dias | PlanSettings.Bit(dia) : _dias & ~PlanSettings.Bit(dia);
-        _notaPlan = "";
+        get
+        {
+            var plan = _almacen!.Plan;
+            var tramo = plan.From == plan.To ? plan.From : $"{plan.From} → {plan.To}";
+            var dias = string.Join(", ", DiasSemana.Where(d => plan.Studies(d.Dia)).Select(d => d.Nombre.ToLower(Spanish)));
+            return $"{tramo} · {dias} · terminas el {FechaLarga(_calendario.End)}";
+        }
     }
 
-    private void ElegirNivel(ChangeEventArgs e)
+    private void MarcarDia(DayOfWeek dia) => _dias ^= PlanSettings.Bit(dia);
+
+    private void ElegirNivel(string nivel)
     {
-        _nivel = e.Value?.ToString() ?? "";
+        _nivel = nivel;
         if (_meta.Length > 0 && !Metas.Contains(_meta))
-            _meta = _nivel; // la meta no puede quedar por debajo del nivel actual
-        _notaPlan = "";
+            _meta = nivel; // la meta no puede quedar por debajo del nivel actual
     }
 
     private void RecalcularFechas()
@@ -252,14 +267,14 @@ public partial class Principal
 
         var nuevo = SinNivel;
         var plan = PlanNuevo();
-        _desde = plan.Start;
         _almacen!.GuardarPlan(plan);
         _lecciones = plan.Lessons();
         _calendario = new StudyCalendar(plan, _lecciones);
-        ElegirDia(plan.Start);
+        Ir(Pestana.Calendario);
+        ElegirDia(DiaInicial());
         if (!_grabando && !_ocupado)
             AbrirPendiente();
-        _notaPlan = nuevo ? "Tu plan está listo." : "Plan recalculado. Tus puntuaciones se conservan.";
+        _notaPlan = nuevo ? "Tu plan está listo." : "Plan recalculado desde hoy. Tus puntuaciones se conservan.";
     }
 
     private async Task PracticarElegidaAsync()

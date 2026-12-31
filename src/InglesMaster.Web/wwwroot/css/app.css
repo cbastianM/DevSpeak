@@ -18,7 +18,6 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding
 .marca { color: var(--acento); font-size: 20px; }
 nav button { background: none; border: 0; color: var(--suave); font: inherit; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
 nav button.activa { background: var(--elevada); color: var(--texto); }
-nav button:disabled { opacity: .4; cursor: default; }
 .usuario { margin-left: auto; }
 main { max-width: 1240px; margin: 0 auto; padding: 20px; }
 
@@ -38,15 +37,32 @@ main { max-width: 1240px; margin: 0 auto; padding: 20px; }
 .boton.grabar.activo { background: var(--peligro); border-color: var(--peligro); }
 .boton.grande { font-size: 18px; padding: 12px 28px; }
 .controles { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; }
-select, textarea, input[type=date] { background: var(--fondo); color: var(--texto); border: 1px solid var(--linea); border-radius: 8px; padding: 8px; font: inherit; max-width: 100%; }
+select, textarea { background: var(--fondo); color: var(--texto); border: 1px solid var(--linea); border-radius: 8px; padding: 8px; font: inherit; max-width: 100%; }
 textarea { width: 100%; min-height: 80px; }
 textarea.editor { min-height: 260px; font-size: 19px; }
 input[type=range] { vertical-align: middle; }
 progress { width: 100%; height: 8px; accent-color: var(--acento); }
-.plan .controles { justify-content: flex-start; gap: 16px; }
-.dias { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; border: 0; padding: 0; margin: 0; }
-.dias legend { float: left; margin-right: 12px; padding: 0; }
-.dias input { accent-color: var(--acento); vertical-align: -2px; }
+
+/* Armar o cambiar el plan */
+.asistente { max-width: 620px; margin: 0 auto; text-align: center; }
+.paso { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
+.paso legend { width: 100%; padding: 0; margin-bottom: 10px; font-weight: 700; }
+.niveles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.opcion { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px 4px; background: var(--superficie); color: var(--texto); border: 2px solid var(--linea); border-radius: 12px; font: inherit; cursor: pointer; }
+.opcion strong { font-size: 22px; }
+.opcion span { color: var(--suave); font-size: 12px; line-height: 1.2; }
+.opcion:hover:not(:disabled) { border-color: var(--suave); }
+.opcion.marcada, .opcion.marcada:hover { background: #4F7DF333; border-color: var(--acento); }
+.opcion:disabled { opacity: .3; cursor: default; }
+.dias { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.dias .opcion { width: 52px; height: 52px; padding: 0; border-radius: 50%; }
+.resumen { margin: 24px 0 12px; padding: 14px; background: var(--superficie); border: 1px solid var(--linea); border-radius: 12px; }
+.ancho { width: 100%; }
+@media (max-width: 520px) {
+    .niveles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dias { gap: 5px; }
+    .dias .opcion { width: 44px; height: 44px; font-size: 13px; }
+}
 
 .texto { white-space: pre-wrap; line-height: 1.75; }
 .texto.grande { font-size: 20px; min-height: 120px; max-height: 55vh; overflow: auto; }

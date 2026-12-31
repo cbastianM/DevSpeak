@@ -8,9 +8,9 @@ falladas.
 
 ## Plan de cada estudiante
 
-La primera vez, la app pregunta en qué nivel está el estudiante y a cuál quiere llegar (A1, A2, B1, B2
-o C1) y arma el plan solo con ese tramo. En **Calendario** puede cambiar los niveles, la fecha de inicio y
-los días de estudio con **Recalcular fechas**: las lecturas que le faltan se reparten de nuevo y las
+La primera vez, la app pregunta en qué nivel está el estudiante, a cuál quiere llegar (A1, A2, B1, B2
+o C1) y qué días estudia; el plan empieza ese mismo día, solo con ese tramo. En **Configuración** puede
+cambiarlo y pulsar **Recalcular desde hoy**: las lecturas que le faltan se reparten de nuevo y las
 puntuaciones se conservan. (La app de Windows mantiene el plan de B2 a C1, de lunes a viernes.)
 
 Las lecturas están en `src/InglesMaster.Core/plan-*.txt`, cada una con su tema en la línea `topic:`.
