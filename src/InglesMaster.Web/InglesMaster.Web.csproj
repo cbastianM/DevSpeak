@@ -14,8 +14,28 @@
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.16" PrivateAssets="all" />
   </ItemGroup>
 
+  <!-- Tras publicar, ningún navegador debe seguir usando la hoja de estilos o el script anteriores.
+       index.html va sin caché y apunta a los actuales: el script cambia de nombre con su contenido,
+       y a la hoja de estilos se le añade su huella (.NET solo sustituye nombres de scripts). -->
+  <ItemGroup>
+    <StaticWebAssetFingerprintPattern Include="Js" Pattern="*.js" Expression="#[.{fingerprint}]!" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\InglesMaster.Core\InglesMaster.Core.csproj" />
   </ItemGroup>
+
+  <Target Name="VersionarEstilos" AfterTargets="Publish">
+    <GetFileHash Files="wwwroot/css/app.css">
+      <Output TaskParameter="Hash" PropertyName="HuellaEstilos" />
+    </GetFileHash>
+    <PropertyGroup>
+      <Portada>$(PublishDir)wwwroot/index.html</Portada>
+    </PropertyGroup>
+    <PropertyGroup>
+      <PortadaVersionada>$([System.IO.File]::ReadAllText('$(Portada)').Replace('href="css/app.css"', 'href="css/app.css?v=$(HuellaEstilos)"'))</PortadaVersionada>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(Portada)" Lines="$([MSBuild]::Escape($(PortadaVersionada)))" Overwrite="true" />
+  </Target>
 
 </Project>
