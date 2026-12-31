@@ -199,7 +199,7 @@
                         <Button DockPanel.Dock="Right" Style="{StaticResource Ghost}" Margin="0" Click="Restart_Click"
                                 VerticalAlignment="Top" Content="Empezar el plan esta semana" />
                         <StackPanel>
-                            <TextBlock Style="{StaticResource PageTitle}" Text="Calendario de inglés técnico" />
+                            <TextBlock Style="{StaticResource PageTitle}" Text="Calendario de inglés para geotecnia" />
                             <TextBlock Style="{StaticResource Subtle}" Margin="0,2,0,10"
                                        Text="Una lectura nueva de lunes a viernes; el fin de semana repites la más floja. Se supera cada parte con 80 puntos." />
                         </StackPanel>

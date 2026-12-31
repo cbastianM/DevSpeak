@@ -1,5 +1,6 @@
 using System.Globalization;
 using InglesMaster.Core;
+using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
 namespace InglesMaster.Web.Componentes;
@@ -19,6 +20,15 @@ public partial class Principal
     private Lesson? _leccion;    // la lectura que está en el editor, si no se ha cambiado
     private int _parte;
     private string _notaVocabulario = "";
+    private DateOnly _desde;     // fecha y días elegidos para recalcular el plan
+    private int _dias;
+    private string _notaPlan = "";
+
+    private static readonly (DayOfWeek Dia, string Nombre)[] DiasSemana =
+    [
+        (DayOfWeek.Monday, "Lun"), (DayOfWeek.Tuesday, "Mar"), (DayOfWeek.Wednesday, "Mié"),
+        (DayOfWeek.Thursday, "Jue"), (DayOfWeek.Friday, "Vie"), (DayOfWeek.Saturday, "Sáb"), (DayOfWeek.Sunday, "Dom")
+    ];
 
     private PlanProgress Avance => _almacen!.Progreso;
 
@@ -26,14 +36,18 @@ public partial class Principal
 
     private void PrepararPlan()
     {
-        _calendario = new StudyCalendar(_almacen!.Inicio, StudyPlan.Lessons);
-        ElegirDia(Today);
+        _calendario = new StudyCalendar(_almacen!.Plan, StudyPlan.Lessons);
+        _desde = Today;
+        _dias = _almacen.Plan.Days;
+        _notaPlan = "";
+        ElegirDia(Today < _calendario.Start ? _calendario.Start : Today); // un plan futuro se abre en su primer día
 
         // Se abre lo más atrasado; si se va al día, lo de hoy.
         var pendiente = StudyPlan.Lessons
             .Where((leccion, i) => _calendario.DateOf(i) <= Today && !Avance.IsCompleted(leccion))
             .FirstOrDefault();
-        var abrir = pendiente ?? _calendario.Day(Today, Avance.Score).Lesson ?? StudyPlan.Lessons[0];
+        var abrir = pendiente ?? _calendario.Day(Today, Avance.Score).Lesson
+            ?? StudyPlan.Lessons.FirstOrDefault(l => !Avance.IsCompleted(l)) ?? StudyPlan.Lessons[0];
         AbrirLeccion(abrir, PrimeraPendiente(abrir));
     }
 
@@ -43,7 +57,7 @@ public partial class Principal
         _notaVocabulario = "";
         // Se ve la semana anterior (si ya es parte del plan), la elegida y las siguientes.
         var anterior = StudyCalendar.MondayOf(fecha).AddDays(-7);
-        _pagina = anterior < _calendario.Start ? StudyCalendar.MondayOf(fecha) : anterior;
+        _pagina = anterior < StudyCalendar.MondayOf(_calendario.First) ? StudyCalendar.MondayOf(fecha) : anterior;
     }
 
     private string TituloMes
@@ -128,7 +142,7 @@ public partial class Principal
         _leccion = leccion;
         _parte = parte;
         _titulo = leccion.Title;
-        _subtitulo = $"Semana {leccion.Week}, día {leccion.Day} · Nivel {leccion.Level} · {leccion.Focus}";
+        _subtitulo = $"{leccion.Topic} · Nivel {leccion.Level} · {leccion.Focus}";
     }
 
     private async Task CambiarParteAsync(int paso)
@@ -160,15 +174,59 @@ public partial class Principal
 
     private void CambiarPagina(int paso) => _pagina = _pagina.AddDays(paso * SemanasVisibles * 7);
 
-    private async Task EmpezarEstaSemanaAsync()
+    // El plan nuevo: desde la fecha elegida, los días marcados y solo lo que falta por completar.
+    private PlanSettings PlanNuevo()
     {
-        if (!await _js.InvokeAsync<bool>("confirmar",
-                "La primera lectura pasará al lunes de esta semana. Tus puntuaciones se conservan. ¿Cambiar la fecha?"))
+        // Se acota la fecha: al escribirla a mano puede pasar por años imposibles.
+        var minimo = Today.AddYears(-1);
+        var maximo = Today.AddYears(2);
+        var desde = _desde < minimo ? minimo : _desde > maximo ? maximo : _desde;
+
+        var hechas = 0L;
+        for (var i = 0; i < StudyPlan.Lessons.Count; i++)
+        {
+            if (Avance.IsCompleted(StudyPlan.Lessons[i]))
+                hechas |= 1L << i;
+        }
+
+        return new PlanSettings(desde, _dias, hechas);
+    }
+
+    private string VistaPrevia
+    {
+        get
+        {
+            if (_dias == 0)
+                return "Marca al menos un día de estudio.";
+
+            var faltan = StudyPlan.Lessons.Count(l => !Avance.IsCompleted(l));
+            if (faltan == 0)
+                return "Ya completaste todas las lecturas.";
+
+            var nuevo = new StudyCalendar(PlanNuevo(), StudyPlan.Lessons);
+            return $"Si recalculas, las {faltan} lecturas que te faltan terminarán el {FechaLarga(nuevo.End)}.";
+        }
+    }
+
+    private static string FechaLarga(DateOnly fecha) => fecha.ToString("d 'de' MMMM 'de' yyyy", Spanish);
+
+    private void MarcarDia(DayOfWeek dia, ChangeEventArgs e)
+    {
+        _dias = e.Value is true ? _dias | PlanSettings.Bit(dia) : _dias & ~PlanSettings.Bit(dia);
+        _notaPlan = "";
+    }
+
+    private void RecalcularFechas()
+    {
+        if (_dias == 0)
             return;
 
-        _almacen!.GuardarInicio(StudyCalendar.MondayOf(Today));
-        _calendario = new StudyCalendar(_almacen.Inicio, StudyPlan.Lessons);
-        ElegirDia(Today);
+        var plan = PlanNuevo();
+        _desde = plan.Start;
+        _almacen!.GuardarPlan(plan);
+        _calendario = new StudyCalendar(plan, StudyPlan.Lessons);
+        ElegirDia(plan.Start);
+        _notaPlan = "Fechas recalculadas. Tus puntuaciones se conservan.";
     }
 
     private async Task PracticarElegidaAsync()

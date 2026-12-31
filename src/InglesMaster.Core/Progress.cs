@@ -53,14 +53,16 @@ public sealed class PlanProgress
     }
 }
 
-/// <summary>El lunes en que empieza el calendario del plan.</summary>
+/// <summary>El plan del calendario: fecha de inicio y días de estudio.</summary>
 public static class PlanStart
 {
-    private sealed record Saved(DateOnly Start);
+    public static DateOnly? Load(string path) => LoadSettings(path)?.Start;
 
-    public static DateOnly? Load(string path) => JsonFile.Load<Saved>(path)?.Start;
+    public static PlanSettings? LoadSettings(string path) => JsonFile.Load<PlanSettings>(path);
 
-    public static void Save(string path, DateOnly start) => JsonFile.Save(path, new Saved(start));
+    public static void Save(string path, DateOnly start) => Save(path, new PlanSettings(start));
+
+    public static void Save(string path, PlanSettings plan) => JsonFile.Save(path, plan);
 }
 
 internal static class JsonFile

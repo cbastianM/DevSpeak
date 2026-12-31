@@ -175,7 +175,7 @@
                             <StackPanel>
                                 <TextBlock Text="DevSpeak" FontSize="19" FontWeight="Bold" Margin="6,0,0,0"
                                            Foreground="{StaticResource Text}" />
-                                <TextBlock Text="Inglés técnico sin miedo" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="6,2,0,24" />
+                                <TextBlock Text="Inglés de geotecnia sin miedo" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="6,2,0,24" />
                                 <StackPanel IsItemsHost="True" />
                             </StackPanel>
                         </Border>

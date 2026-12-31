@@ -25,7 +25,7 @@ public sealed class Almacen
 
     public PlanProgress Progreso { get; private set; } = null!;
     public ReviewDeck Repaso { get; private set; } = null!;
-    public DateOnly Inicio { get; private set; }
+    public PlanSettings Plan { get; private set; } = null!;
 
     /// <summary>Texto para mostrar mientras se guarda o si no se pudo.</summary>
     public string Estado { get; private set; } = "";
@@ -44,10 +44,10 @@ public sealed class Almacen
 
         almacen.Progreso = PlanProgress.Load(almacen._progreso);
         almacen.Repaso = ReviewDeck.Load(almacen._repaso);
-        var inicio = PlanStart.Load(almacen._inicio);
-        almacen.Inicio = inicio ?? StudyCalendar.MondayOf(hoy);
-        if (inicio is null)
-            almacen.GuardarInicio(almacen.Inicio);
+        var plan = PlanStart.LoadSettings(almacen._inicio);
+        almacen.Plan = plan ?? new PlanSettings(hoy);
+        if (plan is null)
+            almacen.GuardarPlan(almacen.Plan);
 
         return almacen;
     }
@@ -72,10 +72,10 @@ public sealed class Almacen
         _ = SincronizarAsync();
     }
 
-    public void GuardarInicio(DateOnly inicio)
+    public void GuardarPlan(PlanSettings plan)
     {
-        Inicio = inicio;
-        PlanStart.Save(_inicio, inicio);
+        Plan = plan;
+        PlanStart.Save(_inicio, plan);
         _ = SincronizarAsync();
     }
 

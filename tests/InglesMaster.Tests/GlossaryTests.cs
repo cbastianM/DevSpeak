@@ -54,9 +54,9 @@ public class GlossaryTests
     [Fact]
     public void FindsVocabularyFromThePlan()
     {
-        var match = Click("A second pair of eyes helps.", "pair");
+        var match = Click("The factor of safety is low.", "safety");
 
-        Assert.Equal(("a second pair of eyes", false), (match.Term, match.IsPhrasalVerb));
+        Assert.Equal(("factor of safety", false), (match.Term, match.IsPhrasalVerb));
     }
 
     [Theory]
@@ -78,7 +78,7 @@ public class GlossaryTests
     [InlineData("I put a proposal on the table.", "")]
     [InlineData("It took place in the lobby.", "")]
     [InlineData("It can take days to track down.", "track down")]
-    [InlineData("It helps me get on top of work.", "get on top of")]
+    [InlineData("It is easy to fall into the trap.", "fall into the trap")]
     [InlineData("Can you get an idea across?", "get|across")]
     [InlineData("They do the same thing over and over.", "")]
     public void FindTermsIgnoresLookAlikes(string text, string expected)

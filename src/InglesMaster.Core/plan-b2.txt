@@ -1,239 +1,269 @@
-## The daily stand-up
-focus: Pasado simple frente a presente perfecto
-words: pull request=solicitud para integrar cambios; so far=hasta ahora; wrap up=terminar, cerrar; blocker=algo que impide avanzar; get round to=llegar a hacer; heads-up=aviso previo
+## What a geotechnical engineer does
+focus: Presente simple para describir el trabajo
+words: bearing capacity=capacidad de carga; find out=averiguar; rely on=depender de; subsoil=subsuelo; look into=investigar; turn out=resultar
+topic: Geotecnia II · Introducción y estudio del suelo
 
-Good morning, everyone. I'll keep this short because we've got a lot to get through today. Yesterday I finished the login screen and opened a pull request in the afternoon. I've also looked at two changes from the mobile team, but I haven't had a chance to test them properly yet. So far I haven't found any big problems, but there are a couple of small things that I'd like to talk about after the meeting.
+Every building, bridge and dam stands on the ground, and somebody has to decide whether that ground is good enough. That is the job of a geotechnical engineer. We study soil and rock, and we try to predict how they will behave when we load them, cut them or fill them with water. It isn't easy, because nature doesn't come with a data sheet and no two sites are exactly the same.
 
-Today I'm going to work on the password reset. The basic version already works, but the email that users get looks a bit strange on small screens. I noticed it last week, but I didn't get round to fixing it. If the design team sends me the new design before lunch, I should be able to wrap up the task this afternoon. If they don't, I'll carry on with the tests and go back to the email tomorrow morning.
+A typical week is quite varied. On Monday you might visit a site and watch the drilling team take samples. On Tuesday you check the results from the laboratory, and on Wednesday you calculate the bearing capacity of a foundation. Later in the week you may meet the structural engineer, who wants to know how much the building will settle. Most of your work is about answering simple questions that don't have simple answers.
 
-I've got one blocker. The test server has been really slow since Monday, and some of my tests keep failing for no clear reason. I've run them again several times and they usually pass the second time. That makes me think the problem isn't in our code. Has anyone else had the same problem? It'd be great if someone who knows the server well could take a look with me.
+To answer them, you first need to find out what is under your feet. The subsoil often changes over a short distance, so a soft clay can appear only a few metres from a dense sand. Engineers rely on boreholes, field tests and laboratory tests to build a picture of the ground. When something looks strange, we look into it before we go on with the design.
 
-Finally, just a heads-up about next week. I'll be on holiday from Wednesday to Friday, so I'd like to hand over anything urgent before I go. I've written some notes about the password reset, including what we decided and what we still don't know. Please read them when you get a minute, and let me know if anything isn't clear. That's all from me. Who wants to go next?
+It's also a job that requires humility. A layer that looked strong on paper can turn out to be weak after heavy rain, and a small mistake in the investigation can become an expensive problem during construction. That's why a good engineer keeps asking questions, writes down every assumption and isn't afraid to say that more information is needed. The ground usually gives some warning, but only to people who are paying attention.
 
-## Reporting a bug properly
-focus: Describir lo que pasa y lo que debería pasar
-words: reproduce=reproducir un error; freezes=se congela; steps to follow=pasos a seguir; workaround=solución provisional; latest release=última versión publicada; narrow down=acotar, delimitar
+## Planning a site investigation
+focus: Modales para recomendar: should, must, might
+words: borehole=sondeo, perforación; carry out=llevar a cabo; layout=distribución en planta; rule out=descartar; budget=presupuesto; go ahead=seguir adelante
+topic: Geotecnia II · Introducción y estudio del suelo
 
-A good bug report can save you hours of work, but a bad one usually makes things even more confusing. Imagine you get a message that just says the app doesn't work. The person who reads it has to guess what happened, what phone or computer was used and what the user was trying to do. Before they can fix anything, they've got to ask lots of questions and wait for the answers. Everyone wastes time, and the user gets more annoyed with every new email.
+Before we design any foundation, we have to carry out a site investigation. The aim is to discover which materials are present, how thick each layer is and where the groundwater is. In Colombia, the building code sets minimum requirements for this work. The number of boreholes and their depth depend on the size of the project and on how complicated the ground is expected to be.
 
-Now look at a better report. The app freezes when a user uploads a big photo from their phone. It happens every time the picture is larger than usual, and it started after the latest release. The upload starts normally, the progress bar gets about halfway, and then the screen stops working. After a few seconds, the app closes and doesn't show any message. What should happen is that it either accepts the file or politely explains why it can't.
+You should start in the office, not in the field. Old maps, aerial photographs and reports from neighbouring projects can tell you a lot. They might show an old river channel, a filled quarry or a history of landslides. A short visit is also very useful. Cracks in nearby walls, leaning trees and wet patches are clues that you mustn't ignore.
 
-The report also gives the steps to follow if you want to see the problem yourself. First, open the profile page. Second, choose the option to change your picture. Third, pick a really big image and confirm. Because a developer can reproduce the error on their own computer, they can start looking into it right away. They can try smaller and bigger files, narrow down the cause and check whether older versions do the same thing.
+Next, you prepare the layout of the boreholes. You should place them close to the heaviest columns and also near the corners of the building, so that you can see how the layers change across the site. If two boreholes give very different results, you might need a third one between them. It's much cheaper to drill one more hole than to redesign a foundation during construction.
 
-It also helps to mention anything that makes the problem less painful while it's being fixed. In this case, users can make the picture smaller before they upload it. That workaround isn't perfect, but the support team can share it with anyone who complains. In short, a useful report tells us what you did, what you expected and what actually happened. It takes a few extra minutes to write, and it's almost always worth it.
+Finally, you have to agree the plan with the client. Clients often want to reduce the budget, and the investigation is an easy target because its results can't be seen in the finished building. Explain that a poor study can't rule out soft soil or a high water level. Once everyone understands the risk, the work can go ahead. A good investigation doesn't remove every surprise, but it makes the big ones far less likely.
 
-## Asking for help
-focus: Peticiones educadas e indirectas
-words: stuck on=atascado con; a second pair of eyes=alguien más que lo revise; times out=supera el tiempo de espera; come across=encontrarse con; rule out=descartar; figure out=averiguar
+## A day with the drilling crew
+focus: Presente continuo frente a presente simple
+words: standard penetration test=ensayo de penetración estándar; hammer=martillo; blows=golpes; drilling rig=equipo de perforación; set up=montar, instalar; groundwater=agua subterránea
+topic: Geotecnia II · Introducción y estudio del suelo
 
-A lot of developers wait too long before they ask for help. They're worried about looking like they don't know what they're doing, or they don't want to bother someone who's busy. So they can spend a whole day stuck on a problem that someone else could solve in ten minutes. Asking for help doesn't mean you're bad at your job. In a good team it's a normal part of the work, as long as you do it in a thoughtful way.
+It's seven in the morning and the crew are setting up the drilling rig next to the future parking area. The driller is checking the level of the machine while his assistant is preparing the pipes. I'm standing beside them with a notebook, because my job today is to record everything that comes out of the hole. It takes about half an hour to set up everything, so we usually start early to finish before the afternoon rain.
 
-Here's an example of a polite message. "Hi Daniel, have you got a few minutes this afternoon? I've been stuck on a database problem since this morning and I could really use a second pair of eyes. The query works on my laptop, but it times out on the test server. I was wondering if you've ever come across something like this before. There's no rush, so just let me know when it's a good time for you."
+Every metre and a half, we stop drilling and carry out a standard penetration test. A heavy hammer falls from a fixed height and drives a steel sampler into the soil. We count the blows that are needed for each short interval. A few blows mean that the soil is loose or soft, while many blows suggest that it is dense or hard. The test is simple and cheap, which explains why it is used all over the world.
 
-Notice that the message says what you've already tried. You could add that you've checked the connection settings, that you've compared both environments and that you managed to rule out a problem with the network. This is really useful because it stops your colleague from checking the same things again. It also shows that you've really tried to figure out what's wrong before asking.
+Right now the numbers are very low, and the soil that we're pulling out looks dark and smells of plants. This probably means that there is organic material near the surface. We don't want to build on that, so I'm marking the depth carefully. Below three metres, the colour changes to a reddish brown and the resistance goes up.
 
-When you finally sit down together, listen carefully and take notes. Ask your colleague to explain why they suggest each thing, not just what to do. That way you'll be able to deal with something similar next time on your own. Once the problem is fixed, thank them and write down what you learned. Maybe someone else in the team will have exactly the same problem next month, and your short note will save them a lot of trouble.
+At about five metres the bottom of the hole becomes wet. The driller says that we have reached the groundwater, but I don't write the final level yet. Water takes time to rise inside a borehole, especially in clay. We'll measure it again this afternoon and once more tomorrow. These small details matter, because the water level affects almost every calculation that we'll make later in the office.
 
-## Explaining your code
-focus: Voz pasiva
-words: required field=campo obligatorio; otherwise=de lo contrario; background worker=proceso en segundo plano; kept waiting=obligado a esperar; keeps track of=lleva el control de; behind the scenes=entre bastidores
+## Taking good samples
+focus: Voz pasiva en presente
+words: undisturbed sample=muestra inalterada; thin-walled tube=tubo de pared delgada; moisture content=contenido de humedad; seal=sellar; in place=in situ, en el terreno; ruin=arruinar
+topic: Geotecnia II · Introducción y estudio del suelo
 
-When a customer places an order on our website, lots of things happen behind the scenes. First, the request is received and the data is checked. Every required field has to be filled in, and the quantities have to be more than zero. If something's missing, an error is sent back to the browser and nothing gets saved. Otherwise, the order is saved in the database and the customer is shown a confirmation page with a reference number.
+Not every sample is useful for every test. A disturbed sample keeps the particles of the soil but loses its natural structure. It is good enough for classification, grain size and plasticity. An undisturbed sample is needed when we want to know how strong or how compressible the ground is in place. Perfect samples don't exist, but some are much better than others.
 
-The payment is handled separately. The total is worked out on the server, never in the browser, because you can't trust information that comes from the user. The card details are sent straight to the payment company, so they're never seen or stored by our system. Once the payment has been approved, the order is marked as paid. If it's rejected, the customer is asked to try a different way of paying and the products are saved for them for a little while.
+In soft and medium clays, a thin-walled tube is pushed slowly into the bottom of the borehole. It is important that it isn't hammered, because the shocks can change the structure of the clay. The tube is then lifted carefully and both ends are cleaned. A layer of wax is applied to seal the soil, so that the moisture content doesn't change before the test.
 
-Next, a message is added to a queue. It's picked up by a background worker, which sends the confirmation email and lets the warehouse know. It was designed this way so that the user isn't kept waiting while slower tasks are being done. If the email service is down, the message stays in the queue and gets sent later. Nothing is lost, although the customer might get the email a few minutes late.
+Each sample is labelled with the project name, the borehole number, the depth and the date. This sounds obvious, but labels are sometimes forgotten or written with ink that disappears in the rain. When that happens, the sample can't be trusted, and the money spent on it is wasted. The tubes are kept upright, protected from the sun and packed so that they don't move during transport.
 
-Finally, every important step is written to a log. The log keeps track of what happened and when it happened, which is really useful when something goes wrong. Personal information is left out on purpose, because logs are often read by lots of people. If a customer contacts us about a missing parcel, the support team can search by reference number and see exactly where things stopped. Most of the time, the answer is found in a couple of minutes.
+At the laboratory, the samples are stored in a humid room until they are tested. They shouldn't be left there for weeks. Even a well sealed sample slowly changes with time. A rough journey on a bad road can also ruin it. For this reason, the person who receives the tubes is expected to check them straight away and to report any damage. Good results start long before anyone switches on a testing machine.
 
-## Code review comments
-focus: Sugerir sin imponer
-words: block the merge=impedir la integración; worth splitting=conviene dividir; at the moment=ahora mismo; would you mind=te importaría; nitpick=detalle menor; up to you=como tú veas
+## Classifying soil in the laboratory
+focus: Comparativos y superlativos
+words: sieve analysis=análisis granulométrico; fine-grained=de grano fino; plasticity index=índice de plasticidad; liquid limit=límite líquido; sort out=clasificar, ordenar; behaviour=comportamiento
+topic: Geotecnia II · Introducción y estudio del suelo
 
-Hi Laura, nice work on this one. The new search filter is exactly what our users have been asking for, and the code is easy to follow. I've left a few comments below. Most of them are just suggestions, and none of them should block the merge. Feel free to disagree with any of them, because you know this part of the system much better than I do.
+Soil classification is one of the oldest and most useful tools that we have. It doesn't tell us exactly how strong a soil is, but it gives us a quick idea of its likely behaviour. Two samples with the same name usually act in a similar way, even if they come from places that are very far apart.
 
-My first comment is about the main function. It might be worth splitting it into two smaller ones, because it's doing quite a lot at the moment. One part could read the options that the user picked, and the other one could build the query. That would make each part easier to test. You could also think about changing the name of the variable called data, so it's clearer what it's for when someone reads the file for the first time.
+The first step is to separate coarse particles from fine ones. In a sieve analysis, dry soil passes through a set of screens, each one finer than the one above. Gravel stays on the larger openings and sand on the smaller ones. The material that passes through the finest sieve is silt or clay. If more than half of the soil is that small, we call it fine-grained.
 
-My second comment is about what happens when there are no results. Right now, the page just stays empty, and a user might think something's broken. Would you mind adding a short message that suggests removing some of the filters? While you're at it, it'd be good to add a test for the empty list. I can imagine someone changing this later and forgetting about that case.
+For fine-grained soils, size isn't the most important property. Water content matters much more. The liquid limit is the point where the soil starts to flow, and the plastic limit is the point where it begins to crumble. The difference between them is the plasticity index. A higher index generally means a more compressible soil, which is often harder to work with.
 
-The last one is just a nitpick. A few lines are written in a slightly different style from the rest of the project. The automatic formatter should sort it out, so you don't need to change them by hand. You can do it now or later, it's up to you. Once you've added the message for empty results, I'll be happy to approve it. Thanks again for all the work, and let me know if you want to talk any of this through.
+With these results, you can sort out almost any sample into a group, such as a well graded sand or a highly plastic clay. However, don't forget to use your eyes and your hands. A soil that feels smooth and shiny is probably richer in clay than one that feels like flour. The laboratory is more precise than your fingers, but your fingers are faster, and they can warn you when a result doesn't make sense. Write down both the group name and what you saw, because another engineer may need those notes later.
 
-## Planning a sprint
-focus: Futuro y estimaciones
-words: reckon=calcular, creer; assuming=suponiendo que; run into=toparse con; made a difference=tuvo efecto; leave some slack=dejar margen; priorities=prioridades
 
-Right, let's start planning the next two weeks. Our main goal is going to be speed, because customers have been complaining that the search page takes too long to load. We're not going to add any big features this time. If we manage to make the pages we already have a lot faster, I'll be happy with the sprint, even if a few smaller tasks have to wait.
+## Shear strength in simple words
+focus: Condicionales de tipo cero
+words: shear strength=resistencia al corte; friction angle=ángulo de fricción; cohesion=cohesión; effective stress=esfuerzo efectivo; pore water pressure=presión de poros; hold together=mantenerse unido
+topic: Geotecnia II · Resistencia al corte y ensayos triaxiales
 
-The search page comes first. I reckon it'll take about three days, assuming we don't run into anything we didn't expect. Marta's going to start by measuring how long each request takes, so we're not just guessing. After that, she'll add an index to the database and cut down the amount of information we send to the browser. We'll compare the numbers before and after to see if the changes have really made a difference.
+Soil rarely fails because its particles are crushed. It usually fails because one part slides over another. The resistance to this sliding is called shear strength, and it controls the safety of foundations, slopes and retaining walls. If the shear stress is greater than the strength, the ground moves.
 
-The reports are much harder to estimate because nobody's touched that code for over a year. Instead of promising a date, I think Pedro should spend the first day reading the code and writing down what he finds. On Wednesday we'll meet again and decide how much of the work we can actually get done. It's better to be honest now about what we don't know than to let people down at the end.
+We often describe strength with two numbers. The first is cohesion, which you can imagine as the part that makes the soil hold together even when nothing is pressing on it. The second is the friction angle, which shows how quickly the strength grows when the load increases. If you press two rough surfaces together harder, it becomes more difficult to slide one over the other. Soil behaves in a similar way.
 
-Please remember that other things are going to come up during the sprint. There'll be urgent bugs, questions from the support team and at least one meeting that nobody saw coming. That's why we should leave some slack in the plan and not fill every single hour. If our priorities change, I'll tell you as soon as I can. By the end of next week we'll have a better idea of where we are, and we can change our plans then. Any questions before we start?
+There is an important detail. The load is shared between the soil particles and the water in the spaces between them. Only the part carried by the particles creates friction. We call it effective stress, and we obtain it by subtracting the pore water pressure from the total stress. If the water pressure rises, the effective stress falls and the soil becomes weaker.
 
-## A release note
-focus: Conectores de contraste y causa
-words: previously=anteriormente; in batches=por lotes; as a result=como consecuencia; no action is required=no hace falta hacer nada; on top of that=además; roll out=desplegar gradualmente
+This idea explains many failures that seem mysterious at first. A slope stands safely for years, and then it collapses after a week of heavy rain. Nothing has been added to it except water. The pressure inside the pores has gone up, the particles press less against each other and the friction drops. When you understand effective stress, you understand why engineers worry so much about drainage, and why they always ask where the water is and where it can go. Whenever you read a strength value, ask which drainage condition it belongs to.
 
-We're happy to tell you about the new version of our app. This time we've focused on notifications, which lots of you told us were slow and sometimes confusing. Previously, messages were sent one at a time, so there were long delays when things got busy. Now they're grouped and sent in batches. As a result, messages arrive much faster than before, especially on weekday mornings when the system is at its busiest.
 
-We've also redesigned the settings page. Instead of a long list of options with technical names, you'll now see three simple groups for messages, reminders and security alerts. You can turn each group on or off separately. Security alerts are on by default, and we really recommend leaving them that way. If you'd already chosen your settings, we've kept them, so no action is required on your part.
+## The direct shear test
+focus: Secuenciadores para explicar un procedimiento
+words: shear box=caja de corte; normal load=carga normal; failure envelope=envolvente de falla; plot=graficar; sideways=hacia un lado; take up=absorber
+topic: Geotecnia II · Resistencia al corte y ensayos triaxiales
 
-Some things work differently now, and we want to be clear about that. Because messages are grouped, some of them might arrive in a slightly different order from before. On top of that, very similar notifications are now put together into one summary. Most people who tried the early version found this helpful. However, if you'd rather get every message on its own, you can choose that option at the bottom of the settings page.
+The direct shear test is probably the easiest way to measure the strength of a soil. The sample is placed in a square metal box that is divided into two halves. One half stays still while the other is pushed sideways. In this way, the soil is forced to break along a horizontal plane between them.
 
-We're going to roll out the update slowly over the next few days, which means your colleagues might see it before you do. This way we can spot any problems while only a few accounts are affected. If you notice anything strange, please get in touch with the support team and tell them what you were doing at the time. Your comments have really helped us with this version, and we're grateful for every one of them. Thanks for using our app.
+First, we prepare the specimen and put it carefully into the shear box. Porous stones are placed above and below it so that water can escape. Then we apply a normal load from the top and wait. In a clay, this stage can take several hours, because the water needs time to leave the pores. In a clean sand, it is almost immediate.
 
-## Keeping secrets safe
-focus: Consejos y obligaciones
-words: by mistake=por error; sensitive values=datos sensibles; revoke=anular; straight away=de inmediato; leaked=filtrado; grant access=conceder acceso
+After that, we start the motor. The upper half moves very slowly, and we record the force and the displacement at regular intervals. The force increases quickly at the beginning and then more gently, until it reaches a maximum value. Part of the first movement is used to take up small gaps in the equipment, so we shouldn't pay too much attention to it.
 
-Every team has to deal with passwords, access keys and other sensitive values, and every team should have clear rules about them. The first rule is simple. You should never write a secret directly in your code. Even a private repository can be shared by mistake, copied to someone's own computer or opened to a new supplier. Once a key is in the history, it's really hard to know who has seen it.
+Finally, we repeat the test with two or three different normal loads. For each one, we plot the maximum shear stress against the normal stress. The points usually fall close to a straight line, which is known as the failure envelope. Its slope gives the friction angle, and the point where it cuts the vertical axis gives the cohesion. The method has limits, since we decide where the soil will break, but it is quick, cheap and very useful for a first estimate. For that reason, always report the normal loads and the speed that were used.
 
-Instead, keep your secrets in environment variables or in a tool that's made for storing them. This has another advantage, which is that each environment can have different values. The key on your laptop shouldn't be able to get to real customer data. You should only grant access to the people and services that really need it, and you should check that list from time to time. People who leave the team have to be removed on their last day.
 
-Even if you're careful, accidents happen. If you find out that a key has been leaked, you have to revoke it straight away. Deleting the file or making a new commit isn't enough, because the old value is still in the history, where anyone with access can still get it. After you revoke the key, create a new one, update the services that use it and check the logs for anything suspicious.
+## The unconsolidated undrained test
+focus: Voz pasiva y vocabulario de laboratorio
+words: undrained=no drenado; confining pressure=presión de confinamiento; deviator stress=esfuerzo desviador; specimen=probeta, espécimen; squeeze=comprimir, apretar; short term=corto plazo
+topic: Geotecnia II · Resistencia al corte y ensayos triaxiales
 
-Most importantly, you should report what happened, even if you feel embarrassed. Nobody's going to thank you for hiding a problem that turns into a much bigger one later. A good team sees these situations as a chance to improve its tools. For example, it might add an automatic check that looks for passwords in every change before it's accepted. A check like that is really easy to set up, and it can stop a very expensive mistake. When it comes to security, being honest and quick matters much more than looking perfect.
+The triaxial test gives engineers more control than the direct shear test. A cylindrical specimen is covered with a thin rubber membrane and placed inside a transparent cell. The cell is filled with water, which is pressurised in order to squeeze the sample from all sides. This is called the confining pressure, and it represents the support that the soil had in the ground.
 
-## Working from home
-focus: Presente simple y adverbios de frecuencia
-words: commute=trayecto al trabajo; switch off=desconectar; in person=en persona; distractions=distracciones; on the other hand=por otro lado; stick to=ceñirse a
+In the unconsolidated undrained version, no water is allowed to leave the specimen at any stage. After the confining pressure is applied, the sample is loaded from the top fairly quickly. The extra vertical load is called the deviator stress. It is increased until the sample bulges like a barrel or breaks along an inclined plane.
 
-I've been working from home for almost three years, and people often ask me if I miss the office. To be honest, it depends on the day. On the one hand, I save nearly two hours that I used to spend on the daily commute. I usually start early, when the house is quiet and my head is clear. That's when I do the hardest tasks, before the messages start coming in.
+Something interesting happens when a saturated clay is tested in this way. Specimens taken from the same depth are loaded under different confining pressures, yet they fail at almost the same deviator stress. The reason is that the extra pressure is carried by the water, not by the particles. The effective stress doesn't change, so the strength doesn't change either. The result is usually reported as an undrained shear strength, which is half of the deviator stress at failure.
 
-On the other hand, working alone can be harder than it looks. There are loads of distractions at home, and nobody notices if you spend twenty minutes washing up. The bigger risk, though, is the opposite one. Because my computer is always right there, I sometimes find it hard to switch off. I answer a message during dinner, then I check something else, and before I know it the evening's gone.
+This value is used when the load is applied faster than the clay can drain. A tank that is filled for the first time or an embankment that is built in a few weeks are good examples. These are short term problems. The test is fast and relatively cheap, but it says nothing about what will happen years later, when the water has had time to move. For those questions, we need a test that lets the specimen drain.
 
-To stop this happening, I've got a few simple habits and I try to stick to them. I work in the same spot every day and I don't take my laptop to the sofa. I take a proper break at lunchtime, preferably outside. At the end of the afternoon I make a short list of what I'm going to do tomorrow, close everything and go for a walk. The walk has taken the place of my old journey home, and it makes it clear that the day is over.
 
-I also make an effort to stay close to the people I work with. We turn our cameras on for longer chats, and we have a casual call on Fridays where we're not allowed to talk about work. Twice a year the whole team meets in person for a few days. Those meetings are really tiring but worth it, because it's much easier to disagree in a friendly way with someone once you've had a meal together.
+## Measuring pore pressure
+focus: Segundo condicional
+words: consolidated=consolidada; effective parameters=parámetros efectivos; back pressure=contrapresión; let in=dejar entrar; dissipate=disiparse; reliable=confiable
+topic: Geotecnia II · Resistencia al corte y ensayos triaxiales
 
-## Learning a new language
-focus: Comparativos y consejos
-words: get used to=acostumbrarse a; along the way=por el camino; hands-on=práctico; rather than=en lugar de; pick up=aprender sobre la marcha; give up=rendirse
+In a consolidated undrained test, the specimen is first allowed to drain under the confining pressure. Water leaves the sample until the extra pore pressure has had time to dissipate. Only then is the drainage valve closed and the vertical load applied. This imitates a soil that has been resting for a long time and is suddenly loaded.
 
-Learning a new programming language is a bit like moving to another country. At first, everything feels strange, and simple things take much longer than they should. You know exactly what you want to say, but you can't find the right words. The good news is that experienced developers usually get used to a new language much faster than beginners, because a lot of the basic ideas are the same.
+Before any of that happens, the technician has to make sure that the sample is saturated. If there were air bubbles in the pores, the pressure readings would be wrong. To solve this, water is pushed into the sample under a back pressure, which forces the air to dissolve. The valve stays open to let in the water until the checks show that saturation is practically complete.
 
-The best way to learn is a hands-on one. Rather than reading a huge book from start to finish, choose a small project that you're interested in and start building it. It could be a tool that renames your photos or a page that shows the weather. You'll have real questions almost straight away, and you'll remember the answers because you needed them. You'll pick up a lot along the way.
+During the loading stage, a sensor measures the pore pressure at the base of the specimen. This is what makes the test so valuable. Since we know the total stresses and the water pressure, we can calculate the effective stresses at failure. With several specimens, we obtain effective parameters for cohesion and friction, and these can be used in long term analyses.
 
-It's also a good idea to read other people's code. Popular open source projects show you how the language is really used, which is often quite different from the examples in tutorials. Look at how things are named, how errors are dealt with and how files are organised. At first you might copy these habits without really understanding them. Later you'll find out why people do them, and you'll be able to decide which ones you agree with.
+The test takes longer than the unconsolidated version, so some clients ask whether it is really necessary. It depends on the question that you want to answer. If you only needed the strength during a fast construction stage, a simpler test might be enough. But if you were designing a permanent slope or a wall, it would be risky to guess the effective parameters. A few extra days in the laboratory are a small price for reliable numbers, especially when the structure is expected to last for decades.
 
-Finally, be patient with yourself. There'll be a frustrating stage when the excitement has worn off but you're still slow. A lot of people give up at exactly this point. It helps to write down what you've learned each day, because it's hard to notice how much better you're getting. After a few weeks, go back and look at your first code. You'll probably want to rewrite all of it, and that's a really good sign.
+## Drained or undrained
+focus: Contrastar con however, whereas, although
+words: drained analysis=análisis drenado; permeability=permeabilidad; whereas=mientras que; long term=largo plazo; work out=calcular, resolver; critical=crítico
+topic: Geotecnia II · Resistencia al corte y ensayos triaxiales
 
-## A difficult customer
-focus: Estilo indirecto
-words: run out of patience=perder la paciencia; apologised=pedí perdón; look into=investigar; refund=reembolso; follow up=hacer seguimiento; calmed down=se calmó
+Students often ask why we talk about drained and undrained behaviour as if they were two different soils. In fact, the soil is the same. What changes is the speed of loading compared with the speed at which water can move through the pores. That speed depends mainly on the permeability of the material.
 
-Last month I had a conversation that I still think about. A customer called our support line and said she'd been charged twice for the same subscription. She explained that she'd already sent two emails and that nobody had replied to either of them. By the time she got to me, she'd clearly run out of patience, and she told me she wanted to close her account right away.
+Sand has large pores, so water escapes almost at once. Unless the load is extremely fast, as in an earthquake, we treat sand as drained. Clay is different. Its pores are tiny, and water may need months or even years to get out. Immediately after loading, the clay behaves as undrained, whereas many years later it behaves as drained.
 
-My first reaction was to defend the company, but I stopped myself. I asked her to tell me what had happened from the beginning, and I let her talk without interrupting. Then I apologised for not replying and said I could see why she was upset. I didn't promise anything that I couldn't do. I just told her that I'd look into the payments while she was still on the phone.
+For a drained analysis, we use effective parameters and we have to estimate the water pressure. For an undrained analysis in saturated clay, we use the undrained strength and ignore the friction angle. Mixing the two approaches is a common mistake, and it can give results that look reasonable but are completely wrong. Before you work out any number, decide which situation you are studying.
 
-The records showed that she was right. A fault in our system had charged her a second time after her connection dropped. I explained this in simple words, without any technical details, and told her we'd give her the extra money back. She asked how long the refund would take. I said it usually took a few working days and that I'd send her a written confirmation that afternoon, which I did.
+Which one is critical? Under a new footing on soft clay, the pore pressure rises and then falls slowly, so the ground gets stronger with time. The most dangerous moment is right after construction. In an excavation, however, the opposite happens. The soil is unloaded, it slowly draws in water and it loses strength. A cut that is stable on the first day may fail months later. Although the calculation looks similar in both cases, the long term is what should worry you in the second one. Write the assumed condition next to every result, so that nobody has to guess it.
 
-By the end of the call she'd calmed down, and she even asked if other customers might have had the same problem. It was a really good question. I passed it on to the developers, and they found a few similar cases. A week later I decided to follow up with her, and she replied that she was going to stay with us. She said that mistakes didn't really bother her, but being ignored definitely did.
 
-## Writing documentation
-focus: Oraciones de finalidad y obligación
-words: up to date=actualizado; newcomer=recién llegado; take for granted=dar por sentado; step by step=paso a paso; in case=por si acaso; worth the time=merece la pena dedicarle tiempo
+## How a foundation fails
+focus: Pasado simple para narrar un caso
+words: footing=zapata; punch through=atravesar, punzonar; bulge=abultamiento; rupture surface=superficie de rotura; tilt=inclinarse; warning signs=señales de alerta
+topic: Geotecnia II · Capacidad de carga en cimentaciones superficiales
 
-Most developers agree that documentation is important, and most of them admit that they'd rather be writing code. We all know what happens next. The instructions describe how the system worked two years ago, some links don't go anywhere and the only person you can trust is a colleague who happens to remember. When that person leaves, a lot of what they know leaves with them.
+A shallow foundation transfers the load of a column or a wall to the soil just below the surface. Most of the time it does this quietly for the whole life of the building. But if the pressure is too high, the ground under the footing can give way. Engineers have studied how this happens with models and with real accidents.
 
-Good documentation doesn't need to be long. In fact, short pages are more likely to be kept up to date. A good place to start is a single file that explains what the project does, how to install it and how to run the tests. You should write it for a newcomer, not for yourself. Things that you take for granted, like which tool has to be installed first, are exactly the things that confuse someone on their first morning.
+In one well known case, a large grain silo in Canada was filled for the first time about a century ago. The owners didn't know that there was a soft clay layer below the foundation. As the grain went in, the structure began to tilt. By the next day it was leaning at a dramatic angle, although the concrete itself hardly suffered any damage. The soil had failed.
 
-It's a good idea to ask a new team member to follow the instructions step by step while you watch and keep quiet. You'll soon see where they get stuck. Every time they look confused, there's a sentence that needs to be added or rewritten. Ask them to fix the page themselves, because they can still see the gaps that everyone else has stopped noticing.
+In a general shear failure, a wedge of soil moves down with the footing and pushes the soil on both sides. A curved rupture surface develops, and you can often see a bulge at ground level. This type of failure is sudden and is typical of dense sand and stiff clay. In loose soil, the foundation simply sinks and seems to punch through the ground, without a clear surface.
 
-You should also write down why you made important decisions. The code shows what the system does, but it doesn't usually show what other options you thought about and didn't choose. A few lines are enough. Include the date, the problem, what you chose and why, in case someone wants to change it later. Without this, someone might undo a decision that was carefully made and run into the same problem all over again. Writing these notes takes a bit of discipline, but it's definitely worth the time.
+Because the second type is gradual, it gives more warning signs, such as cracks in walls, doors that no longer close and floors that are no longer level. The first type can be much faster. Our design has to keep both of them far away. We do this by working out the pressure that would cause failure and then allowing only a fraction of it. It's a simple idea, but it depends completely on knowing what lies underneath.
 
-## The database that filled up
-focus: Pasado continuo y narración
-words: woke me up=me despertó; run out of space=quedarse sin espacio; culprit=culpable; grew=creció; set an alert=configurar una alerta; lesson learned=lección aprendida
+## Terzaghi's bearing capacity equation
+focus: Expresiones de causa y efecto
+words: ultimate bearing capacity=capacidad de carga última; surcharge=sobrecarga; unit weight=peso unitario; depth of embedment=profundidad de desplante; add up=sumar; assumption=suposición
+topic: Geotecnia II · Capacidad de carga en cimentaciones superficiales
 
-It was a quiet Sunday night when my phone woke me up. I wasn't the person on duty, but the engineer who was supposed to answer hadn't heard the alarm. While I was looking for my glasses, three more messages came in. Customers could open the website, but they couldn't save anything. Every time they clicked the button, they got an error message that didn't tell them anything useful.
+In the nineteen forties, Karl Terzaghi proposed an equation that students still learn today. It estimates the ultimate bearing capacity of a shallow strip footing, which is the pressure that would make the ground fail. The method is old, but it shows very clearly where the strength of a foundation comes from.
 
-I connected to the server and started reading the logs. At first I thought the new version was causing it, because we'd released it on Friday afternoon. I was getting ready to go back to the old version when I noticed something else. The database couldn't save any new information because the disk had run out of space. It was a simple explanation, and it was a bit embarrassing that nobody had seen it coming.
+The first of the three terms depends on cohesion. A soil with more cohesion holds together better, so the capacity is higher. The second term is due to the surcharge, which is the weight of the soil beside the footing and above its base. Because of this weight, the soil that tries to move upwards is held down. The third term comes from the weight of the soil below the footing and grows with its width.
 
-The culprit was a table that stored temporary records. A cleanup task was supposed to delete old records every night, but it had stopped working weeks before and nobody had noticed. The table grew a little bit every day until there was no room left. I moved some old files to another disk to free up enough space, and the website started working again almost straight away. Then I ran the cleanup task myself and watched the numbers go down.
+You add up the three contributions and obtain the result. The unit weight of the soil appears in the last two terms. Each term is multiplied by a factor that depends only on the friction angle. When the angle goes up, these factors grow very quickly. As a result, a small error in the friction angle can lead to a large error in the answer. For square and circular footings, we use slightly different coefficients to account for their shape.
 
-On Monday we talked about what had happened. We didn't waste time asking who should have checked the disk. Instead, we set an alert that warns us when the disk is nearly full, and another one that tells us if the cleanup task hasn't finished. The lesson learned wasn't very exciting. Small jobs that run quietly in the background need just as much attention as the things that everyone can see.
+Increasing the depth of embedment usually helps, since the surcharge becomes larger. Increasing the width helps in sand, but it has little effect in saturated clay under undrained conditions. It is worth remembering every assumption behind the method. The load is vertical and centred, the ground is level and the soil is uniform. Real projects often break at least one of these conditions, and that is why more complete methods were developed later.
 
-## Choosing the right tool
-focus: Primer y segundo condicional
-words: out of the box=sin configurar nada; learning curve=curva de aprendizaje; in the long run=a largo plazo; overkill=excesivo; vendor=proveedor; get the job done=cumplir la tarea
+## When the water table rises
+focus: Primer condicional
+words: water table=nivel freático; buoyancy=flotación, empuje; submerged unit weight=peso unitario sumergido; come up=subir; drop=caer, disminuir; dry season=temporada seca
+topic: Geotecnia II · Capacidad de carga en cimentaciones superficiales
 
-Our team is going to choose a tool to manage our tasks, and people already have much stronger opinions about it than I expected. Some of them want a powerful system with detailed reports. Others would be happy with a shared list. Before we compare any products, I think we should agree on what problem we're trying to solve. If we don't know that, we'll probably just choose whatever has the nicest website.
+The position of the water table has a strong effect on the capacity of a foundation. Water reduces the effective weight of the soil because of buoyancy. Below the water, we don't use the total unit weight in the bearing capacity equation. We use the submerged unit weight, which is roughly half as large in many soils.
 
-The first option comes with a huge number of features out of the box. If we went for it, we'd be able to track every hour, make charts and connect it to almost any other service. However, the learning curve is steep, and someone would have to spend time setting it up. For a team of six people, it might be overkill. There's a risk that we'd end up working for the tool instead of getting it to help us.
+There are three situations to consider. If the water is at the surface or above the base of the footing, both the surcharge term and the width term are reduced. If the water is just below the base, only the width term changes, and we often use an average value. If the water is much deeper than the width of the footing, it will have no practical effect on the calculation.
 
-The second option is much simpler. It shows tasks on a board, and you can move each card from one column to the next. New people will understand it in a few minutes. If our projects get more complicated, we might find that it isn't enough, but that might never happen. It'll definitely get the job done for the kind of work we're doing now, and it's a lot cheaper.
+The water table is not a fixed line. It can come up during the rainy season, after a leak in a pipe or when a nearby pump is switched off. It can also drop during the dry season. If you measure it in a dry month and design with that value, your foundation may be less safe than you think. A careful engineer asks neighbours, reads old reports and uses the highest level that is reasonably likely.
 
-Whatever we choose, we should check how easy it'd be to stop using it. If a vendor puts their prices up or shuts down the service, we'll want to take our information with us. A tool that lets you export your data in a common format is safer in the long run. My suggestion is that we try the simple board for a month. If it doesn't solve our problem, at least we'll know exactly what we need from a more advanced one.
+In sand, the loss of capacity can be large. Imagine a footing that has a comfortable margin when the ground is dry. If the water comes up to the surface, the available friction falls and the margin will become much smaller. Nothing has changed in the building, and the soil particles are exactly the same. Only the water has moved. This is why drainage and good information about groundwater are never minor details.
 
-## A conference talk
-focus: Lenguaje para resumir lo que escuchaste
-words: keynote=conferencia principal; takeaway=conclusión principal; stood out=destacó; drawn to=atraído por; in a nutshell=en pocas palabras; hallway=pasillo
+## Meyerhof's general equation
+focus: Cláusulas relativas
+words: shape factors=factores de forma; depth factors=factores de profundidad; which=que, el cual; take into account=tener en cuenta; rectangular=rectangular; refinement=refinamiento
+topic: Geotecnia II · Capacidad de carga en cimentaciones superficiales
 
-I went to a software conference last Thursday, and I said I'd tell the team about the most interesting parts. The day started with a keynote about accessibility. The speaker didn't begin with laws or numbers. She asked us to use a website with the screen turned off, using only a voice that read the page out loud. After a couple of minutes everyone in the room was frustrated, which was exactly what she wanted.
+Meyerhof, who worked a few years after Terzaghi, extended the idea to a wider range of problems. His general equation keeps the same three terms, which represent cohesion, surcharge and soil weight. What he added is a set of correction factors that multiply each of them.
 
-Her main takeaway was that accessibility isn't a special feature for a few people. Clear buttons, text that's easy to read and menus that make sense help everybody, including a tired parent holding a baby or someone on the bus looking at their phone in bright sunlight. She showed us several examples from well-known products. What stood out to me was how cheap most of the fixes were when people thought about them from the start.
+The shape factors are used for footings that are not long strips. A rectangular or square foundation, which can push soil out in four directions, behaves differently from a wall footing that can only push it to two sides. The factors depend on the ratio between width and length.
 
-In the afternoon I went to a talk about testing. I was drawn to the title, which promised to make slow tests fast again. In a nutshell, the advice was to test the important rules separately from the database and the network. The speaker said that this wasn't a new idea. He just showed what it looked like in a big project, including the mistakes his team had made along the way.
+The depth factors take into account the strength of the soil above the base. Terzaghi treated that soil as a simple weight, but in reality the failure surface may pass through it. When the footing is deeper, the surface is longer and the resistance is a little greater. This refinement is useful, although we should be careful if the upper soil is loose, has been removed before or might be excavated in the future.
 
-As usual, the best conversations happened in the hallway. I met a developer from a small company who has almost the same problems with old code as we do. We agreed to swap notes next month. I got home tired but full of ideas. I don't think we should try all of them at once. If I had to choose one, I'd start by checking whether you can use our main pages with just a keyboard.
+There are also inclination factors, which reduce the capacity when the load is not vertical. You don't need to remember every formula by heart. What matters is that you understand what each factor is trying to represent and that you use a consistent set. Engineers who mix factors from different authors, which is easier to do than it sounds, can get results that no method actually supports. Choose one approach, state it clearly in your report and check that your software is using the same one that you used by hand. A short note about the method can save hours of confusion when somebody reviews your numbers.
 
-## Improving a slow page
-focus: Causa y consecuencia
-words: bottleneck=cuello de botella; due to=debido a; trim=recortar; on demand=bajo demanda; noticeably=notablemente; guesswork=conjeturas
 
-People had been complaining about our main page for weeks. It took so long to load that some of them kept refreshing it, which only made things worse. Several people in the team had their own ideas about why. One thought it was the server, another blamed the pictures and a third wanted to rewrite everything with a newer library. We decided to stop arguing and measure it, because trying to fix speed problems by guesswork hardly ever works.
+## Loads that arrive at an angle
+focus: Vocabulario de fuerzas y direcciones
+words: inclined load=carga inclinada; horizontal component=componente horizontal; sliding=deslizamiento; wind=viento; push down=empujar hacia abajo; portal frame=pórtico
+topic: Geotecnia II · Capacidad de carga en cimentaciones superficiales
 
-The numbers made it very clear. The server was replying quickly, so it wasn't the bottleneck. The delay was mainly due to the huge amount of stuff that the browser had to download. One photo at the top of the page was bigger than all our code put together. On top of that, the page was loading the whole list of products, even though most visitors only looked at the first few.
+Not all loads go straight down. A portal frame in a warehouse pushes outwards as well as downwards. Retaining walls receive a push from the soil behind them. Wind and earthquakes add horizontal forces to towers and tall buildings. In all these cases, the foundation receives an inclined load.
 
-We made the changes one at a time and checked what happened after each one. First we made the photo smaller and chose a better format. Then we changed the list so that more products are loaded on demand, when the visitor scrolls down the page. Finally, we managed to trim a surprising amount of code that nobody was using. Some of it was for a campaign that had finished the summer before.
+An inclined load can be divided into two parts. The vertical component tries to push down the footing into the ground. The horizontal component tries to move it sideways. We have to check both effects, because a foundation might have plenty of bearing capacity and still slide across the surface of the soil.
 
-The page is now noticeably faster, especially on older phones and bad connections. We've hardly had any complaints since then, and more visitors get to the part where they can place an order. It also changed the way we work. We added a simple limit to our automatic checks, so we get a warning if the page gets too heavy again. It's much easier to keep a page fast than to fix a slow one.
+The capacity against vertical failure becomes smaller as the load tilts. The soil wedge under the footing is no longer symmetrical, and the failure surface develops mainly on one side. Meyerhof's inclination factors reduce each term of the equation to represent this. The reduction is especially strong for the weight term in sand, where even a moderate angle can remove a large part of the resistance.
 
-## Saying no kindly
-focus: Condicionales y cortesía
-words: on my plate=que tengo pendiente; take on=asumir; turn down=rechazar; trade-off=equilibrio entre ventajas e inconvenientes; spread too thin=abarcar demasiado; upfront=por adelantado
+For sliding, we compare the horizontal force with the friction and adhesion that act on the base. If the safety margin is too low, there are several options. We can make the footing wider, place it deeper or connect it to other foundations with tie beams. Sometimes a small key is added under the base. Whatever you choose, check the case with the largest horizontal force, even if it isn't the case with the largest vertical load. These two often happen in different load combinations, and it is easy to miss the dangerous one. A simple table with every load case is usually the safest way to find it.
 
-Saying no is one of the hardest things to learn at work. When a colleague asks you for a favour, it feels friendly to say yes straight away. The problem comes later, when you realise that you've promised three things to three people and you can't do any of them well. If you try to keep everyone happy, you end up letting them down, and you usually wear yourself out too.
 
-It helps to remember that you're not saying no to the person. You're just being honest about your time. You could say something like this. "I'd love to help, but I've already got a lot on my plate this week. If it can wait until Monday, I'll be happy to look at it. If it's urgent, maybe we could ask if someone else is free." An answer like this is polite, clear and useful, because it gives them another option.
+## Gross pressure and net pressure
+focus: Aclarar conceptos: that is, in other words
+words: gross pressure=presión bruta; net pressure=presión neta; backfill=relleno; in other words=en otras palabras; keep apart=mantener separados; mix up=confundir
+topic: Geotecnia II · Capacidad de carga en cimentaciones superficiales
 
-Sometimes it's your manager who's asking, and that's much harder to turn down. In that case, explain what you're working on and ask which task should wait. For example, you might say that you can take on the new report, but that the security update would then be late. When you make the trade-off clear, the person who can see the whole picture gets to decide. It's not just your problem any more.
+Two expressions cause a lot of confusion in foundation design. The gross pressure is the total pressure at the level of the base. It includes the load from the column, the weight of the footing and the weight of the soil placed on top of it. The net pressure is the increase over the pressure that already existed at that depth.
 
-The most important thing is to be upfront. A quick, honest answer today is much kinder than saying nothing and then missing a deadline. Your colleagues can plan around a clear no, but they can't plan around a maybe. Over time, people tend to trust the ones who only promise what they can actually do. You'll still say yes a lot. The difference is that your yes will mean something, and you won't be spread too thin.
+Imagine that you dig a hole two metres deep. At the bottom, the soil used to support the weight of everything above it. That is, it was already used to a certain stress. If you build a footing there and put the backfill on top again, part of the new weight simply replaces what you removed. Only the extra load is really new for the ground.
 
-## Remote pair programming
-focus: Gerundios e infinitivos
-words: take turns=turnarse; thinking out loud=pensar en voz alta; drift off=distraerse; back and forth=intercambio de ida y vuelta; blind spot=punto ciego; worn out=agotado
+This matters because settlement is caused by the net pressure. In other words, if you excavate a deep basement and the building weighs about the same as the soil that was taken out, the settlement can be very small. Some designers use this effect deliberately on soft clay.
 
-I used to think that pair programming was a waste of money. Why would a company want two people working on the same task? After doing it regularly for a few months, I've changed my mind, although I wouldn't recommend doing it all day. It works really well for hard problems, for parts of the system you don't know and for helping new people find their way around.
+The important rule is to compare like with like. If you calculate a net capacity, you must compare it with a net applied pressure. If you calculate a gross capacity, the weights of the footing and the backfill have to be included in the demand. Many errors appear because people mix up the two, often when one person writes the geotechnical report and another designs the structure. State clearly which value you are giving, show the depth that you assumed and keep apart the two ideas in every table. A single line of explanation now can prevent a serious mistake later.
 
-The usual way to do it is to take turns. One person writes the code while the other one reads it, asks questions and thinks about what could go wrong. After twenty minutes or so, you swap. When we're working from home, we share a screen and keep our microphones on. The person who's writing tries to keep thinking out loud, which feels a bit weird at first. If they don't, the other person has no idea what's going on and starts to drift off.
 
-The best thing about it is that someone else can see your blind spot. I've often spent ages staring at an error that my partner noticed in a few seconds. There's also a lot of back and forth about design, so you question your decisions while they're still easy to change. By the end, two people understand the code instead of one, and reviewing it later takes much less time.
+## Choosing a factor of safety
+focus: Expresar opinión con matices
+words: factor of safety=factor de seguridad; allowable pressure=presión admisible; uncertainty=incertidumbre; fall short=quedarse corto; overdo=exagerar; judgement=criterio
+topic: Geotecnia II · Capacidad de carga en cimentaciones superficiales
 
-Of course, you have to be careful about how you do it. Some people find it stressful to be watched, especially if the other person keeps correcting tiny things. It's important to let your partner finish what they're thinking before you interrupt. It's also a good idea to agree on breaks before you start, because working together like this is tiring and nobody thinks clearly when they're worn out. Two hours of real concentration are usually worth more than a whole day of only half paying attention.
+The factor of safety compares what the ground can resist with what we ask it to resist. For bearing capacity, we divide the ultimate value by the factor and obtain an allowable pressure. Values around three are common for permanent loads, although codes allow lower values for temporary or unusual combinations such as earthquakes.
 
-## Your first open source contribution
-focus: Instrucciones y recomendaciones
-words: maintainer=responsable del proyecto; guidelines=normas; fork=copia propia del repositorio; issue tracker=registro de incidencias; feedback=comentarios; keep it small=mantenerlo pequeño
+Three may seem very large. A steel beam is usually designed with a smaller margin. The difference is mainly uncertainty. Steel is made in a factory under strict control, whereas soil is formed by nature over thousands of years. We only test a few small samples from a huge volume of ground, and we hope that they are representative. The factor covers what we don't know.
 
-Contributing to an open source project is a great way to learn, but getting started can be a bit scary. There's a lot of code, everyone else seems to know everything and you're not sure if they actually want your help. In most healthy projects they do, especially if you start in the right place. You don't have to redesign anything or solve the biggest problem.
+In my opinion, a factor of safety shouldn't be treated as a magic number. If the investigation is poor, the usual value may fall short. If there are many boreholes, good tests and experience from nearby buildings, we can be more confident. However, I would be careful about reducing the factor just to save some concrete. It is also possible to overdo it, and a very large foundation can cost much more without making the building noticeably safer.
 
-Start by choosing a tool that you actually use, because you'll understand what it's supposed to do. Read the guidelines for contributors carefully before you change a single line. Then look through the issue tracker for tasks that are marked as good for beginners. Fixing an explanation in the documentation is a perfectly good first contribution. It teaches you how things work without the pressure of touching complicated code.
+There is another point that beginners often forget. A high factor against failure doesn't guarantee small settlement. A wide footing on compressible clay may be very far from collapse and still move enough to crack the walls. That's why we check capacity and deformation separately, and we let the more demanding one control the design. Good judgement means knowing which of the two is likely to govern before you start the calculation.
 
-Before you begin, leave a short comment saying that you'd like to work on the task. That way you won't have two people doing the same thing. Next, create your own fork, make the change and run the tests on your computer. Keep it small. A maintainer can review a small change in a few minutes, but a huge one might have to wait for months. Explain clearly what you changed and why, so nobody has to guess.
+## Immediate settlement
+focus: Verbos de movimiento y deformación
+words: immediate settlement=asentamiento inmediato; elastic modulus=módulo de elasticidad; Poisson's ratio=relación de Poisson; go down=bajar; influence depth=profundidad de influencia; rigid=rígido
+topic: Geotecnia II · Asentamientos
 
-Then be ready to get some feedback. They might ask you to rename something, to add a test or to do things a different way. That doesn't mean they're saying no. Remember that lots of maintainers look after the project in their free time, so it can take them a while to reply. It's fine to send a polite reminder after a couple of weeks. When your change is finally accepted, take a moment to enjoy it. Something you wrote is now helping people you'll never meet.
+When we load the ground, it deforms. Part of that movement happens almost at once, while construction is still going on. We call it immediate settlement or elastic settlement. In sands and gravels, it represents most of the total. In clays, it is usually only the first part of a much longer story.
 
-## Reflecting on a project
-focus: Hablar de logros y errores
-words: looking back=mirando atrás; paid off=dio resultado; underestimated=subestimamos; in hindsight=visto en retrospectiva; next time round=la próxima vez; proud of=orgulloso de
+To estimate it, engineers often borrow formulas from elasticity. The settlement depends on the pressure, the width of the foundation and the stiffness of the soil, which is described by an elastic modulus and Poisson's ratio. A stiffer soil deforms less. A wider footing with the same pressure tends to go down more, because it stresses the ground to a greater depth.
 
-The booking system has been running for a month now, so this seems like a good time to think about how the project went. Looking back, we've got a lot to be proud of. We delivered the main features close to the date we planned, we're getting fewer support calls and the staff who use the system every day say it saves them time. That was the whole point, so we should celebrate it.
+That influence depth is a useful idea. Under a small footing, the stress fades quickly, and soil far below hardly notices anything. Under a large raft, the effect can reach deep layers. This is why a small plate test on the surface may give an optimistic picture. It only investigates the first metre or so, while the real building will reach a soft layer further down.
 
-One decision that really paid off was showing early versions to real users. During the first demo, a receptionist pointed out that our calendar didn't let two people share a room. None of us had thought of that. If we'd found out after the launch, it would've been really painful to change. Because we found out in the second week, it only cost us a couple of days.
+The shape and the stiffness of the foundation also matter. A flexible base settles more in the middle than at the edges, whereas a rigid footing moves down evenly but concentrates stress in some places. The hardest part of the calculation is choosing the modulus. It isn't a true constant, and it changes with depth and with the level of strain. Field tests, past experience and a range of values are better than a single number copied from a table without thinking. Whenever possible, compare your prediction with the measured movement of similar buildings.
 
-Other things didn't go so well. We really underestimated how much work it'd take to move the information from the old system. There were names that appeared twice, missing phone numbers and dates written in all sorts of ways. In hindsight, we should've looked at some of the data before we promised anything. Instead, two people had to work late in the last week, and we don't want that to happen again.
 
-Next time round, I think we should do three things differently. First, look at the data we already have in the first few days. Second, agree on who makes the final decision when users want different things, because we spent ages arguing about that. Third, keep the two weeks after the launch quiet, so we can fix small problems without starting anything new. I'd like to hear what you think too, even if you don't agree with me.
+## Primary consolidation
+focus: Explicar un proceso en el tiempo
+words: consolidation=consolidación; gradually=gradualmente; squeezed out=expulsada; void ratio=relación de vacíos; compression index=índice de compresión; go on=continuar
+topic: Geotecnia II · Asentamientos
+
+Consolidation is the slow settlement of saturated clay as water is squeezed out of its pores. When a new load is placed on the ground, the water takes it first, because water hardly changes its volume and it cannot escape quickly. The pore pressure rises above its normal value.
+
+Then, gradually, water starts to flow towards layers where the pressure is lower, such as a sand layer above or below the clay. As it leaves, the particles come closer together and take over the load. The effective stress increases, the void ratio decreases and the surface goes down. The process can go on for years.
+
+A simple comparison is a wet sponge with a weight on top. At first, the water inside supports the weight. Little by little, it drips out, and the sponge becomes thinner. In a sponge this takes seconds, but in a thick layer of clay it can take longer than the construction of the building, so cracks may appear long after the workers have gone home.
+
+To estimate the final value, we need the thickness of the layer, the initial void ratio, the stresses before and after loading and a property called the compression index. The calculation is usually done at the middle of the layer, or the layer is divided into thinner slices to improve accuracy. The stress increase becomes smaller with depth, so the upper part of the clay generally contributes more. Remember that this number tells you how much the ground will settle in the end, but not how long it will take. That is a different question. To answer it, we need to know how quickly the water can leave the clay.
+
+
+## The oedometer test
+focus: Voz pasiva en pasado
+words: oedometer=edómetro, consolidómetro; ring=anillo; load increment=incremento de carga; preconsolidation pressure=presión de preconsolidación; level off=estabilizarse; curve=curva
+topic: Geotecnia II · Asentamientos
+
+Last week, a sample from our project was tested in the oedometer. The purpose was to measure how compressible the clay is and how quickly it consolidates. The apparatus is simple. A thin disc of soil is placed inside a stiff metal ring, with a porous stone on each side.
+
+Because the ring prevents any sideways movement, the sample can only become thinner. The first load was applied in the morning, and the change in height was recorded after a few seconds, then after a few minutes and finally the next day. Each load increment was about twice the previous one. The readings were taken until the movement began to level off.
+
+After the largest load had been applied, the sample was unloaded in several steps. It recovered only a small part of its original height, which shows that most of the compression was permanent. The specimen was then weighed, dried in an oven and weighed again. With these data, the void ratio at the end of each stage was calculated.
+
+Finally, the results were drawn on a graph with the pressure on a logarithmic scale. The curve was fairly flat at first and then became much steeper. The change in direction was used to estimate the preconsolidation pressure, which is the largest stress that the clay had carried in the past. In our case, it was clearly higher than the present stress. That was good news, because the new building is expected to load the soil below that limit, where it behaves much more stiffly. Even so, the settlement will still be calculated carefully for every column, and the movement will be measured while the building goes up.

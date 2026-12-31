@@ -15,7 +15,7 @@ else if (_usuario is null)
 {
     <div class="centrado ingreso">
         <h1>DevSpeak</h1>
-        <p class="lema">Habla inglés técnico <em>sin miedo</em></p>
+        <p class="lema">Habla inglés de geotecnia <em>sin miedo</em></p>
         <button class="boton principal grande" @onclick="EntrarAsync">Entrar con Google</button>
         @if (_avisoIngreso is not null)
         {
@@ -164,13 +164,29 @@ else
 
             <div class="cabecera">
                 <div>
-                    <h2>Calendario de inglés técnico</h2>
-                    <p class="suave">Una lectura nueva de lunes a viernes; el fin de semana repites la más floja. Se supera cada parte con 80 puntos.</p>
+                    <h2>Tu plan de inglés para geotecnia</h2>
+                    <p class="suave">Una lectura en cada día que estudies, sobre los temas de Geotecnia II y III. Los fines de semana libres repites la más floja. Cada parte se supera con 80 puntos.</p>
                 </div>
-                <button class="boton fantasma" @onclick="EmpezarEstaSemanaAsync">Empezar el plan esta semana</button>
             </div>
+            <section class="tarjeta plan">
+                <span class="rotulo">GENERA TU PLAN</span>
+                <div class="controles">
+                    <label class="suave">Empezar el
+                        <input type="date" @bind="_desde" @bind:after='() => _notaPlan = ""' />
+                    </label>
+                    <fieldset class="dias">
+                        <legend class="suave">Días de estudio</legend>
+                        @foreach (var (diaSemana, nombre) in DiasSemana)
+                        {
+                            <label><input type="checkbox" checked="@((_dias & PlanSettings.Bit(diaSemana)) != 0)" @onchange="e => MarcarDia(diaSemana, e)" /> @nombre</label>
+                        }
+                    </fieldset>
+                    <button class="boton principal" disabled="@(_dias == 0)" @onclick="RecalcularFechas">↻ Recalcular fechas</button>
+                </div>
+                <p class="suave" role="status">@(_notaPlan.Length > 0 ? _notaPlan : VistaPrevia)</p>
+            </section>
             <progress max="@partes" value="@superadas"></progress>
-            <p class="suave">@completas de @StudyPlan.Lessons.Count lecturas completadas · @superadas de @partes partes superadas</p>
+            <p class="suave">@completas de @StudyPlan.Lessons.Count lecturas completadas · @superadas de @partes partes superadas · última lectura: @FechaLarga(_calendario.End)</p>
 
             <div class="calendario">
                 <section class="tarjeta">
@@ -197,13 +213,13 @@ else
                 <section class="tarjeta">
                     @if (dia.Lesson is not { } leccion)
                     {
-                        <span class="rotulo">@fecha · SIN LECTURA (FUERA DEL PLAN)</span>
+                        <span class="rotulo">@fecha · @(_elegido < _calendario.First || _elegido > _calendario.End ? "FUERA DEL PLAN" : "DÍA LIBRE")</span>
                     }
                     else
                     {
                         <span class="rotulo">@fecha@(dia.IsReview ? " · REPASO DE LA SEMANA" : "")</span>
                         <h3>@leccion.Title</h3>
-                        <p class="suave">Semana @leccion.Week · Nivel @leccion.Level · @leccion.WordCount palabras · @Avance.PassedParts(leccion) de @leccion.Parts.Count partes superadas<br />@leccion.Focus</p>
+                        <p class="suave">@leccion.Topic<br />Nivel @leccion.Level · @leccion.WordCount palabras · @Avance.PassedParts(leccion) de @leccion.Parts.Count partes superadas<br />@leccion.Focus</p>
                         <button class="boton principal" @onclick="PracticarElegidaAsync">🎙 Practicar esta lectura</button>
                         <button class="boton secundario" @onclick="() => EscucharAsync(leccion.Text)">@(_leyendo ? "■ Parar" : "🔊 Escuchar completa")</button>
                         <button class="boton secundario" @onclick="VocabularioAlRepaso">+ Vocabulario al repaso</button>

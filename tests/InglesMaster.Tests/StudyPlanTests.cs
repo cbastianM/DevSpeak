@@ -23,6 +23,16 @@ public class StudyPlanTests
     }
 
     [Fact]
+    public void ReadingsCoverEveryGeoFlixTopicOfGeotechnicsTwoAndThree()
+    {
+        var topics = StudyPlan.Lessons.Select(l => l.Topic).Distinct().ToList();
+
+        Assert.Equal(7, topics.Count(t => t.StartsWith("Geotecnia II · ")));
+        Assert.Equal(6, topics.Count(t => t.StartsWith("Geotecnia III · ")));
+        Assert.Equal(13, topics.Count);
+    }
+
+    [Fact]
     public void EveryVocabularyTermAppearsInItsText()
     {
         var missing = StudyPlan.Lessons

@@ -37,11 +37,15 @@ main { max-width: 1240px; margin: 0 auto; padding: 20px; }
 .boton.grabar.activo { background: var(--peligro); border-color: var(--peligro); }
 .boton.grande { font-size: 18px; padding: 12px 28px; }
 .controles { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; }
-select, textarea { background: var(--fondo); color: var(--texto); border: 1px solid var(--linea); border-radius: 8px; padding: 8px; font: inherit; max-width: 100%; }
+select, textarea, input[type=date] { background: var(--fondo); color: var(--texto); border: 1px solid var(--linea); border-radius: 8px; padding: 8px; font: inherit; max-width: 100%; }
 textarea { width: 100%; min-height: 80px; }
 textarea.editor { min-height: 260px; font-size: 19px; }
 input[type=range] { vertical-align: middle; }
 progress { width: 100%; height: 8px; accent-color: var(--acento); }
+.plan .controles { justify-content: flex-start; gap: 16px; }
+.dias { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; border: 0; padding: 0; margin: 0; }
+.dias legend { float: left; margin-right: 12px; padding: 0; }
+.dias input { accent-color: var(--acento); vertical-align: -2px; }
 
 .texto { white-space: pre-wrap; line-height: 1.75; }
 .texto.grande { font-size: 20px; min-height: 120px; max-height: 55vh; overflow: auto; }

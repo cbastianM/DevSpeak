@@ -1,9 +1,18 @@
 # DevSpeak
 
-Practica inglés técnico en voz alta: 60 lecturas de B2 a C1, puntuación palabra por palabra,
-significados al instante y repaso de las palabras falladas.
+Practica inglés de geotecnia en voz alta: 60 lecturas de B2 a C1 sobre los temas de Geotecnia II y III
+(los mismos de GeoFlix), puntuación palabra por palabra, significados al instante y repaso de las palabras
+falladas.
 
 **Versión web:** https://devspeak-ingles.web.app (usa Chrome o Edge y entra con Google)
+
+## Plan de cada estudiante
+
+En **Calendario**, cada estudiante elige desde qué fecha empieza y qué días estudia, y pulsa
+**Recalcular fechas**: las lecturas que le faltan se reparten de nuevo. Las puntuaciones se conservan.
+(La app de Windows mantiene el plan de lunes a viernes.)
+
+Las lecturas están en `src/InglesMaster.Core/plan-*.txt`, cada una con su tema en la línea `topic:`.
 
 ## Partes del proyecto
 
